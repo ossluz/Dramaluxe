@@ -6,7 +6,7 @@
 ================================================================ */
 (function () {
   'use strict';
-  window.DLX_VERSION = '20261229-11'; // marcador anti-mistura de versões
+  window.DLX_VERSION = '20261229-12'; // marcador anti-mistura de versões
   var store = DLXStore.createStore(window.localStorage);
   store.load();
 
@@ -1047,16 +1047,32 @@
     }
   });
   var splashWait = new Promise(function (res) { setTimeout(res, 1500); });
+  /* Atualização automática na abertura: confere a versão publicada
+     ainda no splash; se houver nova, mostra "Atualizando…", limpa
+     caches e recarrega sozinho (a promessa não resolve nesta versão
+     velha). Igual/offline: resolve e segue para login/perfis. */
+  var updateWait;
+  try {
+    updateWait = window.__dlxAutoUpdate
+      ? Promise.resolve(window.__dlxAutoUpdate()).catch(function () { return false; })
+      : Promise.resolve(false);
+  } catch (e) { updateWait = Promise.resolve(false); }
+  var updateTimeout = new Promise(function (res) {
+    setTimeout(function () { res(false); }, 6000);
+  });
   var authWait;
   try { authWait = Promise.resolve(DLXAuth.init(store)); }
   catch (e) { authWait = Promise.resolve(null); }
   setTimeout(function () {
-    if (!entered && !gateRoot.innerHTML) afterSplash(DLXAuth.user());
+    if (!window.__dlxUpdating && !entered && !gateRoot.innerHTML)
+      afterSplash(DLXAuth.user());
   }, 7000);
   var authTimeout = new Promise(function (res) {
     setTimeout(function () { res(DLXAuth.user()); }, 4500);
   });
-  Promise.all([splashWait, Promise.race([authWait, authTimeout])]).then(function (r) {
+  Promise.all([splashWait, Promise.race([authWait, authTimeout]),
+               Promise.race([updateWait, updateTimeout])]).then(function (r) {
+    if (window.__dlxUpdating) return; /* recarregando na versão nova */
     afterSplash(r[1] || DLXAuth.user());
   });
 })();
