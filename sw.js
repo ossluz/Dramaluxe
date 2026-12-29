@@ -2,7 +2,7 @@
    Caminhos relativos: funciona no GitHub Pages em subpasta.
    Estratégia: rede primeiro para HTML/JS/CSS (atualização chega),
    cache como reserva offline. Vídeo nunca é cacheado. */
-var CACHE = 'dramaluxe-v3-11';
+var CACHE = 'dramaluxe-v3-12';
 var CORE = [
   './', './index.html', './css/style.css', './manifest.webmanifest',
   './js/catalog.js', './js/firebase-config.js', './js/store.js',
