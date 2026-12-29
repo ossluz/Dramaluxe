@@ -6,19 +6,20 @@
 <title>DramaLuxe — Doramas dublados e legendados</title>
 <meta name="description" content="Central pessoal de dramas asiáticos dublados e legendados em PT-BR: séries, filmes e shorts, com continuar assistindo e sincronização.">
 <meta name="theme-color" content="#0a0a10">
-<meta name="dlx-version" content="20261229-11">
+<meta name="dlx-version" content="20261229-12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DramaLuxe">
-<link rel="stylesheet" href="css/style.css?v=20261229-11">
+<link rel="stylesheet" href="css/style.css?v=20261229-12">
 </head>
 <body class="gate">
 <div id="splash" aria-hidden="true">
   <div class="splash-logo"><span class="logo-mark">▶</span>Drama<em>Luxe</em></div>
   <div class="splash-bar"><i></i></div>
+  <div class="splash-status" id="splash-status" role="status"></div>
 </div>
 <div id="gate-root"></div>
 <header class="topbar">
@@ -51,12 +52,122 @@
 <div id="sheet-root"></div>
 <div id="toast" role="status"></div>
 
-<script src="js/catalog.js?v=20261229-11"></script>
-<script src="js/firebase-config.js?v=20261229-11"></script>
-<script src="js/store.js?v=20261229-11"></script>
-<script src="js/auth-sync.js?v=20261229-11"></script>
-<script src="js/player.js?v=20261229-11"></script>
-<script src="js/app.js?v=20261229-11"></script>
+<script>
+/*DLX-AUTO-UPDATE-BEGIN*/
+  /* Atualização automática ao abrir, sem botão: durante a abertura
+     (splash), confere a versão publicada (version.json sem cache).
+     Se houver versão nova — ou se o app carregado divergir do
+     index (mistura de cache) — mostra "Atualizando…" na própria
+     abertura, limpa service worker/caches antigos e recarrega uma
+     única vez já na versão nova, seguindo para login/perfis.
+     Anti-loop: a tentativa fica marcada (versão + hora); se após
+     recarregar a versão continuar velha, não recarrega de novo por
+     10 minutos (só um botão discreto de último recurso) e o app
+     entra normal. Offline/falha na conferência: entra normal. */
+  (function () {
+    var MARK = 'dlx-update-attempt';
+    var RETRY_MS = 10 * 60 * 1000;
+    var cached = null;
+    function metaVersion() {
+      var m = document.querySelector('meta[name="dlx-version"]');
+      return (m && m.getAttribute('content')) || null;
+    }
+    function readMark() {
+      try { return JSON.parse(localStorage.getItem(MARK) || 'null'); }
+      catch (e) { return null; }
+    }
+    function writeMark(v) {
+      try { localStorage.setItem(MARK, JSON.stringify({ v: v, t: Date.now() })); }
+      catch (e) {}
+    }
+    function showUpdating() {
+      window.__dlxUpdating = true;
+      var s = document.getElementById('splash');
+      if (s) { s.classList.add('updating'); s.removeAttribute('aria-hidden'); }
+      var st = document.getElementById('splash-status');
+      if (st) st.textContent = 'Atualizando…';
+    }
+    function showManual(target) {
+      if (document.getElementById('dlx-update')) return;
+      var bar = document.createElement('div');
+      bar.id = 'dlx-update';
+      bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:99;background:rgba(30,30,48,.92);border:1px solid rgba(168,85,247,.6);border-radius:99px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:10px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.5)';
+      bar.innerHTML = '<span>Versão nova disponível</span>' +
+        '<button id="dlx-update-btn" style="padding:8px 16px;border-radius:99px;border:0;font-size:14px;font-weight:700;cursor:pointer;background:linear-gradient(92deg,#8b5cf6,#ec4899);color:#fff">Atualizar</button>';
+      document.body.appendChild(bar);
+      document.getElementById('dlx-update-btn').onclick = function () {
+        try { localStorage.removeItem(MARK); } catch (e) {}
+        bar.remove();
+        cached = null;
+        window.__dlxAutoUpdate(target);
+      };
+    }
+    function applyUpdate(target) {
+      writeMark(target); /* marca antes de limpar/recarregar: anti-loop */
+      showUpdating();
+      var jobs = [];
+      if ('serviceWorker' in navigator)
+        jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+          return Promise.all(rs.map(function (r) { return r.unregister(); }));
+        }).catch(function () {}));
+      if (window.caches)
+        jobs.push(caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+        }).catch(function () {}));
+      /* promessa nunca resolve: a página recarrega na versão nova e
+         o boot não segue para login/perfis nesta versão velha */
+      return new Promise(function () {
+        Promise.all(jobs).then(function () {
+          location.replace(location.pathname + '?v=' + encodeURIComponent(target));
+        });
+      });
+    }
+    function decide(published) {
+      var meta = metaVersion();
+      var loaded = window.DLX_VERSION || null;
+      var target = null;
+      if (published && meta && published !== meta) target = published;
+      else if (loaded && meta && loaded !== meta) target = meta;
+      if (!target) return false;
+      var mark = readMark();
+      if (mark && mark.v === target && Date.now() - mark.t < RETRY_MS) {
+        showManual(target); /* já tentou e não pegou: sem loop */
+        return false;
+      }
+      return applyUpdate(target);
+    }
+    window.__dlxAutoUpdate = function (forceTarget) {
+      if (cached) return cached;
+      if (forceTarget) { cached = Promise.resolve(decide(forceTarget)); return cached; }
+      if (!window.fetch) { cached = Promise.resolve(false); return cached; }
+      var timeoutMs = window.__DLX_UPDATE_TIMEOUT_MS || 4000;
+      var timed = new Promise(function (res) {
+        setTimeout(function () { res(null); }, timeoutMs);
+      });
+      var fetched = fetch('version.json?ts=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r && r.ok ? r.json() : null; })
+        .then(function (j) { return (j && j.version) || null; })
+        .catch(function () { return null; });
+      cached = Promise.race([fetched, timed]).then(function (published) {
+        if (!published) {
+          /* offline/falha/lento: entra normal, salvo mistura local */
+          var meta = metaVersion(), loaded = window.DLX_VERSION || null;
+          if (loaded && meta && loaded !== meta) return decide(meta);
+          return false;
+        }
+        return decide(published);
+      }).catch(function () { return false; });
+      return cached;
+    };
+  })();
+/*DLX-AUTO-UPDATE-END*/
+</script>
+<script src="js/catalog.js?v=20261229-12"></script>
+<script src="js/firebase-config.js?v=20261229-12"></script>
+<script src="js/store.js?v=20261229-12"></script>
+<script src="js/auth-sync.js?v=20261229-12"></script>
+<script src="js/player.js?v=20261229-12"></script>
+<script src="js/app.js?v=20261229-12"></script>
 <script>
   /* Anti-mistura de versões: SW sempre buscado sem cache HTTP,
      atualização forçada ao abrir/voltar à aba e recarga única
@@ -79,49 +190,20 @@
         }).catch(function () {});
     });
   }
-  /* Resgate anti-versão-velha: compara a versão carregada com a
-     publicada (version.json sem cache). Se divergir, botão
-     "Atualizar agora" desregistra SW, apaga caches e recarrega. */
-  window.__dlxVersionCheck = setTimeout(function () {
+  /* Mistura de cache (index novo + app.js velho, que não chama a
+     atualização automática): dispara na hora, ainda na abertura. */
+  (function () {
     var meta = document.querySelector('meta[name="dlx-version"]');
     var expected = meta && meta.getAttribute('content');
-    var loaded = window.DLX_VERSION || null;
-    function showUpdate() {
-      if (document.getElementById('dlx-update')) return;
-      var bar = document.createElement('div');
-      bar.id = 'dlx-update';
-      bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99;background:#1e1e30;border:1px solid #a855f7;border-radius:14px;padding:14px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)';
-      bar.innerHTML = '<p style="margin:0 0 10px;font-weight:600">Há uma versão nova do DramaLuxe.</p>' +
-        '<button id="dlx-update-btn" style="padding:12px 20px;border-radius:12px;border:0;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(92deg,#8b5cf6,#ec4899);color:#fff">Atualizar agora</button>';
-      document.body.appendChild(bar);
-      document.getElementById('dlx-update-btn').onclick = function () {
-        var done = function () { location.replace(location.pathname + '?v=' + Date.now()); };
-        var jobs = [];
-        if ('serviceWorker' in navigator)
-          jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
-            return Promise.all(rs.map(function (r) { return r.unregister(); }));
-          }).catch(function () {}));
-        if (window.caches)
-          jobs.push(caches.keys().then(function (ks) {
-            return Promise.all(ks.map(function (k) { return caches.delete(k); }));
-          }).catch(function () {}));
-        Promise.all(jobs).then(done, done);
-      };
-    }
-    if (expected && loaded && expected !== loaded) { showUpdate(); return; }
-    if (window.fetch) {
-      fetch('version.json?ts=' + Date.now(), { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) {
-          if (j && j.version && loaded && j.version !== loaded) showUpdate();
-        }).catch(function () {});
-    }
-  }, 2500);
+    if (expected && window.DLX_VERSION && expected !== window.DLX_VERSION &&
+        window.__dlxAutoUpdate) window.__dlxAutoUpdate(expected);
+  })();
 </script>
 <script>
   /* Resgate anti-tela-vazia: se algo travar a inicialização (cache
      misturando versões, erro de script), oferece limpar e recarregar. */
   window.__dlxBootTimer = setTimeout(function () {
+    if (window.__dlxUpdating) return; /* atualizando: não é travamento */
     var app = document.getElementById('app');
     var gate = document.getElementById('gate-root');
     var splash = document.getElementById('splash');
