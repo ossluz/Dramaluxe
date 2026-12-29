@@ -1,48 +1,47 @@
-const CACHE = 'dramaluxe-v2';
-const STATIC = [
-  '/index.html',
-  '/assets/style.css',
-  '/js/catalog.js',
-  '/js/player.js',
-  '/js/ui.js',
-  '/js/app.js',
+/* DramaLuxe v3 — service worker (Pacote E)
+   Caminhos relativos: funciona no GitHub Pages em subpasta.
+   Estratégia: rede primeiro para HTML/JS/CSS (atualização chega),
+   cache como reserva offline. Vídeo nunca é cacheado. */
+var CACHE = 'dramaluxe-v3-1';
+var CORE = [
+  './', './index.html', './css/style.css', './manifest.webmanifest',
+  './js/catalog.js', './js/firebase-config.js', './js/store.js',
+  './js/auth-sync.js', './js/player.js', './js/app.js',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.svg'
 ];
 
-self.addEventListener('install', e => {
+self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => c.addAll(STATIC.map(u => new Request(u, {cache:'reload'}))))
-      .catch(() => {})
+      .then(function (c) { return c.addAll(CORE); })
+      .then(function () { return self.skipWaiting(); })
   );
-  self.skipWaiting();
 });
 
-self.addEventListener('activate', e => {
+self.addEventListener('activate', function (e) {
   e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    )
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; })
+        .map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', e => {
+self.addEventListener('fetch', function (e) {
+  var url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  const url = new URL(e.request.url);
-  // Cache-first for own assets; network-first for CDN/media
-  const isOwn = STATIC.some(p => url.pathname.endsWith(p.replace('/','')));
-  if (isOwn) {
-    e.respondWith(caches.match(e.request).then(r => r || fetchAndCache(e.request)));
-  } else if (url.hostname.includes('youtube') || url.hostname.includes('img.youtube') || url.hostname.includes('font')) {
-    e.respondWith(fetchAndCache(e.request));
-  }
+  // Só o próprio app: YouTube/Firebase/thumbs vão direto à rede.
+  if (url.origin !== self.location.origin) return;
+  e.respondWith(
+    fetch(e.request)
+      .then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        return res;
+      })
+      .catch(function () {
+        return caches.match(e.request, { ignoreSearch: true })
+          .then(function (hit) { return hit || caches.match('./index.html'); });
+      })
+  );
 });
-
-function fetchAndCache(req) {
-  return fetch(req).then(res => {
-    if (!res || !res.ok) return res;
-    const clone = res.clone();
-    caches.open(CACHE).then(c => c.put(req, clone)).catch(() => {});
-    return res;
-  }).catch(() => caches.match(req));
-}
