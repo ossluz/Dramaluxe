@@ -1,7 +1,7 @@
 /* ================================================================
    DramaLuxe — catalog.js (catálogo pessoal, publicação aprovada
    pelo dono em 29/12/2026; uso pessoal, sem divulgação)
-   113 títulos: 68 doramas/filmes/shorts + 30 animes + 5 desenhos
+   120 títulos: 68 doramas/filmes/shorts + 37 animes + 5 desenhos
    infantis + 10 tokusatsu (v2, segunda publicação aprovada pelo dono em
    29/12/2026): 33 do catálogo anterior (14 verificados, incl.
    Cashero, que exige a plataforma 'tokyvideo' no player.js — ver
@@ -1283,6 +1283,99 @@ window.CATALOG = {
         'AQ6ez0IWiUo','ypGxGyBGmZc','qdnnSIIYelw','ldOQB-OOCyM','QfBjeUOuNFM',
         'I1WFSSmKYyU','8JokS7rGITk','Hi1-UOzxkLo','J-IgnfncISU','1ljZ9aqvSdg',
         'S5yyerlzogU','tF7QtU_NWMM','RUFuXYqQ8vI' ],
+    },
+    {
+      key:'yu-yu-hakusho', secao:'animes', tipo:'serie-anime', idade:14,
+      title:"Yu Yu Hakusho", titleOriginal:"Yu Yu Hakusho",
+      region:'j-anime', genre:'action', audio:'dubbed', year:1992, cast:'', rating:'',
+      desc:"Yusuke vira detetive do mundo espiritual. 112/112 dublado PT-BR em 4 blocos FULLHD (eps.1-32, 33-64, 65-96, 97-112). Upload NÃO-OFICIAL da dublagem clássica, sem fonte oficial hoje; risco de remoção.",
+      thumb:'https://img.youtube.com/vi/Gk3yCCLNMUQ/hqdefault.jpg',
+      playlist:'PL-t1336xq7ymUf5WN9pSSkPMRFmSLsKoO',
+      episodes:[
+        'Gk3yCCLNMUQ','Y28jhneae_Q','uFhRDdXWJFg','wn7gV7fBa6g' ],
+    },
+    {
+      key:'yu-yu-hakusho-filme-invasores-do-inferno', secao:'animes', tipo:'filme-anime', idade:14,
+      title:"Yu Yu Hakusho: Invasores do Inferno", titleOriginal:"Yu Yu Hakusho: Meikai Shito Hen - Hono no Kizuna",
+      region:'j-anime', genre:'action', audio:'dubbed', year:1994, cast:'', rating:'',
+      desc:"Filme dublado PT-BR completo em 1080p. Upload NÃO-OFICIAL, mesmo risco de remoção da série.",
+      thumb:'https://img.youtube.com/vi/irdgu7rOcB4/hqdefault.jpg',
+      playlist:'PL-t1336xq7ymUf5WN9pSSkPMRFmSLsKoO',
+      episodes:['irdgu7rOcB4'],
+    },
+    {
+      key:'shurato', secao:'animes', tipo:'serie-anime', idade:12,
+      title:"Shurato", titleOriginal:"Tenkū Senki Shurato",
+      region:'j-anime', genre:'action', audio:'dubbed', year:1989, cast:'', rating:'',
+      desc:"Artes marciais e mitologia hindu. 38/38 dublado PT-BR em HD, um por vídeo, grade reordenada (playlist trazia 13/14/15 fora de ordem). Upload NÃO-OFICIAL da dublagem Manchete.",
+      thumb:'https://img.youtube.com/vi/UeKAeNk9Cv8/hqdefault.jpg',
+      playlist:'PLSEe37a3IGGqtTUHY5c-CqLlsTBjSU6ne',
+      episodes:[
+        'UeKAeNk9Cv8','kVS1Vashxzc','EAjI4WuRu4o','_HadFdI_0us','sbEnlzDHYFQ',
+        'NiTx5gVZ-04','xdZyTHkvmQU','6cPRsrUnNYU','cNA4XDLDwjg','GVgiY0FI1RE',
+        'oLxPXMnZv-I','8NJ45A-JE-o','LSrCDvh8z9w','mvgb5jESh8w','VZv4QXWsVDc',
+        'p4IZYALL7tM','B11GVs51I-I','gMyAygwJBuM','GI7oN3GjQuI','9d42LB3_gzw',
+        'QZtRTLS8FBQ','6MNHS9C4bx8','4kfPulQCksE','JjIElAD8r9s','RNFsYJ4MrQI',
+        'XrtUFc8gLpo','6a-16h7kGZo','0QKvA_JD_ec','IJ1CzXEsPa4','-zGVL3H1-sk',
+        'uLVnTYjzAGo','3BnZWZR6GSo','B2NPgSPXtGg','ozBzQwqt-Ss','MvBJsOO-q-M',
+        '0p0xF2Po7QI','ImJZXcHXHQU','7cqSkdTK-OE' ],
+    },
+    {
+      key:'street-fighter-ii-v', secao:'animes', tipo:'serie-anime', idade:12,
+      title:"Street Fighter II V", titleOriginal:"Street Fighter II V",
+      region:'j-anime', genre:'action', audio:'dubbed', year:1995, cast:'', rating:'',
+      desc:"Ryu e Ken pelo mundo. PARCIAL OFICIAL Anime Sato (Dub/Leg PT) em publicação rumo aos 29/29: grade traz só os confirmados EP6 e EP8, nesta ordem (não são os eps.1-2). Completar conforme o canal publicar.",
+      thumb:'https://img.youtube.com/vi/LTUBfJ4Lurg/hqdefault.jpg',
+      episodes:['tA77-3MBwZw','LTUBfJ4Lurg'],
+    },
+    {
+      key:'fatal-fury-especiais', secao:'animes', tipo:'ova', idade:14,
+      title:"Fatal Fury: Especiais 1 e 2", titleOriginal:"Garou Densetsu",
+      region:'j-anime', genre:'action', audio:'dubbed', year:1992, cast:'', rating:'',
+      desc:"Terry Bogard em busca de vingança. Especiais 1 (A Lenda do Lobo Faminto) e 2 (O Desafio de Krauser) dublados PT-BR completos em HD. Upload NÃO-OFICIAL. Filme de 1994 sem URL confirmada, fora.",
+      thumb:'https://img.youtube.com/vi/4MDupWem8R4/hqdefault.jpg',
+      episodes:['4MDupWem8R4','Zvm1sTAbPxo'],
+    },
+    {
+      key:'samurai-x-1996', secao:'animes', tipo:'serie-anime', idade:14,
+      title:"Samurai X", titleOriginal:"Rurouni Kenshin",
+      region:'j-anime', genre:'action', audio:'dubbed', year:1996, cast:'', rating:'',
+      desc:"Kenshin, o espadachim pacifista. 94/94 um por vídeo, grade reordenada por número (playlist trazia 27/28 e 60 fora de ordem). NÃO-OFICIAL: confirmar no player se o áudio é a dublagem PT-BR clássica e qualidade ≥480p.",
+      thumb:'https://img.youtube.com/vi/JYmJvnjzGMw/hqdefault.jpg',
+      playlist:'PLcOKAFEMI6PQhXCjQzMcNeOhkQ4WW4DSg',
+      episodes:[
+        'JYmJvnjzGMw','3kNy4WXj9GU','wEltb71BqhY','T6bFCW6sCko','ISIJ9bQuvjg',
+        'h5sNIjGKAlE','THstMuL0D4Q','9v0H0X9dnOk','iiPhSQhPe5M','sm-RBfnz0Rc',
+        'o4MEnG1YeJM','0INg3i32tio','g7fIn2cVbXY','hGjtwPiJcr4','HrVH97OWt1g',
+        '_e5VkmpRjRk','vie2lcuzJQE','qEmhOxKLjgY','NGUTfJxyNgU','NEZ7B43RzO8',
+        'wULSpzOBzKs','jn7CdBTU0rs','awq0KsIRO_g','zQCMyUkw3dY','TWoxzjkp6_Q',
+        'YAptyvlEz8s','F_pUHYvKYXA','XNL052Zwga4','Mf5NzLmb9BU','5ddU4pJ0KY4',
+        'EC2T2mMZHRM','DqhyU2hJHik','iWATw0LiyHw','LJ6LV43YPEY','rh2dAVZE1AQ',
+        'M8oNUb4WE-g','jp1_3DAyYtc','xb3byZlZuYs','lU_MZRwZfao','kkId64bRznw',
+        'iXOaPSDbQkQ','e7x-EtF69NY','C12aDH-5WZA','2CcAoWHwTeU','BEWr78cWQlo',
+        '5yiPsnHQrJc','t0GmojnhCwk','KTWuQgMdS1Q','wUQoAOlQhrE','byVWXttvaGY',
+        '3HJhBffFH5Q','IqW3PfniZkk','tj-2XGIqhEg','zlmxGXIuMmM','1wXiFWQsYes',
+        '6LoAAxFGnmQ','3_LeXPtF6QQ','muAMeuQC8iY','nnI-Hm2Yr5w','JA59Mjn38Hs',
+        'DBr95cnNle0','5Cvbm0CXYgY','Yp15vqaxqzY','n6SrEr7tyXo','J7x8AsJj0qA',
+        'aUx47fve8LE','ctUwKNXl6Us','E8rHLUYpqSI','l2-hPU7ywGo','NLFOY_zJ220',
+        '0XVFh596l5E','aUw1iLc5qWI','7C-X9nygl4U','eVqhIG0m-gI','9GzcAyaJtN8',
+        '7K7bWOVPKRE','AnsIJCtB0mw','yJJhM2hZhZI','CQYn1Cza_JU','iRgYJUyuitU',
+        'scF0MNW0vr4','8fr19KRgsMU','VivirSRVohY','lLHPOps0Yfk','kvsxKaE_Vr0',
+        'b-qSg74Y4RI','0mHom1i4_30','JOMqbUuAlJM','RPk1j_rDhfM','-HKFygBOQLQ',
+        'bR0Wd7moyNI','dO8XdJBKh8s','XAKPjnMmWeM','7iI6EMK05wM' ],
+    },
+    {
+      key:'sakura-wars-tv', secao:'animes', tipo:'serie-anime', idade:12,
+      title:"Sakura Wars", titleOriginal:"Sakura Taisen",
+      region:'j-anime', genre:'action', audio:'dubbed', year:2000, cast:'', rating:'',
+      desc:"Ação, mecha e espada na era Taisho. TV 25/25 dublado PT-BR (pacote Televix), um por vídeo. Upload NÃO-OFICIAL; eps.12, 19 e 25 vieram de outro upload da mesma dublagem — confirmar áudio/qualidade no player. OVAs fora por enquanto.",
+      thumb:'https://img.youtube.com/vi/mvf2UjYpxDs/hqdefault.jpg',
+      episodes:[
+        'mvf2UjYpxDs','S5iW01bnHPM','veoA7sw3zOE','qBMhmZXiJfg','tq33W_WKup0',
+        'ZsjGlG7PW-o','ioAaX-bx0Bo','vBu1gar8r_k','u34oewhZMxQ','537Ow7qInX8',
+        'xiU3EbdNixw','sge2UMcBN3s','zy3U4LMES0M','X_6qYsIE7No','avLMpLeciII',
+        'GvGCkXyIrHo','647tg4ykqXQ','ANx3iuqkb6w','lK5wzRDhS2Y','GywXT7XBiTM',
+        'k1GLge-wnB0','4O1IZE6bIpM','ecE1rnVBJ6A','BxhogEMTbGk','q61txIJN1tk' ],
     },
   ],
 
