@@ -214,10 +214,12 @@ a{color:inherit;text-decoration:none}
 .splash-logo .logo-mark{width:.72em;height:.72em;font-size:.34em;border-radius:.2em;vertical-align:.08em}
 .splash-bar{width:min(240px,55vw);height:4px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
 .splash-bar i{display:block;height:100%;width:0;background:var(--grad);animation:splashBar 1.4s ease forwards}
+.splash-status{min-height:1.4em;margin-top:-12px;font-size:16px;font-weight:600;color:rgba(255,255,255,.85)}
+#splash.updating .splash-bar i{animation:splashBar 1s ease-in-out infinite alternate}
 @keyframes splashZoom{0%{transform:scale(.82);opacity:0;filter:blur(6px)}
   35%{opacity:1;filter:blur(0)}100%{transform:scale(1.06);opacity:1}}
 @keyframes splashBar{to{width:100%}}
-@media (prefers-reduced-motion:reduce){.splash-logo,.splash-bar i{animation:none}.splash-bar i{width:100%}}
+@media (prefers-reduced-motion:reduce){.splash-logo,.splash-bar i,#splash.updating .splash-bar i{animation:none}.splash-bar i{width:100%}}
 
 /* telas de entrada: login e perfis */
 body.gate .topbar,body.gate .searchbar,body.gate #app,body.gate .footer,body.gate .bottomnav{display:none}
