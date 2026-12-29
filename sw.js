@@ -2,18 +2,22 @@
    Caminhos relativos: funciona no GitHub Pages em subpasta.
    Estratégia: rede primeiro para HTML/JS/CSS (atualização chega),
    cache como reserva offline. Vídeo nunca é cacheado. */
-var CACHE = 'dramaluxe-v3-1';
+var CACHE = 'dramaluxe-v3-5';
 var CORE = [
   './', './index.html', './css/style.css', './manifest.webmanifest',
   './js/catalog.js', './js/firebase-config.js', './js/store.js',
   './js/auth-sync.js', './js/player.js', './js/app.js',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.svg'
+  './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.svg',
+  './assets/capas/ate-o-fim-da-lua.webp', './assets/capas/so-por-amor.webp',
+  './assets/capas/ascensao-imortal.webp', './assets/capas/a-noiva-do-general.webp'
 ];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE)
-      .then(function (c) { return c.addAll(CORE); })
+      .then(function (c) { return c.addAll(CORE.map(function (u) {
+        return new Request(u, { cache: 'reload' });
+      })); })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -33,7 +37,7 @@ self.addEventListener('fetch', function (e) {
   // Só o próprio app: YouTube/Firebase/thumbs vão direto à rede.
   if (url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' })
       .then(function (res) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
