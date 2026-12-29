@@ -2,14 +2,20 @@
    Caminhos relativos: funciona no GitHub Pages em subpasta.
    Estratégia: rede primeiro para HTML/JS/CSS (atualização chega),
    cache como reserva offline. Vídeo nunca é cacheado. */
-var CACHE = 'dramaluxe-v3-6';
+var CACHE = 'dramaluxe-v3-11';
 var CORE = [
   './', './index.html', './css/style.css', './manifest.webmanifest',
   './js/catalog.js', './js/firebase-config.js', './js/store.js',
   './js/auth-sync.js', './js/player.js', './js/app.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.svg',
   './assets/capas/ate-o-fim-da-lua.webp', './assets/capas/so-por-amor.webp',
-  './assets/capas/ascensao-imortal.webp', './assets/capas/a-noiva-do-general.webp'
+  './assets/capas/ascensao-imortal.webp', './assets/capas/a-noiva-do-general.webp',
+  './assets/capas/amor-oculto.webp', './assets/capas/tres-vidas-tres-mundos.webp',
+  './assets/capas/o-indomavel.webp', './assets/capas/o-melhor-de-tudo.webp',
+  './assets/capas/cashero.webp', './assets/capas/sakura-card-captors.webp',
+  './assets/capas/cavaleiros-do-zodiaco.webp', './assets/capas/lupin-dragao-da-perdicao.webp',
+  './assets/capas/vinganca-da-herdeira.webp', './assets/capas/donghua-sistema-invencivel.webp',
+  './assets/capas/donghua-imperador-nivel-ano.webp'
 ];
 
 self.addEventListener('install', function (e) {
