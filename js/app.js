@@ -6,7 +6,7 @@
 ================================================================ */
 (function () {
   'use strict';
-  window.DLX_VERSION = '20261229-13'; // marcador anti-mistura de versões
+  window.DLX_VERSION = '20261229-14'; // marcador anti-mistura de versões
   var store = DLXStore.createStore(window.localStorage);
   store.load();
 
@@ -52,7 +52,7 @@
                  'j-tokusatsu': 'Tokusatsu japonês' };
   var GENRE = { romance: 'Romance', fantasy: 'Fantasia', action: 'Ação', comedy: 'Comédia',
                 kids: 'Infantil', cultivo: 'Cultivo', sistema: 'Sistema', drama: 'Drama',
-                musica: 'Música e dança' };
+                musica: 'Música e dança', culinaria: 'Culinária' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -70,6 +70,8 @@
     parts.push(t.audio === 'dubbed' ? 'Dublado' : 'Legendado');
     if (t.type === 'series' && !t.short) parts.push(t.episodes.length + ' eps');
     if (t.short) parts.push(t.vertical ? 'Short 9:16' : 'Short 16:9');
+    if (t.short && t.vertical && t.audio === 'dubbed') parts.push('dublagem IA');
+    if (t.short && !t.vertical) parts.push('pessoas reais');
     return parts.join(' · ');
   }
   function toast(msg) {
@@ -95,12 +97,12 @@
   }
   var SECTIONS = [
     { id: 'doramas', label: 'Doramas', icon: '🎭' },
+    { id: 'shorts', label: 'Shorts', icon: '📱' },
     { id: 'animes', label: 'Animes', icon: '🌸' },
     { id: 'tokusatsu', label: 'Tokusatsu', icon: '🦸' },
     { id: 'desenhos', label: 'Desenhos', icon: '🧸' },
     { id: 'filmes', label: 'Filmes', icon: '🎬' },
     { id: 'series', label: 'Séries', icon: '📺' },
-    { id: 'shorts', label: 'Shorts', icon: '📱' },
     { id: 'mylist', label: 'Minha Lista', icon: '🔖' }
   ];
   function allowedSections() {
@@ -125,7 +127,9 @@
     var sub = opts.sub || meta(t);
     var inner =
       '<button class="card' + (t.vertical ? ' vertical' : '') + '" data-open="' + t.uid + '">' +
-        '<span class="thumb"><img loading="lazy" src="' + esc(t.thumb) + '" alt="">' +
+        '<span class="thumb">' +
+          (t.vertical ? '<span class="thumb-blur" style="background-image:url(\'' + esc(t.thumb) + '\')"></span>' : '') +
+          '<img loading="lazy" src="' + esc(t.thumb) + '" alt="">' +
           '<span class="tag">' + (t.audio === 'dubbed' ? 'Dublado' : 'Legendado') + '</span>' +
           '<span class="play">▶</span></span>' +
         '<h3>' + esc(cleanTitle(t)) + '</h3><p class="sub">' + esc(sub) + '</p>' +
@@ -154,7 +158,7 @@
   }
 
   /* ── telas ────────────────────────────────────────────────────── */
-  var view = 'doramas', detailUid = null, shortsFilter = 'all', entered = false;
+  var view = 'doramas', detailUid = null, shortsFilter = 'all', shortsCat = 'all', entered = false;
   var animeFilter = 'serie-anime';
   var app = document.getElementById('app');
 
@@ -390,6 +394,10 @@
       .filter(function (t) { return t && t.secao === 'doramas' && visible(t); });
     app.innerHTML = hero() + continueRow() +
       row('Minha Lista', favs) +
+      row('📱 Shorts verticais 9:16', sectionTitles('shorts').filter(function (t) { return t.vertical; }),
+        { small: 'mini-doramas completos · dublagem IA' }) +
+      row('Shorts horizontais 16:9', sectionTitles('shorts').filter(function (t) { return !t.vertical; }),
+        { small: 'pessoas reais · legendado oficial' }) +
       row('Dublados completos', pool.filter(function (t) { return t.audio === 'dubbed'; })) +
       row('Romance e CEO / riqueza', byKeywords(['ceo', 'bilionari', 'herdeiro', 'presidente', 'romance'], pool).slice(0, 16)) +
       row('Sistema e transmigração', byKeywords(['sistema', 'transmigr', 'renasc', 'reencarn'], pool)) +
@@ -398,6 +406,8 @@
       row('Comédia', pool.filter(function (t) { return t.genre === 'comedy'; })) +
       row('Música e dança', visibleTitles().filter(function (t) {
         return t.genre === 'musica' && (t.secao === 'doramas' || t.secao === 'shorts'); })) +
+      row('🍳 Culinária', visibleTitles().filter(function (t) {
+        return t.genre === 'culinaria' || (t.genres || []).indexOf('culinaria') !== -1; })) +
       row('Recém-adicionados', pool.slice(-16).reverse()) +
       becauseRow() +
       row('Todos os doramas', pool);
@@ -503,16 +513,32 @@
     else if (view === 'filmes') gridPage('Filmes', 'Filmes completos dublados',
       sectionTitles('filmes'));
     else if (view === 'shorts') {
+      var CATS = [['all','Todas'],['riqueza','💰 Riqueza/CEO'],['romance','❤️ Romance'],
+        ['drama','🎭 Drama'],['vinganca','⚔️ Vingança'],['sistema','🖥️ Sistema'],
+        ['transmigracao','🌀 Transmigração'],['cultivo','🧘 Cultivo'],
+        ['artes-marciais','🥋 Artes marciais'],['acao','💥 Luta/Ação'],
+        ['aventura','🗺️ Aventura'],['comedia','😂 Comédia'],
+        ['culinaria','🍳 Culinária'],['musica','🎵 Música']];
+      var allShorts = sectionTitles('shorts');
+      var fmt = allShorts.filter(function (t) {
+        return shortsFilter === 'all' || (shortsFilter === 'vertical') === t.vertical;
+      });
       var chips = '<div class="chips">' +
         [['all', 'Todos'], ['vertical', 'Verticais 9:16'], ['horizontal', 'Horizontais 16:9']]
           .map(function (c) {
             return '<button class="chip' + (shortsFilter === c[0] ? ' active' : '') +
               '" data-shorts-filter="' + c[0] + '">' + c[1] + '</button>';
-          }).join('') + '</div>';
-      var list = sectionTitles('shorts').filter(function (t) {
-        return shortsFilter === 'all' || (shortsFilter === 'vertical') === t.vertical;
+          }).join('') + '</div><div class="chips">' +
+        CATS.map(function (c) {
+          var n = c[0] === 'all' ? fmt.length
+            : fmt.filter(function (t) { return (t.genres || []).indexOf(c[0]) !== -1; }).length;
+          return '<button class="chip' + (shortsCat === c[0] ? ' active' : '') +
+            '" data-shorts-cat="' + c[0] + '">' + c[1] + ' · ' + n + '</button>';
+        }).join('') + '</div>';
+      var list = fmt.filter(function (t) {
+        return shortsCat === 'all' || (t.genres || []).indexOf(shortsCat) !== -1;
       });
-      gridPage('Shorts', 'Mini-doramas completos: sistema, CEO, vingança e mais', list, chips);
+      gridPage('Shorts', 'Mini-doramas completos num vídeo só. Verticais 9:16: dublagem IA. Horizontais 16:9: pessoas reais, legendado oficial.', list, chips);
     }
     else if (view === 'mylist') {
       var favs = store.favorites().map(function (u) { return BY_UID[u]; })
@@ -624,7 +650,7 @@
     var list = visibleTitles().filter(function (t) {
       var hay = plain([t.title, t.titleOriginal, t.cast, t.desc,
         REGION[t.region], GENRE[t.genre], (t.genres || []).join(' '),
-        t.genre === 'musica' ? 'musica danca' : '', t.audio === 'dubbed' ? 'dublado' : 'legendado',
+        t.genre === 'musica' ? 'musica danca' : '', t.genre === 'culinaria' ? 'culinaria comida chef' : '', t.audio === 'dubbed' ? 'dublado' : 'legendado',
         t.short ? 'short mini' : '',
         t.animeTipo ? 'anime ' + DLXStore.ANIME_TYPES[t.animeTipo] : ''].join(' '));
       return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
@@ -935,6 +961,8 @@
     if (rate) { store.setRating(detailUid, parseInt(rate.getAttribute('data-rate'), 10)); render(); return; }
     var sf = e.target.closest('[data-shorts-filter]');
     if (sf) { shortsFilter = sf.getAttribute('data-shorts-filter'); render(); return; }
+    var sc = e.target.closest('[data-shorts-cat]');
+    if (sc) { shortsCat = sc.getAttribute('data-shorts-cat'); render(); return; }
     var af = e.target.closest('[data-anime-filter]');
     if (af) { animeFilter = af.getAttribute('data-anime-filter'); render(); }
   });
