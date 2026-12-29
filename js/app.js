@@ -6,7 +6,7 @@
 ================================================================ */
 (function () {
   'use strict';
-  window.DLX_VERSION = '20261229-17'; // marcador anti-mistura de versões
+  window.DLX_VERSION = '20261229-18'; // marcador anti-mistura de versões
   var store = DLXStore.createStore(window.localStorage);
   store.load();
 

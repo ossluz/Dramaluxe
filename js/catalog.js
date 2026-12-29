@@ -1,6 +1,6 @@
 /* ================================================================
    DramaLuxe — catalog.js (catálogo pessoal, uso pessoal, sem divulgação)
-   203 títulos · 3777 vídeos (29/12/2026)
+   228 títulos · 3802 vídeos (29/12/2026)
    Critério: só player integrado público, PT-BR dublado/legendado,
    mínimo de 480p, foto e classificação correta. Embed/qualidade
    de cada título ainda devem ser testados no player.
@@ -5140,6 +5140,619 @@ window.CATALOG = {
       "cast": "D.Y. Sao, Brian Le, Byron Bishop",
       "rating": "",
       "desc": "Agente especial se infiltra no submundo de Bangkok assumindo a identidade de um traficante para desmantelar um sindicato do crime. Muay Thai. Filme completo dublado PT-BR (Swen Filmes)."
+    },
+    {
+      "key": "filme-hua-mulan",
+      "secao": "filmes",
+      "idade": 12,
+      "title": "Hua Mulan",
+      "titleOriginal": "Hua Mulan (2020)",
+      "region": "c-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "guerra",
+        "romance"
+      ],
+      "audio": "dubbed",
+      "year": 2020,
+      "cast": "Liu Chuxuan, Li Mao",
+      "rating": "",
+      "desc": "Mulan se disfarça de homem para lutar no lugar do pai. Filme chinês completo em português (Moxi, oficial); confirmar dublado/legendado e 480p no player.",
+      "thumb": "https://i.ytimg.com/vi/NSdqfq-Z1CM/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "NSdqfq-Z1CM",
+      "episodes": [
+        "NSdqfq-Z1CM"
+      ]
+    },
+    {
+      "key": "filme-mestre-de-kung-fu-su-qier",
+      "secao": "filmes",
+      "idade": 12,
+      "title": "Mestre de Kung Fu: Su Qier",
+      "titleOriginal": "Drunken Fist",
+      "region": "c-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "artes-marciais",
+        "wuxia"
+      ],
+      "audio": "dubbed",
+      "year": 2021,
+      "cast": "Xu Minghu, Jin Ning, Norman Chui",
+      "rating": "",
+      "desc": "Su Qier, mestre do punho bêbado, enfrenta rivais em duelos de kung fu. Completo dublado PT HD (Moxi, oficial).",
+      "thumb": "https://i.ytimg.com/vi/bSp29K0HTFw/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "bSp29K0HTFw",
+      "episodes": [
+        "bSp29K0HTFw"
+      ]
+    },
+    {
+      "key": "filme-magic-man",
+      "secao": "filmes",
+      "idade": 12,
+      "title": "Magic Man",
+      "titleOriginal": "Magic Man",
+      "region": "c-drama",
+      "genre": "fantasy",
+      "genres": [
+        "acao",
+        "fantasia"
+      ],
+      "audio": "dubbed",
+      "year": 2022,
+      "cast": "Shi Xingyu, Yao Xingtong, Norman Chui",
+      "rating": "",
+      "desc": "Homem com poderes sobrenaturais na China republicana. Completo dublado PT HD (Moxi, oficial).",
+      "thumb": "https://i.ytimg.com/vi/VcQEm8znIg8/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "VcQEm8znIg8",
+      "episodes": [
+        "VcQEm8znIg8"
+      ]
+    },
+    {
+      "key": "filme-atravessando-limites",
+      "secao": "filmes",
+      "idade": 14,
+      "title": "Atravessando Limites",
+      "titleOriginal": "Break Through",
+      "region": "c-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "drama"
+      ],
+      "audio": "dubbed",
+      "year": 2021,
+      "cast": "Ren Tianye, Chen Zhipeng",
+      "rating": "",
+      "desc": "Missão de resgate sob fogo cruzado. Completo dublado PT (YOUKU Portuguese, oficial).",
+      "thumb": "https://i.ytimg.com/vi/Q96Q16g3Cjc/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "Q96Q16g3Cjc",
+      "episodes": [
+        "Q96Q16g3Cjc"
+      ]
+    },
+    {
+      "key": "filme-a-rainha-dos-franco-atiradores",
+      "secao": "filmes",
+      "idade": 14,
+      "title": "A Rainha dos Franco-Atiradores",
+      "titleOriginal": "The King of Snipers",
+      "region": "c-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "crime",
+        "guerra"
+      ],
+      "audio": "dubbed",
+      "year": 2023,
+      "cast": "Yang Xing, Henry Prince Mak",
+      "rating": "",
+      "desc": "Atirador de elite em missão de assassinato e vingança. Completo dublado PT (YOUKU Portuguese, oficial).",
+      "thumb": "https://i.ytimg.com/vi/RP80tO8I160/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "RP80tO8I160",
+      "episodes": [
+        "RP80tO8I160"
+      ]
+    },
+    {
+      "key": "filme-as-cacadoras",
+      "secao": "filmes",
+      "idade": 14,
+      "title": "As Caçadoras",
+      "titleOriginal": "Bounty Maid",
+      "region": "c-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "artes-marciais",
+        "crime"
+      ],
+      "audio": "dubbed",
+      "year": 0,
+      "cast": "Sun Dandan, Bai Ke, Wang Ruofei",
+      "rating": "",
+      "desc": "Caçadoras de recompensa em ação e kung fu. Completo dublado PT HD (Moxi, oficial); ano a confirmar.",
+      "thumb": "https://i.ytimg.com/vi/VjBOBrPrUDk/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "VjBOBrPrUDk",
+      "episodes": [
+        "VjBOBrPrUDk"
+      ]
+    },
+    {
+      "key": "filme-mae-contratada",
+      "secao": "filmes",
+      "idade": 12,
+      "title": "Mãe Contratada",
+      "titleOriginal": "",
+      "region": "c-drama",
+      "genre": "romance",
+      "genres": [
+        "romance",
+        "drama",
+        "riqueza"
+      ],
+      "audio": "dubbed",
+      "year": 0,
+      "cast": "",
+      "rating": "",
+      "desc": "Romance de CEO e contrato com criança no meio. Completo em português HD (Moxi, oficial); confirmar dublado/legendado no player.",
+      "thumb": "https://i.ytimg.com/vi/Oa1l3m96JWM/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "Oa1l3m96JWM",
+      "episodes": [
+        "Oa1l3m96JWM"
+      ]
+    },
+    {
+      "key": "filme-espada-selvagem",
+      "secao": "filmes",
+      "idade": 14,
+      "title": "Espada Selvagem",
+      "titleOriginal": "Butterfly and Sword",
+      "region": "c-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "wuxia",
+        "fantasia",
+        "romance"
+      ],
+      "audio": "dubbed",
+      "year": 1993,
+      "cast": "Tony Leung, Michelle Yeoh, Donnie Yen, Joey Wong",
+      "rating": "",
+      "desc": "Clássico wuxia de Hong Kong com dublagem clássica PT-BR. Upload não-oficial; testar qualidade/remoção.",
+      "thumb": "https://i.ytimg.com/vi/fsd-py4toSs/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "fsd-py4toSs",
+      "episodes": [
+        "fsd-py4toSs"
+      ]
+    },
+    {
+      "key": "filme-kamen-rider-agito-guerra-paranormal",
+      "secao": "filmes",
+      "idade": 12,
+      "title": "Kamen Rider Agito: Guerra Paranormal",
+      "titleOriginal": "Agito: Chounouryoku Sensou",
+      "region": "j-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "ficcao",
+        "tokusatsu"
+      ],
+      "audio": "subbed",
+      "year": 2026,
+      "cast": "",
+      "rating": "",
+      "desc": "Filme oficial TokuSato/Sato Company legendado PT, grátis por tempo limitado desde 16/12/2026 — janela pode fechar. Pode ir para Tokusatsu.",
+      "thumb": "https://i.ytimg.com/vi/0uAj8daEIzU/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "0uAj8daEIzU",
+      "episodes": [
+        "0uAj8daEIzU"
+      ]
+    },
+    {
+      "key": "filme-kamen-rider-zeztz-missao-de-adeus",
+      "secao": "filmes",
+      "idade": 12,
+      "title": "Kamen Rider ZEZTZ: Missão de Adeus",
+      "titleOriginal": "Kamen Rider ZEZTZ: Sayonara no Mission",
+      "region": "j-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "tokusatsu"
+      ],
+      "audio": "subbed",
+      "year": 2026,
+      "cast": "",
+      "rating": "",
+      "desc": "Filme oficial TokuSato/Sato Company legendado PT, estreou grátis no fim de dez/2026, provável janela limitada. Pode ir para Tokusatsu.",
+      "thumb": "https://i.ytimg.com/vi/qExxP4OKhfM/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "qExxP4OKhfM",
+      "episodes": [
+        "qExxP4OKhfM"
+      ]
+    },
+    {
+      "key": "filme-azumi",
+      "secao": "filmes",
+      "idade": 16,
+      "title": "Azumi",
+      "titleOriginal": "Azumi",
+      "region": "j-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "aventura"
+      ],
+      "audio": "dubbed",
+      "year": 2003,
+      "cast": "",
+      "rating": "",
+      "desc": "Jovem assassina samurai em missão mortal. Completo dublado PT, upload não-oficial; conferir duração/480p.",
+      "thumb": "https://i.ytimg.com/vi/3Ede72MpPdY/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "3Ede72MpPdY",
+      "episodes": [
+        "3Ede72MpPdY"
+      ]
+    },
+    {
+      "key": "filme-ring-2-o-chamado",
+      "secao": "filmes",
+      "idade": 14,
+      "title": "Ring 2: O Chamado",
+      "titleOriginal": "Ringu 2",
+      "region": "j-drama",
+      "genre": "drama",
+      "genres": [
+        "terror",
+        "suspense"
+      ],
+      "audio": "dubbed",
+      "year": 1999,
+      "cast": "",
+      "rating": "",
+      "desc": "Continuação do terror japonês do vídeo amaldiçoado. Dublado PT-BR HD anunciado, upload não-oficial; confirmar áudio.",
+      "thumb": "https://i.ytimg.com/vi/fSt6xOBNDbc/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "fSt6xOBNDbc",
+      "episodes": [
+        "fSt6xOBNDbc"
+      ]
+    },
+    {
+      "key": "filme-sonhos",
+      "secao": "filmes",
+      "idade": 12,
+      "title": "Sonhos",
+      "titleOriginal": "Yume (Dreams)",
+      "region": "j-drama",
+      "genre": "drama",
+      "genres": [
+        "drama",
+        "fantasia"
+      ],
+      "audio": "subbed",
+      "year": 1990,
+      "cast": "",
+      "rating": "",
+      "desc": "Antologia de Akira Kurosawa em 8 sonhos. Completo legendado PT, upload não-oficial; conferir 480p.",
+      "thumb": "https://i.ytimg.com/vi/CGel0Y1hPhw/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "CGel0Y1hPhw",
+      "episodes": [
+        "CGel0Y1hPhw"
+      ]
+    },
+    {
+      "key": "filme-os-piratas",
+      "secao": "filmes",
+      "idade": 12,
+      "title": "Os Piratas",
+      "titleOriginal": "The Pirates",
+      "region": "k-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "aventura",
+        "comedia"
+      ],
+      "audio": "dubbed",
+      "year": 2014,
+      "cast": "Kim Nam-gil, Son Ye-jin",
+      "rating": "",
+      "desc": "Piratas e bandidos disputam um tesouro no mar. Completo dublado PT HD, upload não-oficial.",
+      "thumb": "https://i.ytimg.com/vi/2IKpK4eLK3o/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "2IKpK4eLK3o",
+      "episodes": [
+        "2IKpK4eLK3o"
+      ]
+    },
+    {
+      "key": "filme-operacao-chromite",
+      "secao": "filmes",
+      "idade": 14,
+      "title": "Operação Chromite",
+      "titleOriginal": "Operation Chromite",
+      "region": "k-drama",
+      "genre": "action",
+      "genres": [
+        "guerra",
+        "acao"
+      ],
+      "audio": "dubbed",
+      "year": 2016,
+      "cast": "Liam Neeson",
+      "rating": "",
+      "desc": "Batalha de Incheon na Guerra da Coreia. Completo dublado PT, upload não-oficial.",
+      "thumb": "https://i.ytimg.com/vi/6mHLr1eDYOI/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "6mHLr1eDYOI",
+      "episodes": [
+        "6mHLr1eDYOI"
+      ]
+    },
+    {
+      "key": "filme-memorias-de-um-assassino-2017",
+      "secao": "filmes",
+      "idade": 16,
+      "title": "Memórias de um Assassino (2017)",
+      "titleOriginal": "Memoir of a Murderer",
+      "region": "k-drama",
+      "genre": "drama",
+      "genres": [
+        "suspense",
+        "crime"
+      ],
+      "audio": "dubbed",
+      "year": 2017,
+      "cast": "",
+      "rating": "",
+      "desc": "Ex-assassino com Alzheimer suspeita do namorado da filha. Não é o filme de 2003 do Bong. Dublado PT, não-oficial.",
+      "thumb": "https://i.ytimg.com/vi/iA8dOjeaZoo/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "iA8dOjeaZoo",
+      "episodes": [
+        "iA8dOjeaZoo"
+      ]
+    },
+    {
+      "key": "filme-os-sacerdotes",
+      "secao": "filmes",
+      "idade": 16,
+      "title": "Os Sacerdotes",
+      "titleOriginal": "The Priests",
+      "region": "k-drama",
+      "genre": "drama",
+      "genres": [
+        "terror",
+        "suspense"
+      ],
+      "audio": "dubbed",
+      "year": 2015,
+      "cast": "Kang Dong-won, Park So-dam",
+      "rating": "",
+      "desc": "Padres exorcistas tentam salvar uma menina possuída. Completo dublado PT HD, upload não-oficial.",
+      "thumb": "https://i.ytimg.com/vi/-7HPFQETfAU/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "-7HPFQETfAU",
+      "episodes": [
+        "-7HPFQETfAU"
+      ]
+    },
+    {
+      "key": "filme-expresso-do-amanha",
+      "secao": "filmes",
+      "idade": 16,
+      "title": "Expresso do Amanhã",
+      "titleOriginal": "Snowpiercer",
+      "region": "k-drama",
+      "genre": "action",
+      "genres": [
+        "ficcao",
+        "acao",
+        "drama"
+      ],
+      "audio": "dubbed",
+      "year": 2013,
+      "cast": "Chris Evans, Song Kang-ho",
+      "rating": "",
+      "desc": "Últimos humanos num trem que nunca para, de Bong Joon-ho. Completo dublado PT, upload não-oficial.",
+      "thumb": "https://i.ytimg.com/vi/39sp73Zsp9o/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "39sp73Zsp9o",
+      "episodes": [
+        "39sp73Zsp9o"
+      ]
+    },
+    {
+      "key": "filme-9-satra-a-lenda-do-muay-thai",
+      "secao": "filmes",
+      "idade": 12,
+      "title": "9 Satra: A Lenda do Muay Thai",
+      "titleOriginal": "The Legend of Muay Thai: 9 Satra",
+      "region": "thai-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "aventura",
+        "fantasia",
+        "animacao"
+      ],
+      "audio": "dubbed",
+      "year": 2018,
+      "cast": "",
+      "rating": "",
+      "desc": "Animação tailandesa de muay thai e fantasia. Completo dublado PT-BR (NetMovies, licenciado).",
+      "thumb": "https://i.ytimg.com/vi/mIY84hFdUuc/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "mIY84hFdUuc",
+      "episodes": [
+        "mIY84hFdUuc"
+      ]
+    },
+    {
+      "key": "filme-ong-bak-guerreiro-sagrado",
+      "secao": "filmes",
+      "idade": 16,
+      "title": "Ong Bak — Guerreiro Sagrado",
+      "titleOriginal": "Ong-Bak: Muay Thai Warrior",
+      "region": "thai-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "artes-marciais"
+      ],
+      "audio": "dubbed",
+      "year": 2003,
+      "cast": "Tony Jaa",
+      "rating": "",
+      "desc": "Jovem lutador de muay thai recupera a cabeça sagrada roubada. Dublado PT, upload antigo não-oficial; testar 480p.",
+      "thumb": "https://i.ytimg.com/vi/YBFCF7gCYJA/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "YBFCF7gCYJA",
+      "episodes": [
+        "YBFCF7gCYJA"
+      ]
+    },
+    {
+      "key": "filme-yamada-o-samurai-de-ayothaya",
+      "secao": "filmes",
+      "idade": 14,
+      "title": "Yamada — O Samurai de Ayothaya",
+      "titleOriginal": "Yamada: The Samurai of Ayothaya",
+      "region": "thai-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "drama"
+      ],
+      "audio": "subbed",
+      "year": 2010,
+      "cast": "Buakaw",
+      "rating": "",
+      "desc": "Samurai aprende muay boran na antiga Ayothaya. Legendado PT-BR declarado, não-oficial; conferir legenda/480p.",
+      "thumb": "https://i.ytimg.com/vi/T-XevurUiLg/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "T-XevurUiLg",
+      "episodes": [
+        "T-XevurUiLg"
+      ]
+    },
+    {
+      "key": "filme-baahubali-o-inicio",
+      "secao": "filmes",
+      "idade": 14,
+      "title": "Baahubali: O Início",
+      "titleOriginal": "Baahubali: The Beginning",
+      "region": "i-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "aventura",
+        "fantasia",
+        "guerra"
+      ],
+      "audio": "dubbed",
+      "year": 2015,
+      "cast": "Prabhas, Rana Daggubati",
+      "rating": "",
+      "desc": "Épico indiano de reino, guerra e vingança. Completo dublado PT-BR (Diamond Films Plus Brasil, oficial). Só parte 1.",
+      "thumb": "https://i.ytimg.com/vi/ykWufxS8Krk/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "ykWufxS8Krk",
+      "episodes": [
+        "ykWufxS8Krk"
+      ]
+    },
+    {
+      "key": "filme-a-batalha-de-um-guerreiro",
+      "secao": "filmes",
+      "idade": 16,
+      "title": "A Batalha de um Guerreiro",
+      "titleOriginal": "Rashtra Kavach Om",
+      "region": "i-drama",
+      "genre": "action",
+      "genres": [
+        "acao",
+        "suspense"
+      ],
+      "audio": "dubbed",
+      "year": 2022,
+      "cast": "Aditya Roy Kapur",
+      "rating": "",
+      "desc": "Comando das forças especiais em missão de resgate. Completo dublado PT-BR (Film Plus, licenciado).",
+      "thumb": "https://i.ytimg.com/vi/fTVv4buPYjY/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "fTVv4buPYjY",
+      "episodes": [
+        "fTVv4buPYjY"
+      ]
+    },
+    {
+      "key": "filme-todos-somos-herois",
+      "secao": "filmes",
+      "idade": 12,
+      "title": "Todos Somos Heróis",
+      "titleOriginal": "2018: Everyone Is a Hero",
+      "region": "i-drama",
+      "genre": "drama",
+      "genres": [
+        "drama",
+        "acao"
+      ],
+      "audio": "dubbed",
+      "year": 2023,
+      "cast": "Tovino Thomas",
+      "rating": "",
+      "desc": "Enchentes de Kerala e heróis comuns salvando vidas. Completo dublado PT-BR (Adrenalina Pura TV).",
+      "thumb": "https://i.ytimg.com/vi/-mgYbKkLOKo/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "-mgYbKkLOKo",
+      "episodes": [
+        "-mgYbKkLOKo"
+      ]
+    },
+    {
+      "key": "filme-hacker-privacidade-violada",
+      "secao": "filmes",
+      "idade": 16,
+      "title": "Hacker — Privacidade Violada",
+      "titleOriginal": "Hacked",
+      "region": "i-drama",
+      "genre": "drama",
+      "genres": [
+        "suspense"
+      ],
+      "audio": "dubbed",
+      "year": 2020,
+      "cast": "Hina Khan",
+      "rating": "",
+      "desc": "Jovem hacker obcecado invade a vida de uma mulher. Completo dublado PT-BR (Film Plus, licenciado).",
+      "thumb": "https://i.ytimg.com/vi/hHAnaZ2MbsQ/hqdefault.jpg",
+      "platform": "youtube",
+      "id": "hHAnaZ2MbsQ",
+      "episodes": [
+        "hHAnaZ2MbsQ"
+      ]
     }
   ],
   "animes": [
@@ -8446,7 +9059,7 @@ window.CATALOG = {
     "ascensao-imortal",
     "a-noiva-do-general"
   ]
-};
+};;
 window.CATALOG.getAllIds = function(){
   const ids = new Set();
   CATALOG.series.forEach(s=>s.episodes.forEach(ep=>ids.add(typeof ep==='string'?ep:ep.id)));
