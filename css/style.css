@@ -259,3 +259,38 @@ body.kids .row h2{font-size:23px}
 .guard-item .gi small{display:block;color:var(--muted)}
 .guard-item select{background:var(--bg2);color:var(--text);border:1px solid var(--line);
   border-radius:99px;padding:8px 9px;font-weight:700}
+
+/* carrossel do destaque: swipe sem travar a rolagem vertical da página */
+.hero{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hero img.bg{-webkit-user-drag:none;pointer-events:none}
+.hero.hero-dragging{cursor:grabbing}
+.hero-actions .btn,.hero-dots button,.hero-nav{user-select:none;-webkit-user-select:none}
+.hero-anim-next .hero-body,.hero-anim-next img.bg{animation:heroInNext .35s ease both}
+.hero-anim-prev .hero-body,.hero-anim-prev img.bg{animation:heroInPrev .35s ease both}
+@keyframes heroInNext{from{opacity:.25;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes heroInPrev{from{opacity:.25;transform:translateX(-26px)}to{opacity:1;transform:none}}
+/* pontinhos clicáveis (área de toque maior que a barrinha visual) */
+.hero-dots{position:relative;z-index:2;align-items:center}
+.hero-dots button{appearance:none;border:0;background:transparent;cursor:pointer;
+  width:28px;height:26px;padding:0;position:relative;border-radius:99px}
+.hero-dots button::after{content:"";position:absolute;left:4px;right:4px;top:50%;
+  height:3px;margin-top:-1.5px;border-radius:2px;background:rgba(255,255,255,.35)}
+.hero-dots button.on::after{background:linear-gradient(90deg,#a855f7,#ec4899)}
+.hero-dots button:focus-visible,.hero-nav:focus-visible{outline:2px solid #ec4899;outline-offset:2px}
+/* setas: visíveis no desktop (no celular, swipe + pontinhos) */
+.hero-nav{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+  background:rgba(10,6,20,.55);color:#fff;font-size:30px;line-height:1;cursor:pointer;
+  align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.hero-nav:hover{background:rgba(168,85,247,.65)}
+.hero-prev{left:14px}.hero-next{right:14px}
+@media (min-width:721px) and (hover:hover){
+  .hero-nav{display:flex}
+  .hero-body{padding-left:76px;padding-right:76px}
+  .hero{cursor:grab}
+  .hero.hero-dragging{cursor:grabbing}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-anim-next .hero-body,.hero-anim-next img.bg,
+  .hero-anim-prev .hero-body,.hero-anim-prev img.bg{animation:none}
+}
