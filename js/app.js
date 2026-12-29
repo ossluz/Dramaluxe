@@ -156,25 +156,47 @@
   var animeFilter = 'serie-anime';
   var app = document.getElementById('app');
 
-  function hero() {
-    var feat = (CATALOG.featured || []).map(function (k) { return BY_UID['series_' + k]; })
+  /* ── destaque (carrossel): swipe, mouse, setas, pontinhos, auto ── */
+  var heroIdx = null, heroTimer = null, heroAnim = '';
+  var heroSuppressClickUntil = 0, heroMouseDrag = null;
+  var HERO_AUTO_MS = 7000, HERO_RESUME_MS = 10000, HERO_SWIPE_PX = 48;
+  function featuredList() {
+    return (CATALOG.featured || []).map(function (k) { return BY_UID['series_' + k]; })
       .filter(function (t) { return t && t.secao === 'doramas' && visible(t); });
-    var t = feat[new Date().getDate() % Math.max(1, feat.length)] ||
-      sectionTitles('doramas')[0];
+  }
+  function hero() {
+    var feat = featuredList();
+    if (heroIdx == null || heroIdx >= feat.length) {
+      heroIdx = feat.length ? new Date().getDate() % feat.length : 0;
+    }
+    var t = feat[heroIdx] || sectionTitles('doramas')[0];
     if (!t) return '';
     var p = store.progressOf(t.uid);
     var art = t.hero || null; // capa exclusiva já traz o título grande na arte
     var dots = feat.length > 1
-      ? '<div class="hero-dots" aria-hidden="true">' + feat.map(function (f) {
-          return '<i class="' + (f.uid === t.uid ? 'on' : '') + '"></i>';
+      ? '<div class="hero-dots" role="tablist" aria-label="Destaques">' + feat.map(function (f, i) {
+          return '<button type="button" role="tab" data-hero-dot="' + i + '"' +
+            ' class="' + (i === heroIdx ? 'on' : '') + '"' +
+            ' aria-selected="' + (i === heroIdx) + '"' +
+            ' aria-label="Destaque ' + (i + 1) + ' de ' + feat.length + ': ' +
+            esc(cleanTitle(f)) + '"></button>';
         }).join('') + '</div>' : '';
+    var nav = feat.length > 1
+      ? '<button type="button" class="hero-nav hero-prev" data-hero-nav="-1" ' +
+          'aria-label="Destaque anterior">‹</button>' +
+        '<button type="button" class="hero-nav hero-next" data-hero-nav="1" ' +
+          'aria-label="Próximo destaque">›</button>' : '';
     var heroImg = art || t.thumb || '';
     var heroFallback = art && t.thumb
       ? ' onerror="this.onerror=null;this.src=\'' + esc(t.thumb) + '\';this.parentNode.classList.remove(\'hero-art\')"'
       : ' onerror="this.remove()"';
-    return '<section class="hero' + (art ? ' hero-art' : '') + '">' +
-      (heroImg ? '<img class="bg" src="' + esc(heroImg) + '" alt="' +
+    var anim = heroAnim; heroAnim = '';
+    return '<section class="hero' + (art ? ' hero-art' : '') +
+      (anim ? ' hero-anim-' + anim : '') + '" data-hero ' +
+      'aria-roledescription="carrossel" aria-label="Destaques">' +
+      (heroImg ? '<img class="bg" draggable="false" src="' + esc(heroImg) + '" alt="' +
         (art ? esc(cleanTitle(t)) : '') + '"' + heroFallback + '>' : '') +
+      nav +
       '<div class="hero-body"><span class="badge">Destaque</span>' +
       (art ? '' : '<h1>' + esc(cleanTitle(t)) + '</h1>') +
       '<p class="meta">' + esc(meta(t)) +
@@ -186,6 +208,143 @@
         (store.isFavorite(t.uid) ? '✓ Na Minha Lista' : '+ Minha Lista') + '</button>' +
       '<button class="btn btn-ghost" data-open="' + t.uid + '">Detalhes</button>' +
       '</div>' + dots + '</div></section>';
+  }
+  function stopHeroAuto() {
+    if (heroTimer) { clearTimeout(heroTimer); heroTimer = null; }
+  }
+  function scheduleHeroAuto(delay) {
+    stopHeroAuto();
+    if (view !== 'doramas' || featuredList().length < 2) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    heroTimer = setTimeout(function () {
+      heroTimer = null;
+      var el = app.querySelector('[data-hero]');
+      // Pausa (sem avançar) se a aba está oculta ou o destaque já saiu da tela,
+      // para não trocar a capa nem empurrar a página enquanto a pessoa lê abaixo.
+      var rect = el ? el.getBoundingClientRect() : null;
+      if (!el || document.hidden || (rect.height > 0 && rect.bottom <= 0)) {
+        scheduleHeroAuto(HERO_AUTO_MS); return;
+      }
+      goHero(heroIdx + 1, 'next', false);
+    }, delay == null ? HERO_AUTO_MS : delay);
+  }
+  function refreshHero() {
+    var el = app.querySelector('[data-hero]');
+    if (!el) { scheduleHeroAuto(); return; }
+    el.outerHTML = hero();
+    bindHero();
+  }
+  function goHero(idx, dir, manual) {
+    var n = featuredList().length;
+    if (n < 2) return;
+    heroIdx = ((idx % n) + n) % n;
+    heroAnim = dir || 'next';
+    refreshHero();
+    // Interagiu: a rotação pausa e só retoma depois de um respiro maior.
+    scheduleHeroAuto(manual ? HERO_RESUME_MS : HERO_AUTO_MS);
+  }
+  function bindHero() {
+    var el = app.querySelector('[data-hero]');
+    if (!el || el._heroBound) return;
+    el._heroBound = true;
+    var startX = 0, startY = 0, tracking = false, horizontal = false, fromMouse = false;
+
+    function begin(x, y, mouse) {
+      startX = x; startY = y; tracking = true; horizontal = false; fromMouse = !!mouse;
+      stopHeroAuto(); // pausa ao interagir
+    }
+    function move(x, y, e) {
+      if (!tracking) return;
+      var dx = x - startX, dy = y - startY;
+      if (!horizontal && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        horizontal = true;
+        el.classList.add('hero-dragging');
+      }
+      if (horizontal && e && e.cancelable) e.preventDefault(); // gesto é do carrossel, não da página
+    }
+    function end(x, y) {
+      if (!tracking) return;
+      tracking = false;
+      if (fromMouse) heroMouseDrag = null;
+      el.classList.remove('hero-dragging');
+      var dx = x - startX, dy = y - startY;
+      if (horizontal && Math.abs(dx) >= HERO_SWIPE_PX && Math.abs(dx) > Math.abs(dy)) {
+        heroSuppressClickUntil = Date.now() + 600; // swipe não vira clique nos botões
+        goHero(heroIdx + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev', true);
+      } else {
+        scheduleHeroAuto(HERO_RESUME_MS); // toque/arrasto curto: retoma depois
+      }
+    }
+    function cancel() {
+      if (!tracking) return;
+      tracking = false;
+      el.classList.remove('hero-dragging');
+      scheduleHeroAuto(HERO_RESUME_MS);
+    }
+
+    /* toque: touch-action:pan-y no CSS mantém a rolagem vertical da página */
+    el.addEventListener('touchstart', function (e) {
+      var t = e.changedTouches && e.changedTouches[0];
+      if (t) begin(t.clientX, t.clientY, false);
+    }, { passive: true });
+    el.addEventListener('touchmove', function (e) {
+      var t = e.changedTouches && e.changedTouches[0];
+      if (t) move(t.clientX, t.clientY, e);
+    }, { passive: false });
+    el.addEventListener('touchend', function (e) {
+      var t = e.changedTouches && e.changedTouches[0];
+      if (t) end(t.clientX, t.clientY); else cancel();
+    }, { passive: true });
+    el.addEventListener('touchcancel', cancel, { passive: true });
+
+    /* mouse: arrastar (clique normal nos botões continua funcionando).
+       move/up ficam no document para o arrasto terminar fora do hero,
+       registrados uma única vez apontando para o gesto atual. */
+    el.addEventListener('mousedown', function (e) {
+      if (e.button !== 0) return;
+      heroMouseDrag = { move: move, end: end };
+      begin(e.clientX, e.clientY, true);
+    });
+    if (!bindHero._mouseWired) {
+      bindHero._mouseWired = true;
+      document.addEventListener('mousemove', function (e) {
+        if (heroMouseDrag) heroMouseDrag.move(e.clientX, e.clientY, e);
+      });
+      document.addEventListener('mouseup', function (e) {
+        if (!heroMouseDrag) return;
+        var d = heroMouseDrag; heroMouseDrag = null;
+        d.end(e.clientX, e.clientY);
+      });
+    }
+
+    /* swipe não dispara Assistir/Minha Lista/Detalhes nem pontinho/seta */
+    el.addEventListener('click', function (e) {
+      if (Date.now() < heroSuppressClickUntil) {
+        e.preventDefault(); e.stopPropagation();
+      }
+    }, true);
+
+    el.querySelectorAll('[data-hero-dot]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = parseInt(b.getAttribute('data-hero-dot'), 10);
+        if (i !== heroIdx) goHero(i, i > heroIdx ? 'next' : 'prev', true);
+        else scheduleHeroAuto(HERO_RESUME_MS);
+      });
+    });
+    el.querySelectorAll('[data-hero-nav]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = parseInt(b.getAttribute('data-hero-nav'), 10);
+        goHero(heroIdx + d, d > 0 ? 'next' : 'prev', true);
+      });
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goHero(heroIdx + 1, 'next', true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goHero(heroIdx - 1, 'prev', true); }
+    });
+    el.addEventListener('mouseenter', stopHeroAuto);
+    el.addEventListener('mouseleave', function () { scheduleHeroAuto(HERO_RESUME_MS); });
+    el.addEventListener('focusin', stopHeroAuto);
+    el.addEventListener('focusout', function () { scheduleHeroAuto(HERO_RESUME_MS); });
   }
 
   function continueRow() {
@@ -229,6 +388,8 @@
       row('Recém-adicionados', pool.slice(-16).reverse()) +
       becauseRow() +
       row('Todos os doramas', pool);
+    bindHero();
+    scheduleHeroAuto();
   }
 
   function kidsHome() {
@@ -283,6 +444,7 @@
 
   function render() {
     if (!entered) return;
+    if (view !== 'doramas') stopHeroAuto();
     buildNav();
     document.querySelectorAll('[data-nav]').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-nav') === view);
@@ -729,6 +891,8 @@
 
   /* ── eventos globais ──────────────────────────────────────────── */
   document.addEventListener('click', function (e) {
+    if (Date.now() < heroSuppressClickUntil && e.target.closest &&
+        e.target.closest('[data-hero]')) return; // clique fantasma do swipe
     var nav = e.target.closest('[data-nav]');
     if (nav) {
       var v = nav.getAttribute('data-nav');
