@@ -11,8 +11,8 @@
       fallback. Agora só resposta ok entra no cache.
    Caminhos relativos: funciona no GitHub Pages em subpasta.
    Vídeo nunca é cacheado. */
-var VERSION = '20261229-16';
-var CACHE = 'dramaluxe-v3-20';
+var VERSION = '20261229-17';
+var CACHE = 'dramaluxe-v3-21';
 var CORE = [
   './', './index.html', './version.json',
   './css/style.css?v=' + VERSION, './manifest.webmanifest',
