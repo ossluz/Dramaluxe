@@ -32,6 +32,11 @@ window.Player = (() => {
       watch:(id)=>`https://vimeo.com/${id}`,
       label:'Vimeo',color:'#1ab7ea',icon:'fas fa-play-circle',
     },
+    tokyvideo:{
+      embed:(id)=>`https://www.tokyvideo.com/embed/${id}`,
+      watch:(id)=>`https://www.tokyvideo.com/video/${id}`,
+      label:'TokyVideo',color:'#e91e63',icon:'fas fa-play-circle',
+    },
   };
 
   // Qualidades disponíveis no YT
