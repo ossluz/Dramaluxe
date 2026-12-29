@@ -44,12 +44,33 @@ a{color:inherit;text-decoration:none}
   padding:11px 18px;color:var(--text);font-size:16px;outline:none}
 .searchbar input:focus{border-color:var(--purple)}
 
-/* destaque */
-.hero{position:relative;min-height:52vh;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,rgba(236,72,153,.45),transparent 55%),radial-gradient(100% 80% at 10% 0%,rgba(168,85,247,.5),transparent 60%),linear-gradient(160deg,#2a1245,#12081f 70%)}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
-.hero::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(10,10,16,.15),rgba(10,10,16,.55) 55%,var(--bg))}
-.hero-body{position:relative;z-index:1;padding:26px 18px;max-width:640px}
+/* destaque — responsivo sem cortar a arte:
+   a capa é 16:9 e o título vem embutido nela, então nada de
+   object-fit:cover num hero alto (no celular isso ampliava a arte
+   e cortava as laterais/título). A caixa da arte (.hero-media) tem
+   a mesma proporção 16:9 da capa e a imagem vai com contain:
+   celular/tablet = arte inteira na largura toda, texto e botões
+   abaixo dela (sem cobrir o título); computador = arte e texto
+   lado a lado. Se a caixa ficar mais larga/alta que 16:9 (teto de
+   altura, tela deitada), a cópia desfocada da própria capa
+   (.bg-blur) preenche as sobras e a arte continua inteira. */
+.hero{position:relative;display:flex;flex-direction:column;align-items:stretch;
+  overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,rgba(236,72,153,.45),transparent 55%),radial-gradient(100% 80% at 10% 0%,rgba(168,85,247,.5),transparent 60%),linear-gradient(160deg,#2a1245,#12081f 70%)}
+.hero-media{position:relative;width:100%;aspect-ratio:16/9;flex:0 0 auto;
+  max-height:min(72dvh,640px);overflow:hidden}
+.hero img.bg-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:blur(28px) brightness(.5) saturate(1.25);transform:scale(1.18)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;z-index:1;
+  object-fit:contain;object-position:center}
+.hero-body{position:relative;z-index:1;padding:18px;width:100%;max-width:760px}
+@media (max-width:720px){ .hero p{-webkit-line-clamp:2} }
+@media (min-width:1024px){
+  .hero{flex-direction:row;align-items:stretch}
+  .hero-media{flex:1 1 auto;width:auto;aspect-ratio:auto;max-height:none;
+    min-height:min(58dvh,540px)}
+  .hero-body{flex:0 0 min(400px,38%);max-width:400px;align-self:center;
+    padding:32px 40px 32px 28px}
+}
 .badge{display:inline-block;padding:4px 10px;border-radius:6px;background:var(--grad);
   font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
 .hero h1{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:12px 0 8px}
@@ -175,10 +196,9 @@ a{color:inherit;text-decoration:none}
 @media (max-width:720px){ .tabs{display:none} .btn-google span.txt{display:none} }
 @media (min-width:721px){ .bottomnav{display:none} body{padding-bottom:0} }
 
-/* capa exclusiva de destaque: título já vem na arte */
-.hero-art img.bg{opacity:1;object-position:center 30%}
-.hero-art::after{background:linear-gradient(180deg,rgba(10,6,20,.05) 40%,rgba(10,6,20,.88) 88%,var(--bg))}
-.hero-art .hero-body{padding-top:34vh}
+/* capa exclusiva de destaque: título já vem na arte e aparece
+   inteiro (contain, sem degradê nem texto por cima dela) */
+.hero-art img.bg{object-position:center}
 .hero-dots{display:flex;gap:6px;margin-top:14px}
 .hero-dots i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
 .hero-dots i.on{background:linear-gradient(90deg,#a855f7,#ec4899)}
@@ -262,7 +282,7 @@ body.kids .row h2{font-size:23px}
 
 /* carrossel do destaque: swipe sem travar a rolagem vertical da página */
 .hero{touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.hero img.bg{-webkit-user-drag:none;pointer-events:none}
+.hero img.bg,.hero img.bg-blur{-webkit-user-drag:none;pointer-events:none}
 .hero.hero-dragging{cursor:grabbing}
 .hero-actions .btn,.hero-dots button,.hero-nav{user-select:none;-webkit-user-select:none}
 .hero-anim-next .hero-body,.hero-anim-next img.bg{animation:heroInNext .35s ease both}
@@ -285,8 +305,7 @@ body.kids .row h2{font-size:23px}
 .hero-nav:hover{background:rgba(168,85,247,.65)}
 .hero-prev{left:14px}.hero-next{right:14px}
 @media (min-width:721px) and (hover:hover){
-  .hero-nav{display:flex}
-  .hero-body{padding-left:76px;padding-right:76px}
+  .hero-nav{display:flex;z-index:2}
   .hero{cursor:grab}
   .hero.hero-dragging{cursor:grabbing}
 }
