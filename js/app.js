@@ -1,7 +1,8 @@
 /* ================================================================
-   DramaLuxe v3 — app.js (Pacote C: organização Opção C)
-   Abas Séries/Filmes/Shorts/Minha Lista, destaque, fileiras,
-   detalhe com episódios, busca sem acento, menu do perfil.
+   DramaLuxe v3 — app.js
+   Abertura animada → login (se não logado) → Quem está assistindo?
+   → seções sem misturar (Doramas/Animes/Filmes/Séries/Shorts/
+   Minha Lista), perfis com faixa etária e painel do responsável.
 ================================================================ */
 (function () {
   'use strict';
@@ -15,18 +16,27 @@
   function isShort(t) { return /^mini-/.test(t.key || '') || /\[Mini/.test(t.title); }
   function isVertical(t) { return isShort(t) && !/16:9/.test(t.desc); }
   var TITLES = [];
-  (CATALOG.series || []).forEach(function (t) {
+  function addSeries(t, defaultSection) {
+    var sh = isShort(t);
+    var sec = t.secao || (sh ? 'shorts' : defaultSection);
     TITLES.push(Object.assign({}, t, {
       uid: 'series_' + t.key, type: 'series',
       episodes: (t.episodes || []).map(normEp),
-      short: isShort(t), vertical: isVertical(t)
+      short: sh, vertical: isVertical(t),
+      secao: sec, idade: DLXStore.titleAge(t),
+      animeTipo: sec === 'animes' ? DLXStore.animeType(t) : null
     }));
-  });
+  }
+  (CATALOG.series || []).forEach(function (t) { addSeries(t, 'doramas'); });
+  (CATALOG.animes || []).forEach(function (t) { addSeries(t, 'animes'); });
   (CATALOG.movies || []).forEach(function (t) {
     TITLES.push(Object.assign({}, t, {
       key: 'movie-' + t.id, uid: 'movie_' + t.id, type: 'movie',
       episodes: [{ platform: t.platform || 'youtube', id: t.id }],
-      short: false, vertical: false
+      short: false, vertical: false,
+      secao: t.secao || 'filmes', idade: DLXStore.titleAge(t),
+      animeTipo: t.secao === 'animes'
+        ? DLXStore.animeType(Object.assign({}, t, { type: 'movie' })) : null
     }));
   });
   var BY_UID = {};
@@ -59,6 +69,37 @@
     el.textContent = msg; el.classList.add('show');
     clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('show'); }, 3200);
   }
+
+  /* ── aparelho: perfil lembrado, convidado, som da abertura ───── */
+  var DEVICE_KEY = 'dlx_device_v1';
+  var device = {};
+  try { device = JSON.parse(window.localStorage.getItem(DEVICE_KEY) || '{}'); } catch (e) {}
+  function saveDevice() {
+    try { window.localStorage.setItem(DEVICE_KEY, JSON.stringify(device)); } catch (e) {}
+  }
+  function profile() { return store.activeProfile(); }
+  function isKids() { return profile().ageBand === 'crianca8'; }
+  function isMinor() { return profile().ageBand !== 'adulto'; }
+  function visible(t) { return DLXStore.canWatch(profile(), t); }
+  function visibleTitles() { return TITLES.filter(visible); }
+  function sectionTitles(sec) {
+    return visibleTitles().filter(function (t) { return t.secao === sec; });
+  }
+  var SECTIONS = [
+    { id: 'doramas', label: 'Doramas', icon: '🎭' },
+    { id: 'animes', label: 'Animes', icon: '🌸' },
+    { id: 'filmes', label: 'Filmes', icon: '🎬' },
+    { id: 'series', label: 'Séries', icon: '📺' },
+    { id: 'shorts', label: 'Shorts', icon: '📱' },
+    { id: 'mylist', label: 'Minha Lista', icon: '🔖' }
+  ];
+  function allowedSections() {
+    if (isKids()) return SECTIONS.filter(function (x) {
+      return ['animes', 'filmes', 'mylist'].indexOf(x.id) !== -1;
+    });
+    return SECTIONS;
+  }
+  function defaultView() { return isKids() ? 'kids' : 'doramas'; }
 
   /* ── cards ────────────────────────────────────────────────────── */
   function progressBar(t) {
@@ -95,26 +136,36 @@
       '<div class="rail">' + list.map(function (t) { return card(t, opts.cardOpts); }).join('') +
       '</div></section>';
   }
-  function byKeywords(words) {
-    return TITLES.filter(function (t) {
+  function byKeywords(words, pool) {
+    return (pool || visibleTitles()).filter(function (t) {
       var hay = plain(t.title + ' ' + t.desc + ' ' + (t.titleOriginal || ''));
       return words.some(function (w) { return hay.indexOf(w) !== -1; });
     });
   }
 
   /* ── telas ────────────────────────────────────────────────────── */
-  var view = 'home', detailUid = null, shortsFilter = 'all';
+  var view = 'doramas', detailUid = null, shortsFilter = 'all', entered = false;
+  var animeFilter = 'serie-anime';
   var app = document.getElementById('app');
 
   function hero() {
     var feat = (CATALOG.featured || []).map(function (k) { return BY_UID['series_' + k]; })
-      .filter(Boolean);
-    var t = feat[new Date().getDate() % Math.max(1, feat.length)] || TITLES[0];
+      .filter(function (t) { return t && t.secao === 'doramas' && visible(t); });
+    var t = feat[new Date().getDate() % Math.max(1, feat.length)] ||
+      sectionTitles('doramas')[0];
     if (!t) return '';
     var p = store.progressOf(t.uid);
-    return '<section class="hero"><img class="bg" src="' + esc(t.thumb) + '" alt="">' +
+    var art = t.hero || null; // capa exclusiva já traz o título grande na arte
+    var dots = feat.length > 1
+      ? '<div class="hero-dots" aria-hidden="true">' + feat.map(function (f) {
+          return '<i class="' + (f.uid === t.uid ? 'on' : '') + '"></i>';
+        }).join('') + '</div>' : '';
+    return '<section class="hero' + (art ? ' hero-art' : '') + '">' +
+      '<img class="bg" src="' + esc(art || t.thumb) + '" alt="' +
+        (art ? esc(cleanTitle(t)) : '') + '">' +
       '<div class="hero-body"><span class="badge">Destaque</span>' +
-      '<h1>' + esc(cleanTitle(t)) + '</h1><p class="meta">' + esc(meta(t)) +
+      (art ? '' : '<h1>' + esc(cleanTitle(t)) + '</h1>') +
+      '<p class="meta">' + esc(meta(t)) +
       (t.rating ? ' · ★ ' + esc(t.rating) : '') + '</p><p>' + esc(t.desc) + '</p>' +
       '<div class="hero-actions">' +
       '<button class="btn btn-primary" data-play="' + t.uid + '">▶ ' +
@@ -122,12 +173,12 @@
       '<button class="btn btn-ghost" data-fav="' + t.uid + '">' +
         (store.isFavorite(t.uid) ? '✓ Na Minha Lista' : '+ Minha Lista') + '</button>' +
       '<button class="btn btn-ghost" data-open="' + t.uid + '">Detalhes</button>' +
-      '</div></div></section>';
+      '</div>' + dots + '</div></section>';
   }
 
   function continueRow() {
     var list = store.continueList().map(function (c) {
-      var t = BY_UID[c.uid]; if (!t) return null;
+      var t = BY_UID[c.uid]; if (!t || !visible(t)) return null;
       var e = (c.prog.episodes || {})[c.prog.epIdx] || {};
       var left = e.dur && e.t ? Math.max(1, Math.round((e.dur - e.t) / 60)) : 0;
       var sub = (t.type === 'movie' ? 'Filme' : 'EP ' + (c.prog.epIdx + 1) + ' de ' + t.episodes.length) +
@@ -144,53 +195,116 @@
     var hist = store.history();
     if (!hist.length) return '';
     var last = BY_UID[hist[0].uid];
-    if (!last) return '';
-    var sim = TITLES.filter(function (t) {
+    if (!last || !visible(last)) return '';
+    var sim = visibleTitles().filter(function (t) {
       return t.uid !== last.uid && (t.genre === last.genre || t.region === last.region);
     }).slice(0, 14);
     return row('Porque você assistiu ' + cleanTitle(last), sim);
   }
 
-  function home() {
-    var series = TITLES.filter(function (t) { return t.type === 'series' && !t.short; });
-    var shorts = TITLES.filter(function (t) { return t.short; });
-    var favs = store.favorites().map(function (u) { return BY_UID[u]; }).filter(Boolean);
+  function doramasHome() {
+    var pool = sectionTitles('doramas');
+    var favs = store.favorites().map(function (u) { return BY_UID[u]; })
+      .filter(function (t) { return t && t.secao === 'doramas' && visible(t); });
     app.innerHTML = hero() + continueRow() +
       row('Minha Lista', favs) +
-      row('Shorts verticais', shorts.filter(function (t) { return t.vertical; }),
-          { small: '9:16 dublados' }) +
-      row('Dublados completos', TITLES.filter(function (t) {
-        return t.audio === 'dubbed' && !t.short; })) +
-      row('Romance e CEO / riqueza', byKeywords(['ceo', 'bilionari', 'herdeiro', 'presidente', 'romance'])
-        .filter(function (t) { return !t.short; }).slice(0, 16)) +
-      row('Sistema e transmigração', byKeywords(['sistema', 'transmigr', 'renasc', 'reencarn'])) +
-      row('Cultivo e fantasia', byKeywords(['cultivo', 'imortal', 'seita', 'xianxia'])) +
-      row('Ação e guerras', TITLES.filter(function (t) { return t.genre === 'action'; })) +
-      row('Comédia', TITLES.filter(function (t) { return t.genre === 'comedy'; })) +
-      row('Shorts horizontais', shorts.filter(function (t) { return !t.vertical; }),
-          { small: '16:9' }) +
-      row('Recém-adicionados', TITLES.slice(-16).reverse()) +
+      row('Dublados completos', pool.filter(function (t) { return t.audio === 'dubbed'; })) +
+      row('Romance e CEO / riqueza', byKeywords(['ceo', 'bilionari', 'herdeiro', 'presidente', 'romance'], pool).slice(0, 16)) +
+      row('Sistema e transmigração', byKeywords(['sistema', 'transmigr', 'renasc', 'reencarn'], pool)) +
+      row('Cultivo e fantasia', byKeywords(['cultivo', 'imortal', 'seita', 'xianxia'], pool)) +
+      row('Ação e guerras', pool.filter(function (t) { return t.genre === 'action'; })) +
+      row('Comédia', pool.filter(function (t) { return t.genre === 'comedy'; })) +
+      row('Recém-adicionados', pool.slice(-16).reverse()) +
       becauseRow() +
-      row('Todas as séries', series);
+      row('Todos os doramas', pool);
   }
 
-  function gridPage(title, sub, list, extra) {
+  function kidsHome() {
+    var pool = visibleTitles();
+    var favs = store.favorites().map(function (u) { return BY_UID[u]; })
+      .filter(function (t) { return t && visible(t); });
+    app.innerHTML =
+      '<section class="kids-hero"><div class="kids-ava">' + avatarHtml(profile()) + '</div>' +
+      '<h1>Olá, ' + esc(profile().name) + '! 🌈</h1>' +
+      '<p>Escolha o que você quer assistir</p></section>' +
+      continueRow() +
+      row('⭐ Liberados para você', pool) +
+      row('🌸 Séries de anime', sectionTitles('animes').filter(function (t) {
+        return t.animeTipo === 'serie-anime'; })) +
+      row('🎬 Filmes de anime', sectionTitles('animes').filter(function (t) {
+        return t.animeTipo === 'filme-anime'; })) +
+      row('💿 OVA', sectionTitles('animes').filter(function (t) {
+        return t.animeTipo === 'ova'; })) +
+      row('🎬 Filmes', sectionTitles('filmes')) +
+      row('🔖 Minha Lista', favs) +
+      (pool.length ? '' :
+        '<div class="empty kids-empty"><div class="big">🧸</div>' +
+        'Ainda não tem nada liberado aqui.<br>Peça para um adulto liberar no painel do responsável.</div>');
+  }
+
+  function gridPage(title, sub, list, extra, emptyHtml) {
     app.innerHTML = '<h1 class="page-title">' + esc(title) + '</h1>' +
       '<p class="page-sub">' + esc(sub) + '</p>' + (extra || '') +
       (list.length
         ? '<div class="grid">' + list.map(function (t) { return card(t); }).join('') + '</div>'
-        : '<div class="empty"><div class="big">🎬</div>Nada por aqui ainda.</div>');
+        : (emptyHtml || '<div class="empty"><div class="big">🎬</div>Nada por aqui ainda.</div>'));
+  }
+
+  function buildNav() {
+    var secs = allowedSections();
+    document.getElementById('tabs').innerHTML =
+      (isKids() ? '<button data-nav="kids">Início</button>' : '') +
+      secs.map(function (x) {
+        return '<button data-nav="' + x.id + '">' + x.label + '</button>';
+      }).join('');
+    document.getElementById('bottomnav').innerHTML =
+      '<button data-nav="' + defaultView() + '"><span>🏠</span>Início</button>' +
+      secs.filter(function (x) { return x.id !== 'mylist'; }).slice(0, 2).map(function (x) {
+        return '<button data-nav="' + x.id + '"><span>' + x.icon + '</span>' + x.label + '</button>';
+      }).join('') +
+      '<button data-nav="search"><span>🔍</span>Buscar</button>' +
+      '<button data-nav="mylist"><span>🔖</span>Minha Lista</button>' +
+      '<button data-nav="profile"><span>👤</span>Perfil</button>';
+    document.body.classList.toggle('kids', isKids());
   }
 
   function render() {
+    if (!entered) return;
+    buildNav();
     document.querySelectorAll('[data-nav]').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-nav') === view);
     });
-    if (view === 'home') home();
-    else if (view === 'series') gridPage('Séries', 'Doramas completos e parciais, dublados e legendados',
-      TITLES.filter(function (t) { return t.type === 'series' && !t.short; }));
-    else if (view === 'movies') gridPage('Filmes', 'Filmes completos dublados',
-      TITLES.filter(function (t) { return t.type === 'movie'; }));
+    if (view === 'kids') kidsHome();
+    else if (view === 'doramas') doramasHome();
+    else if (view === 'animes') {
+      var animeAll = sectionTitles('animes');
+      var chipsA = '<div class="chips">' +
+        Object.keys(DLXStore.ANIME_TYPES).map(function (k) {
+          var n = animeAll.filter(function (t) { return t.animeTipo === k; }).length;
+          return '<button class="chip' + (animeFilter === k ? ' active' : '') +
+            '" data-anime-filter="' + k + '">' + DLXStore.ANIME_TYPES[k] +
+            (n ? ' · ' + n : '') + '</button>';
+        }).join('') + '</div>';
+      var subs = {
+        'serie-anime': 'Séries de anime, episódio a episódio',
+        'filme-anime': 'Filmes de anime completos',
+        'ova': 'OVA — Original Video Animation, poucos capítulos'
+      };
+      gridPage('Animes', subs[animeFilter] +
+        (isMinor() ? ' · liberados para a sua idade' : ''),
+        animeAll.filter(function (t) { return t.animeTipo === animeFilter; }),
+        chipsA,
+        '<div class="empty"><div class="big">🌸</div>Nenhum título em ' +
+        DLXStore.ANIME_TYPES[animeFilter] + ' ainda.<br>' +
+        'Quando entrar no catálogo, aparece só nesta sub-aba, sem misturar.</div>');
+    }
+    else if (view === 'series') gridPage('Séries',
+      'Séries que não são dorama nem anime, separadas aqui',
+      sectionTitles('series'), '',
+      '<div class="empty"><div class="big">📺</div>Nenhuma série nesta seção ainda.<br>' +
+      'Os doramas ficam na aba Doramas.</div>');
+    else if (view === 'filmes') gridPage('Filmes', 'Filmes completos dublados',
+      sectionTitles('filmes'));
     else if (view === 'shorts') {
       var chips = '<div class="chips">' +
         [['all', 'Todos'], ['vertical', 'Verticais 9:16'], ['horizontal', 'Horizontais 16:9']]
@@ -198,17 +312,18 @@
             return '<button class="chip' + (shortsFilter === c[0] ? ' active' : '') +
               '" data-shorts-filter="' + c[0] + '">' + c[1] + '</button>';
           }).join('') + '</div>';
-      var list = TITLES.filter(function (t) {
-        return t.short && (shortsFilter === 'all' ||
-          (shortsFilter === 'vertical') === t.vertical);
+      var list = sectionTitles('shorts').filter(function (t) {
+        return shortsFilter === 'all' || (shortsFilter === 'vertical') === t.vertical;
       });
       gridPage('Shorts', 'Mini-doramas completos: sistema, CEO, vingança e mais', list, chips);
     }
     else if (view === 'mylist') {
-      var favs = store.favorites().map(function (u) { return BY_UID[u]; }).filter(Boolean);
-      var hist = store.history().map(function (h) { return BY_UID[h.uid]; }).filter(Boolean);
+      var favs = store.favorites().map(function (u) { return BY_UID[u]; })
+        .filter(function (t) { return t && visible(t); });
+      var hist = store.history().map(function (h) { return BY_UID[h.uid]; })
+        .filter(function (t) { return t && visible(t); });
       app.innerHTML = '<h1 class="page-title">Minha Lista</h1>' +
-        '<p class="page-sub">Favoritos e histórico de ' + esc(store.activeProfile().name) + '</p>' +
+        '<p class="page-sub">Favoritos e histórico de ' + esc(profile().name) + '</p>' +
         (favs.length ? '<div class="grid">' + favs.map(function (t) { return card(t); }).join('') + '</div>'
           : '<div class="empty"><div class="big">🔖</div>Toque em “+ Minha Lista” num título para guardar aqui.</div>') +
         row('Histórico', hist) +
@@ -217,12 +332,13 @@
       if (ch) ch.onclick = function () { store.clearHistory(); render(); };
     }
     else if (view === 'detail') detail(detailUid);
+    else if (view === 'search') { /* busca desenha direto */ }
     window.scrollTo(0, 0);
   }
 
   function detail(uid) {
     var t = BY_UID[uid];
-    if (!t) { view = 'home'; render(); return; }
+    if (!t || !visible(t)) { view = defaultView(); render(); return; }
     var p = store.progressOf(uid);
     var rating = store.rating(uid);
     var eps = t.episodes.map(function (ep, i) {
@@ -240,13 +356,15 @@
           (pct && pct < 100 ? '<span class="progressbar"><i style="width:' + pct + '%"></i></span>' : '') +
         '</span>' + (e && e.done ? '<span class="done">✓</span>' : '<span>▶</span>') + '</button>';
     }).join('');
-    var sim = TITLES.filter(function (x) {
-      return x.uid !== uid && x.genre === t.genre && x.short === t.short;
+    var sim = visibleTitles().filter(function (x) {
+      return x.uid !== uid && x.secao === t.secao &&
+        (!t.animeTipo || x.animeTipo === t.animeTipo) && x.genre === t.genre;
     }).slice(0, 12);
     app.innerHTML =
       '<section class="detail-hero"><img class="bg" src="' + esc(t.thumb) + '" alt=""></section>' +
       '<div class="detail-body"><span class="badge">' +
-        (t.short ? 'Short' : t.type === 'movie' ? 'Filme' : 'Série') + '</span>' +
+        (t.animeTipo ? DLXStore.ANIME_TYPES[t.animeTipo]
+          : t.short ? 'Short' : t.type === 'movie' ? 'Filme' : 'Série') + '</span>' +
       '<h1>' + esc(cleanTitle(t)) + '</h1>' +
       '<p class="meta-line">' + esc(meta(t)) + ' · ' + esc(GENRE[t.genre] || t.genre) +
         (t.rating ? ' · ★ ' + esc(t.rating) : '') + '</p>' +
@@ -268,7 +386,7 @@
 
   /* ── reprodução ───────────────────────────────────────────────── */
   function play(uid, epIdx) {
-    var t = BY_UID[uid]; if (!t) return;
+    var t = BY_UID[uid]; if (!t || !visible(t)) return;
     var p = store.progressOf(uid);
     if (epIdx == null) epIdx = p && !p.finished ? p.epIdx : 0;
     epIdx = Math.max(0, Math.min(epIdx, t.episodes.length - 1));
@@ -300,16 +418,17 @@
   function toggleSearch(open) {
     searchbar.hidden = !open;
     if (open) searchInput.focus();
-    else if (view === 'search') { view = 'home'; render(); }
+    else if (view === 'search') { view = defaultView(); render(); }
   }
   searchInput.addEventListener('input', function () {
     var q = plain(searchInput.value.trim());
-    if (!q) { view = 'home'; render(); return; }
+    if (!q) { view = defaultView(); render(); return; }
     view = 'search';
-    var list = TITLES.filter(function (t) {
+    var list = visibleTitles().filter(function (t) {
       var hay = plain([t.title, t.titleOriginal, t.cast, t.desc,
         REGION[t.region], GENRE[t.genre], t.audio === 'dubbed' ? 'dublado' : 'legendado',
-        t.short ? 'short mini' : ''].join(' '));
+        t.short ? 'short mini' : '',
+        t.animeTipo ? 'anime ' + DLXStore.ANIME_TYPES[t.animeTipo] : ''].join(' '));
       return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
     });
     gridPage('Busca', list.length + ' resultado(s) para “' + searchInput.value.trim() + '”', list);
@@ -340,17 +459,40 @@
     if (user) return '⚠️ Logado, mas a sincronização ainda não foi ativada no Firebase — dados só neste aparelho por enquanto.';
     return 'Dados salvos neste aparelho. Entre com Google para sincronizar.';
   }
+  function bandLabel(p) {
+    return (DLXStore.AGE_BANDS[p.ageBand] || DLXStore.AGE_BANDS.adulto).label;
+  }
+  /* PIN do responsável para sair de perfil de criança (<13) */
+  function guardExitKids(next) {
+    if (profile().ageBand !== 'crianca8' && profile().ageBand !== 'crianca12') { next(); return; }
+    if (!store.hasGuardianPin()) { next(); return; }
+    sheet('<h2>🔒 Área do responsável</h2>' +
+      '<p style="color:var(--muted);margin-bottom:10px">Digite o PIN para sair do perfil de ' +
+      esc(profile().name) + '.</p>' +
+      '<input type="password" inputmode="numeric" id="pin-input" placeholder="PIN" maxlength="8">' +
+      '<button class="btn btn-primary" id="pin-ok" style="width:100%;justify-content:center">Confirmar</button>');
+    document.getElementById('pin-ok').onclick = function () {
+      if (store.checkGuardianPin(document.getElementById('pin-input').value)) {
+        closeSheet(); next();
+      } else toast('PIN incorreto.');
+    };
+  }
+
   function profileSheet() {
     var user = DLXAuth.user();
     var profs = store.profiles().map(function (p) {
       return '<button class="menu-item" data-profile="' + p.id + '">' +
         '<span class="ava">' + avatarHtml(p) + '</span><span>' + esc(p.name) +
-        '<small>' + (p.id === store.activeProfile().id ? 'Perfil atual' : 'Trocar para este perfil') +
+        '<small>' + esc(bandLabel(p)) +
+        (p.id === profile().id ? ' · perfil atual' : ' · trocar') +
         '</small></span></button>';
     }).join('');
     sheet('<h2>Quem está assistindo?</h2>' + profs +
       (store.profiles().length < 6
-        ? '<button class="menu-item" id="add-profile"><span class="ava">＋</span><span>Adicionar perfil</span></button>' : '') +
+        ? '<button class="menu-item" id="add-profile"><span class="ava">＋</span><span>Adicionar perfil<small>Adulto, adolescente ou criança</small></span></button>' : '') +
+      '<button class="menu-item" id="edit-profiles"><span class="ava">✏️</span><span>Editar perfis<small>Nome, avatar e faixa de idade</small></span></button>' +
+      (!isMinor()
+        ? '<button class="menu-item" id="guardian"><span class="ava">🛡️</span><span>Painel do responsável<small>Liberar/bloquear títulos e PIN da criança</small></span></button>' : '') +
       '<hr style="border-color:var(--line);margin:14px 0">' +
       '<p style="color:var(--muted);margin-bottom:10px">' + esc(syncText()) + '</p>' +
       (user
@@ -360,35 +502,80 @@
       '<button class="menu-item" id="backup"><span class="ava">💾</span><span>Backup dos meus dados<small>Exportar / importar JSON</small></span></button>' +
       '<label class="menu-item"><span class="ava">⏭</span><span>Próximo episódio automático</span>' +
         '<input type="checkbox" id="autoplay-next" style="margin-left:auto;width:22px;height:22px" ' +
-        (store.settings().autoplayNext ? 'checked' : '') + '></label>');
+        (store.settings().autoplayNext ? 'checked' : '') + '></label>' +
+      '<label class="menu-item"><span class="ava">🔔</span><span>Som da abertura</span>' +
+        '<input type="checkbox" id="splash-sound" style="margin-left:auto;width:22px;height:22px" ' +
+        (device.splashSound ? 'checked' : '') + '></label>');
     sheetRoot.querySelectorAll('[data-profile]').forEach(function (b) {
       b.onclick = function () {
-        store.selectProfile(b.getAttribute('data-profile'));
-        closeSheet(); refreshTop(); render();
-        toast('Perfil: ' + store.activeProfile().name);
+        var id = b.getAttribute('data-profile');
+        if (id === profile().id) { closeSheet(); return; }
+        guardExitKids(function () { enterProfile(id, false); });
       };
     });
     var add = document.getElementById('add-profile');
-    if (add) add.onclick = addProfileSheet;
+    if (add) add.onclick = function () { guardExitKids(function () { profileFormSheet(null); }); };
+    document.getElementById('edit-profiles').onclick = function () {
+      guardExitKids(editProfilesSheet);
+    };
+    var g = document.getElementById('guardian');
+    if (g) g.onclick = guardianSheet;
     var si = document.getElementById('sign-in');
     if (si) si.onclick = doSignIn;
     var so = document.getElementById('sign-out');
     if (so) so.onclick = function () {
-      DLXAuth.signOut().then(function () { closeSheet(); refreshTop(); toast('Você saiu. Os dados continuam neste aparelho.'); });
+      guardExitKids(function () {
+        DLXAuth.signOut().then(function () {
+          device.guest = false; device.rememberedProfileId = '';
+          saveDevice(); closeSheet(); showLogin();
+          toast('Você saiu. Os dados continuam neste aparelho.');
+        });
+      });
     };
     document.getElementById('backup').onclick = backupSheet;
     document.getElementById('autoplay-next').onchange = function (e) {
       store.setSetting('autoplayNext', e.target.checked);
     };
+    document.getElementById('splash-sound').onchange = function (e) {
+      device.splashSound = e.target.checked; saveDevice();
+    };
   }
-  function addProfileSheet() {
-    var avas = ['🎬', '👑', '🌸', '🐉', '⭐', '🍿', '🦊', '🌙'];
-    var sel = avas[0];
-    sheet('<h2>Novo perfil</h2><input type="text" id="new-profile-name" placeholder="Nome do perfil" maxlength="24">' +
-      '<div class="ava-pick">' + avas.map(function (a, i) {
-        return '<button data-ava="' + a + '" class="' + (i === 0 ? 'sel' : '') + '">' + a + '</button>';
+
+  function editProfilesSheet() {
+    sheet('<h2>Editar perfis</h2>' + store.profiles().map(function (p) {
+      return '<button class="menu-item" data-edit-profile="' + p.id + '">' +
+        '<span class="ava">' + avatarHtml(p) + '</span><span>' + esc(p.name) +
+        '<small>' + esc(bandLabel(p)) + '</small></span><span style="margin-left:auto">✏️</span></button>';
+    }).join(''));
+    sheetRoot.querySelectorAll('[data-edit-profile]').forEach(function (b) {
+      b.onclick = function () {
+        var p = store.profiles().filter(function (x) {
+          return x.id === b.getAttribute('data-edit-profile');
+        })[0];
+        profileFormSheet(p);
+      };
+    });
+  }
+
+  function profileFormSheet(existing) {
+    var avas = ['🎬', '👑', '🌸', '🐉', '⭐', '🍿', '🦊', '🌙', '🧸', '🚀'];
+    var sel = existing ? existing.avatar : avas[0];
+    var band = existing ? existing.ageBand : 'adulto';
+    sheet('<h2>' + (existing ? 'Editar perfil' : 'Novo perfil') + '</h2>' +
+      '<input type="text" id="profile-name" placeholder="Nome do perfil" maxlength="24" value="' +
+        esc(existing ? existing.name : '') + '">' +
+      '<div class="ava-pick">' + avas.map(function (a) {
+        return '<button data-ava="' + a + '" class="' + (a === sel ? 'sel' : '') + '">' + a + '</button>';
       }).join('') + '</div>' +
-      '<button class="btn btn-primary" id="create-profile" style="width:100%;justify-content:center">Criar perfil</button>');
+      '<p style="color:var(--muted);margin:8px 0">Faixa de idade — o perfil de criança fica ' +
+      'dentro da sua conta, sem e-mail próprio, e só vê o que a classificação permite ' +
+      'ou o que você liberar no painel do responsável.</p>' +
+      '<div class="age-pick">' + Object.keys(DLXStore.AGE_BANDS).map(function (k) {
+        return '<button data-band="' + k + '" class="' + (k === band ? 'sel' : '') + '">' +
+          esc(DLXStore.AGE_BANDS[k].label) + '</button>';
+      }).join('') + '</div>' +
+      '<button class="btn btn-primary" id="save-profile" style="width:100%;justify-content:center">' +
+      (existing ? 'Salvar' : 'Criar perfil') + '</button>');
     sheetRoot.querySelectorAll('[data-ava]').forEach(function (b) {
       b.onclick = function () {
         sel = b.getAttribute('data-ava');
@@ -396,12 +583,104 @@
         b.classList.add('sel');
       };
     });
-    document.getElementById('create-profile').onclick = function () {
-      var name = document.getElementById('new-profile-name').value.trim() || 'Perfil';
-      var p = store.addProfile(name, sel);
-      if (p) { store.selectProfile(p.id); closeSheet(); refreshTop(); render(); }
+    sheetRoot.querySelectorAll('[data-band]').forEach(function (b) {
+      b.onclick = function () {
+        band = b.getAttribute('data-band');
+        sheetRoot.querySelectorAll('[data-band]').forEach(function (x) { x.classList.remove('sel'); });
+        b.classList.add('sel');
+      };
+    });
+    document.getElementById('save-profile').onclick = function () {
+      var name = document.getElementById('profile-name').value.trim() || 'Perfil';
+      if (existing) {
+        store.updateProfile(existing.id, { name: name, avatar: sel, ageBand: band });
+        closeSheet(); refreshTop();
+        if (!entered) showProfiles();
+        else { view = defaultView(); render(); }
+        toast('Perfil atualizado ✓');
+      } else {
+        var p = store.addProfile(name, sel, '', band);
+        if (p) enterProfile(p.id, false);
+      }
     };
   }
+
+  /* Painel do responsável: liberações por perfil menor + PIN */
+  function guardianSheet() {
+    var minors = store.profiles().filter(function (p) { return p.ageBand !== 'adulto'; });
+    if (!minors.length) {
+      sheet('<h2>🛡️ Painel do responsável</h2>' +
+        '<p style="color:var(--muted)">Crie primeiro um perfil de criança ou adolescente ' +
+        '(Adicionar perfil → faixa de idade). Depois você libera aqui, título a título, ' +
+        'o que ele pode assistir.</p>');
+      return;
+    }
+    var targetId = minors[0].id;
+    function draw(filter) {
+      var target = store.profiles().filter(function (p) { return p.id === targetId; })[0];
+      var q = plain(filter || '');
+      var list = TITLES.filter(function (t) {
+        return !q || plain(t.title).indexOf(q) !== -1;
+      });
+      sheet('<h2>🛡️ Painel do responsável</h2>' +
+        '<p style="color:var(--muted);margin-bottom:10px">Automático = vale a classificação ' +
+        'do título (doramas atuais são adultos). Liberado = aparece mesmo acima da idade. ' +
+        'Bloqueado = nunca aparece, nem na busca.</p>' +
+        '<div class="chips" style="padding:0 0 10px">' + minors.map(function (p) {
+          return '<button class="chip' + (p.id === targetId ? ' active' : '') +
+            '" data-guard-target="' + p.id + '">' + esc(p.avatar) + ' ' + esc(p.name) +
+            ' · ' + esc(bandLabel(p)) + '</button>';
+        }).join('') + '</div>' +
+        '<input type="text" id="guard-search" placeholder="Buscar título…" value="' + esc(filter || '') + '">' +
+        '<div class="guard-list">' + list.map(function (t) {
+          var mode = store.titleAccess(targetId, t.uid);
+          var auto = DLXStore.canWatch(
+            { ageBand: target.ageBand, allowedUids: [], blockedUids: [] }, t);
+          return '<div class="guard-item"><img src="' + esc(t.thumb) + '" alt="">' +
+            '<span class="gi"><strong>' + esc(cleanTitle(t)) + '</strong>' +
+            '<small>' + esc(t.animeTipo ? DLXStore.ANIME_TYPES[t.animeTipo] : t.secao) +
+            ' · classificação ' +
+            (t.idade === 0 ? 'Livre' : t.idade + ' anos') +
+            ' · automático: ' + (auto ? 'liberado' : 'oculto') + '</small></span>' +
+            '<select data-guard-access="' + t.uid + '">' +
+            '<option value="auto"' + (mode === 'auto' ? ' selected' : '') + '>Automático</option>' +
+            '<option value="allowed"' + (mode === 'allowed' ? ' selected' : '') + '>Liberado</option>' +
+            '<option value="blocked"' + (mode === 'blocked' ? ' selected' : '') + '>Bloqueado</option>' +
+            '</select></div>';
+        }).join('') + '</div>' +
+        '<hr style="border-color:var(--line);margin:16px 0">' +
+        '<h3>PIN para sair do perfil de criança</h3>' +
+        '<p style="color:var(--muted);margin:6px 0 10px">' +
+        (store.hasGuardianPin() ? 'PIN ativo. Digite um novo para trocar, ou deixe vazio e salve para remover.'
+                                 : 'Opcional. Com PIN, sair do perfil de criança pede o código.') + '</p>' +
+        '<input type="password" inputmode="numeric" id="guard-pin" placeholder="PIN (4 a 8 números)" maxlength="8">' +
+        '<button class="btn btn-primary" id="guard-pin-save" style="width:100%;justify-content:center">Salvar PIN</button>');
+      sheetRoot.querySelectorAll('[data-guard-target]').forEach(function (b) {
+        b.onclick = function () { targetId = b.getAttribute('data-guard-target'); draw(''); };
+      });
+      var gs = document.getElementById('guard-search');
+      gs.oninput = function () {
+        var v = gs.value; draw(v);
+        var n = document.getElementById('guard-search');
+        n.focus(); n.setSelectionRange(v.length, v.length);
+      };
+      sheetRoot.querySelectorAll('[data-guard-access]').forEach(function (selEl) {
+        selEl.onchange = function () {
+          store.setTitleAccess(targetId, selEl.getAttribute('data-guard-access'), selEl.value);
+          toast('Liberação atualizada ✓');
+        };
+      });
+      document.getElementById('guard-pin-save').onclick = function () {
+        var pin = document.getElementById('guard-pin').value.trim();
+        if (pin && !/^\d{4,8}$/.test(pin)) { toast('PIN precisa ter de 4 a 8 números.'); return; }
+        store.setGuardianPin(pin);
+        toast(pin ? 'PIN ativado 🔒' : 'PIN removido.');
+        draw('');
+      };
+    }
+    draw('');
+  }
+
   function backupSheet() {
     sheet('<h2>Backup</h2><p style="color:var(--muted);margin-bottom:12px">' +
       'Guarde um arquivo com favoritos, histórico, progresso e perfis. Importar mescla sem apagar o atual.</p>' +
@@ -433,7 +712,10 @@
       var v = nav.getAttribute('data-nav');
       if (v === 'search') { toggleSearch(true); return; }
       if (v === 'profile') { profileSheet(); return; }
-      view = v; toggleSearch(false); render(); return;
+      if (v !== 'kids' && !allowedSections().some(function (x) { return x.id === v; })) {
+        view = defaultView();
+      } else view = v;
+      toggleSearch(false); render(); return;
     }
     var open = e.target.closest('[data-open]');
     if (open) { detailUid = open.getAttribute('data-open'); view = 'detail'; render(); return; }
@@ -452,26 +734,133 @@
     var rate = e.target.closest('[data-rate]');
     if (rate) { store.setRating(detailUid, parseInt(rate.getAttribute('data-rate'), 10)); render(); return; }
     var sf = e.target.closest('[data-shorts-filter]');
-    if (sf) { shortsFilter = sf.getAttribute('data-shorts-filter'); render(); }
+    if (sf) { shortsFilter = sf.getAttribute('data-shorts-filter'); render(); return; }
+    var af = e.target.closest('[data-anime-filter]');
+    if (af) { animeFilter = af.getAttribute('data-anime-filter'); render(); }
   });
   document.getElementById('btn-search').onclick = function () { toggleSearch(searchbar.hidden); };
   document.getElementById('btn-search-close').onclick = function () { toggleSearch(false); };
   document.getElementById('btn-profile').onclick = profileSheet;
   document.getElementById('btn-google').onclick = doSignIn;
 
-  /* ── início ───────────────────────────────────────────────────── */
-  refreshTop(); render();
+  /* ── abertura + entrada estilo Netflix ────────────────────────── */
+  var gateRoot = document.getElementById('gate-root');
+  function playSplashSound() {
+    if (!device.splashSound) return;
+    try {
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [523.25, 783.99].forEach(function (f, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.16);
+        g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.16 + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.16 + 0.5);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + i * 0.16); o.stop(ctx.currentTime + i * 0.16 + 0.55);
+      });
+    } catch (e) {}
+  }
+  function enterApp() {
+    entered = true;
+    gateRoot.innerHTML = '';
+    document.body.classList.remove('gate');
+    view = defaultView();
+    refreshTop(); render();
+  }
+  function enterProfile(id, remember) {
+    store.selectProfile(id);
+    if (remember) device.rememberedProfileId = id;
+    saveDevice(); closeSheet(); enterApp();
+    toast('Olá, ' + profile().name + ' 👋');
+  }
+  function showLogin() {
+    entered = false;
+    document.body.classList.add('gate');
+    gateRoot.innerHTML =
+      '<div class="gate-screen"><div class="gate-logo"><span class="logo-mark">▶</span>Drama<em>Luxe</em></div>' +
+      '<h1>Bem-vindo de volta</h1>' +
+      '<p>Entre com Google para sincronizar o que você assiste, ' +
+      'continuar de onde parou e usar os perfis da família.</p>' +
+      '<button class="btn btn-google gate-btn" id="gate-google"><span class="g">G</span> Entrar com Google</button>' +
+      '<button class="btn btn-ghost gate-btn" id="gate-guest">Entrar como convidado neste aparelho</button>' +
+      '<small>Convidado: favoritos, histórico e progresso ficam só neste aparelho.</small></div>';
+    document.getElementById('gate-google').onclick = doSignIn;
+    document.getElementById('gate-guest').onclick = function () {
+      device.guest = true; saveDevice(); showProfiles();
+    };
+  }
+  function showProfiles() {
+    entered = false;
+    document.body.classList.add('gate');
+    var remembered = device.rememberedProfileId;
+    gateRoot.innerHTML =
+      '<div class="gate-screen"><div class="gate-logo"><span class="logo-mark">▶</span>Drama<em>Luxe</em></div>' +
+      '<h1>Quem está assistindo?</h1><div class="profile-grid">' +
+      store.profiles().map(function (p) {
+        return '<button class="profile-card' + (p.ageBand === 'crianca8' ? ' kids-card' : '') +
+          '" data-gate-profile="' + p.id + '"><span class="profile-ava">' + avatarHtml(p) +
+          '</span><strong>' + esc(p.name) + '</strong><small>' + esc(bandLabel(p)) + '</small></button>';
+      }).join('') +
+      (store.profiles().length < 6
+        ? '<button class="profile-card add" id="gate-add"><span class="profile-ava">＋</span>' +
+          '<strong>Adicionar</strong><small>Novo perfil</small></button>' : '') +
+      '</div>' +
+      '<label class="remember"><input type="checkbox" id="gate-remember" ' +
+      (remembered ? 'checked' : '') + '> Entrar direto no perfil escolhido neste aparelho</label>' +
+      '<button class="gate-manage" id="gate-manage">Editar perfis</button></div>';
+    gateRoot.querySelectorAll('[data-gate-profile]').forEach(function (b) {
+      b.onclick = function () {
+        var remember = document.getElementById('gate-remember').checked;
+        if (!remember) device.rememberedProfileId = '';
+        enterProfile(b.getAttribute('data-gate-profile'), remember);
+      };
+    });
+    var add = document.getElementById('gate-add');
+    if (add) add.onclick = function () { profileFormSheet(null); };
+    document.getElementById('gate-manage').onclick = editProfilesSheet;
+  }
+  function afterSplash(user) {
+    var splash = document.getElementById('splash');
+    if (splash) splash.classList.add('done');
+    setTimeout(function () { if (splash) splash.remove(); }, 450);
+    if (user || device.guest) {
+      var remembered = store.profiles().filter(function (p) {
+        return p.id === device.rememberedProfileId;
+      })[0];
+      if (remembered) { enterProfile(remembered.id, true); return; }
+      showProfiles();
+    } else {
+      showLogin();
+    }
+  }
+
+  refreshTop();
+  playSplashSound();
   DLXAuth.onSync(function () {
     document.getElementById('sync-line').textContent = syncText();
     refreshTop();
   });
-  DLXAuth.init(store).then(function (user) {
+  DLXAuth.onUser(function (user) {
     refreshTop();
     document.getElementById('sync-line').textContent = syncText();
     if (user) {
       store.ensureGoogleProfile(user.displayName, user.photoURL);
-      refreshTop(); render();
+      device.guest = false; saveDevice();
+      if (!entered && gateRoot.innerHTML) showProfiles();
+      else if (entered) render();
     }
   });
-  store.onChange(function () { /* persistência/sync cuidam do resto */ });
+  var splashWait = new Promise(function (res) { setTimeout(res, 1500); });
+  var authWait;
+  try { authWait = Promise.resolve(DLXAuth.init(store)); }
+  catch (e) { authWait = Promise.resolve(null); }
+  setTimeout(function () {
+    if (!entered && !gateRoot.innerHTML) afterSplash(DLXAuth.user());
+  }, 7000);
+  var authTimeout = new Promise(function (res) {
+    setTimeout(function () { res(DLXAuth.user()); }, 4500);
+  });
+  Promise.all([splashWait, Promise.race([authWait, authTimeout])]).then(function (r) {
+    afterSplash(r[1] || DLXAuth.user());
+  });
 })();

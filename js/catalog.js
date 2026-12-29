@@ -23,12 +23,17 @@
    Anomalias conhecidas estão anotadas na descrição de cada título
    (episódios em inglês, EP21 ausente em Amor à Noite etc.).
    audio: 'dubbed'=dublado PT-BR | 'subbed'=legendado PT-BR
+   Seções sem misturar: campo secao ('doramas'|'animes'|'filmes'|
+   'series'|'shorts'); sem campo, série=dorama, filme=filme,
+   mini=short. Classificação: campo idade (0/L,10,12,14,16,18);
+   sem campo = adulto (18), então perfil criança só vê o que o
+   responsável liberar ou título com idade compatível.
 ================================================================ */
 window.CATALOG = {
 
   series: [
     {
-      key:'so-por-amor',
+      key:'so-por-amor', hero:'assets/capas/so-por-amor.webp',
       title:'Só Por Amor',
       titleOriginal:'Only for Love',
       region:'c-drama', genre:'romance', audio:'subbed', year:2023,
@@ -72,7 +77,7 @@ window.CATALOG = {
         '5iyUJi_k5SE'],
     },
     {
-      key:'ate-fim-da-lua',
+      key:'ate-fim-da-lua', hero:'assets/capas/ate-o-fim-da-lua.webp',
       title:'Até o Fim da Lua',
       titleOriginal:'Till the End of the Moon',
       region:'c-drama', genre:'fantasy', audio:'subbed', year:2023,
@@ -261,7 +266,7 @@ window.CATALOG = {
         'lJxJ6I0D5VA','3VFmChjO5Ag','gxqcfGlFleE','Hy2YzT9X30M','vhfTLyOJL3g'],
     },
     {
-      key:'ascensao-imortal',
+      key:'ascensao-imortal', hero:'assets/capas/ascensao-imortal.webp',
       title:'Ascensão Imortal',
       titleOriginal:'The Immortal Ascension',
       region:'c-drama', genre:'fantasy', audio:'subbed', year:2025,
@@ -439,7 +444,7 @@ window.CATALOG = {
       ],
     },
     {
-      key:'a-noiva-do-general',
+      key:'a-noiva-do-general', hero:'assets/capas/a-noiva-do-general.webp',
       title:'A Noiva do General',
       titleOriginal:'将军夫人为何那样',
       region:'c-drama', genre:'romance', audio:'subbed', year:2025,
@@ -888,14 +893,23 @@ window.CATALOG = {
     },
   ],
 
+  /* Animes: seção pronta, separada sem misturar em sub-abas pelo
+     campo tipo: 'serie-anime' | 'filme-anime' | 'ova' (OVA =
+     Original Video Animation, poucos capítulos). Entra título
+     aqui com tipo e idade definidos (ex.: tipo:'ova', idade:12).
+     Sem tipo: série vira serie-anime; filme com secao:'animes'
+     vira filme-anime; OVA só com tipo:'ova' explícito. */
+  animes: [],
+
   featured:[
-    'so-por-amor','ate-fim-da-lua','amor-oculto','eternal-love','o-indomavel','melhor-de-tudo','cashero','ascensao-imortal',
+    'so-por-amor','ate-fim-da-lua','amor-oculto','eternal-love','o-indomavel','melhor-de-tudo','cashero','ascensao-imortal','a-noiva-do-general',
   ],
 };
 
 window.CATALOG.getAllIds = function(){
   const ids = new Set();
   CATALOG.series.forEach(s=>s.episodes.forEach(ep=>ids.add(typeof ep==='string'?ep:ep.id)));
+  (CATALOG.animes||[]).forEach(s=>(s.episodes||[]).forEach(ep=>ids.add(typeof ep==='string'?ep:ep.id)));
   CATALOG.movies.forEach(m=>ids.add(m.id));
   return ids;
 };

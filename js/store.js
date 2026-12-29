@@ -17,15 +17,77 @@
     return { favorites: [], history: [], progress: {}, ratings: {}, removedContinue: {} };
   }
 
+  /* Faixas etárias dos perfis. O perfil criança vive dentro da
+     conta do adulto, sem e-mail próprio. */
+  var AGE_BANDS = {
+    crianca8: { label: 'Criança até 8 anos', maxAge: 8 },
+    crianca12: { label: '9 a 12 anos', maxAge: 12 },
+    adolescente: { label: '13 a 17 anos', maxAge: 17 },
+    adulto: { label: 'Adulto', maxAge: 99 }
+  };
+  function normalizeProfile(p) {
+    p = p || {};
+    return {
+      id: p.id || uid('prof'),
+      name: p.name || 'Perfil',
+      avatar: p.avatar || '👑',
+      photo: p.photo || p.photoURL || '',
+      ageBand: AGE_BANDS[p.ageBand] ? p.ageBand : 'adulto',
+      allowedUids: Array.isArray(p.allowedUids) ? p.allowedUids.slice() : [],
+      blockedUids: Array.isArray(p.blockedUids) ? p.blockedUids.slice() : [],
+      createdAt: p.createdAt || now()
+    };
+  }
+  /* Classificação do título: campo idade/ageRating (0/L, 10, 12,
+     14, 16, 18). Sem campo = adulto (doramas atuais). */
+  function titleAge(t) {
+    var v = t && (t.idade != null ? t.idade : t.ageRating);
+    if (v == null || v === '') return 18;
+    if (v === 'L' || v === 'livre') return 0;
+    var n = parseInt(v, 10);
+    return isNaN(n) ? 18 : n;
+  }
+  /* Regra da faixa: adulto vê tudo; menor vê o que a classificação
+     permite, mais o que o responsável liberou (allowedUids), menos
+     o que ele bloqueou (blockedUids vence tudo). */
+  function canWatch(profile, t) {
+    if (!profile || !t) return false;
+    var band = AGE_BANDS[profile.ageBand] || AGE_BANDS.adulto;
+    if (band.maxAge >= 99) return true;
+    var u = t.uid;
+    if ((profile.blockedUids || []).indexOf(u) !== -1) return false;
+    if ((profile.allowedUids || []).indexOf(u) !== -1) return true;
+    return titleAge(t) <= band.maxAge;
+  }
+  /* Subtipos dentro de Animes, sem misturar: campo tipo no
+     catálogo ('serie-anime' | 'filme-anime' | 'ova'). Sem campo,
+     filme vira filme-anime e o resto serie-anime; OVA só explícito. */
+  var ANIME_TYPES = {
+    'serie-anime': 'Séries de anime',
+    'filme-anime': 'Filmes de anime',
+    'ova': 'OVA'
+  };
+  function animeType(t) {
+    if (!t) return 'serie-anime';
+    var v = t.tipo || t.animeTipo;
+    if (ANIME_TYPES[v]) return v;
+    return t.type === 'movie' ? 'filme-anime' : 'serie-anime';
+  }
+  function hashPin(pin) {
+    var h = 5381, s = 'dlx:' + String(pin || '');
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    return 'pin' + h.toString(36);
+  }
+
   function emptyState() {
-    var p = { id: uid('prof'), name: 'Oseias', avatar: '👑', photo: '', createdAt: now() };
+    var p = normalizeProfile({ name: 'Oseias', avatar: '👑', ageBand: 'adulto' });
     var data = {}; data[p.id] = emptyProfileData();
     return {
       version: 3,
       profiles: [p],
       activeProfileId: p.id,
       data: data,
-      settings: { quality: 'hd1080', autoplayNext: true },
+      settings: { quality: 'hd1080', autoplayNext: true, guardianPinHash: '' },
       updatedAt: now()
     };
   }
@@ -44,15 +106,7 @@
     var profiles = Array.isArray(legacy.profiles_v2) && legacy.profiles_v2.length
       ? legacy.profiles_v2 : null;
     if (profiles) {
-      state.profiles = profiles.map(function (p) {
-        return {
-          id: p.id || uid('prof'),
-          name: p.name || 'Perfil',
-          avatar: p.avatar || '👑',
-          photo: p.photo || p.photoURL || '',
-          createdAt: p.createdAt || now()
-        };
-      });
+      state.profiles = profiles.map(normalizeProfile);
       var active = state.profiles.filter(function (p) { return p.id === legacy.active_profile; })[0];
       state.activeProfileId = active ? active.id : state.profiles[0].id;
       state.data = {};
@@ -97,9 +151,21 @@
     if (!a) return clone(b);
     if (!b) return clone(a);
     var out = clone(a);
+    out.profiles = (out.profiles || []).map(normalizeProfile);
     (b.profiles || []).forEach(function (p) {
-      if (!out.profiles.some(function (x) { return x.id === p.id; })) out.profiles.push(clone(p));
+      var np = normalizeProfile(clone(p));
+      var cur = out.profiles.filter(function (x) { return x.id === np.id; })[0];
+      if (!cur) { out.profiles.push(np); return; }
+      // faixa/liberações: união das listas; faixa do estado mais novo vence
+      ['allowedUids', 'blockedUids'].forEach(function (k) {
+        np[k].forEach(function (u) { if (cur[k].indexOf(u) === -1) cur[k].push(u); });
+      });
+      if ((b.updatedAt || 0) > (a.updatedAt || 0)) cur.ageBand = np.ageBand;
     });
+    out.settings = out.settings || {};
+    if (!out.settings.guardianPinHash && b.settings && b.settings.guardianPinHash) {
+      out.settings.guardianPinHash = b.settings.guardianPinHash;
+    }
     out.profiles.forEach(function (p) {
       if (!out.data[p.id]) out.data[p.id] = emptyProfileData();
       var bd = (b.data || {})[p.id];
@@ -173,6 +239,13 @@
         });
         persist();
       }
+      state.profiles = (state.profiles || []).map(normalizeProfile);
+      if (!state.profiles.length) state.profiles = [normalizeProfile({ name: 'Oseias' })];
+      if (!state.profiles.some(function (p) { return p.id === state.activeProfileId; })) {
+        state.activeProfileId = state.profiles[0].id;
+      }
+      state.settings = state.settings || {};
+      if (state.settings.guardianPinHash == null) state.settings.guardianPinHash = '';
       if (!state.data[state.activeProfileId]) {
         state.data[state.activeProfileId] = emptyProfileData();
       }
@@ -198,12 +271,48 @@
           persist();
         }
       },
-      addProfile: function (name, avatar, photo) {
+      addProfile: function (name, avatar, photo, ageBand) {
         if (state.profiles.length >= 6) return null;
-        var p = { id: uid('prof'), name: name || 'Perfil', avatar: avatar || '🎬',
-                  photo: photo || '', createdAt: now() };
+        var p = normalizeProfile({ name: name || 'Perfil', avatar: avatar || '🎬',
+                  photo: photo || '', ageBand: ageBand || 'adulto' });
         state.profiles.push(p); state.data[p.id] = emptyProfileData(); persist();
         return p;
+      },
+      updateProfile: function (id, patch) {
+        var p = state.profiles.filter(function (x) { return x.id === id; })[0];
+        if (!p) return null;
+        ['name', 'avatar', 'photo'].forEach(function (k) {
+          if (patch[k] != null) p[k] = patch[k];
+        });
+        if (patch.ageBand && AGE_BANDS[patch.ageBand]) p.ageBand = patch.ageBand;
+        persist(); return p;
+      },
+      /* liberação do responsável: modo 'auto' | 'allowed' | 'blocked' */
+      setTitleAccess: function (profileId, u, mode) {
+        var p = state.profiles.filter(function (x) { return x.id === profileId; })[0];
+        if (!p) return;
+        p.allowedUids = (p.allowedUids || []).filter(function (x) { return x !== u; });
+        p.blockedUids = (p.blockedUids || []).filter(function (x) { return x !== u; });
+        if (mode === 'allowed') p.allowedUids.push(u);
+        if (mode === 'blocked') p.blockedUids.push(u);
+        persist();
+      },
+      titleAccess: function (profileId, u) {
+        var p = state.profiles.filter(function (x) { return x.id === profileId; })[0];
+        if (!p) return 'auto';
+        if ((p.blockedUids || []).indexOf(u) !== -1) return 'blocked';
+        if ((p.allowedUids || []).indexOf(u) !== -1) return 'allowed';
+        return 'auto';
+      },
+      canWatch: function (t) { return canWatch(this.activeProfile(), t); },
+      /* PIN do responsável (opcional, trava simples no aparelho) */
+      hasGuardianPin: function () { return !!state.settings.guardianPinHash; },
+      setGuardianPin: function (pin) {
+        state.settings.guardianPinHash = pin ? hashPin(pin) : ''; persist();
+      },
+      checkGuardianPin: function (pin) {
+        return !state.settings.guardianPinHash ||
+          state.settings.guardianPinHash === hashPin(pin);
       },
       ensureGoogleProfile: function (name, photo) {
         var p = this.activeProfile();
@@ -288,7 +397,10 @@
     };
   }
 
-  var api = { V3_KEY: V3_KEY, emptyState: emptyState, emptyProfileData: emptyProfileData,
+  var api = { V3_KEY: V3_KEY, AGE_BANDS: AGE_BANDS, emptyState: emptyState,
+              emptyProfileData: emptyProfileData, normalizeProfile: normalizeProfile,
+              titleAge: titleAge, canWatch: canWatch,
+              ANIME_TYPES: ANIME_TYPES, animeType: animeType,
               migrateLegacy: migrateLegacy, mergeStates: mergeStates, createStore: createStore };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
