@@ -1,7 +1,7 @@
 /* ================================================================
    DramaLuxe — catalog.js (catálogo pessoal, publicação aprovada
    pelo dono em 29/12/2026; uso pessoal, sem divulgação)
-   133 títulos: 68 doramas/filmes/shorts + 50 animes + 5 desenhos
+   153 títulos: 74 doramas/filmes/shorts + 50 animes + 19 desenhos
    infantis + 10 tokusatsu (v2, segunda publicação aprovada pelo dono em
    29/12/2026): 33 do catálogo anterior (14 verificados, incl.
    Cashero, que exige a plataforma 'tokyvideo' no player.js — ver
@@ -825,6 +825,91 @@ window.CATALOG = {
       thumb:'https://img.youtube.com/vi/GUe-6EL85y8/hqdefault.jpg',
       episodes:['GUe-6EL85y8'],
     },
+    {
+      key:'ame-a-mim-ame-minha-voz', idade:12,
+      title:'Ame a Mim, Ame a Minha Voz', titleOriginal:'Love Me, Love My Voice',
+      region:'c-drama', genre:'musica', genres:['musica','romance','dublagem'], audio:'subbed', year:2023, cast:'Tan Jianci, Zhou Ye', rating:'', featured:false,
+      desc:'Compositora de música de época sonha colaborar com seu dublador favorito e se apaixona pela voz dele. YoYo Portuguese, legendado PT-BR, 33 episódios completos.',
+      thumb:'https://img.youtube.com/vi/lwblS-s-fxM/hqdefault.jpg',
+      playlist:'PLRMlZdjPMVPgwbxxBX1MtwSYlXYfngt2T',
+      episodes:[
+        'lwblS-s-fxM','f6NZeDzjmBM','KuegebLXE34','O1cNibzQJQ8','ntSdZagqjtw',
+        'caS0aS8A0f8','xI6POd7KHg4','q-RDdJveLmI','KC46kyB3a6Y','42uw02uX3AM',
+        '5AKQ8D0THBY','fSM0Jv4BIVU','kjohHpRo0Gw','Y_h96Z3F4RY','ftTWRDks95U',
+        'msJ_zeBtX24','_m87mR1CY78','lluz-w37R_0','1p8liMdXttY','eUucJJ8VDsU',
+        'HFLt5_lMJ9M','QOPDRE0UaOw','Cb9cTgchFgM','G-it_3b5shY','TAlkg8iD-Go',
+        'Umsr61cRq8k','gzRDy6Ea5vw','KIXEa6q_MgA','SJJ5hdWEpJU','J3KL6rQ3pBY',
+        'WhhgpDfvnAI','BLtnWJ3qC3U','JlMRQQOhjXA'
+      ],
+    },
+    {
+      key:'muito-jovens-para-amar', idade:12,
+      title:'Muito Jovens para Amar', titleOriginal:'Too Young to Love',
+      region:'c-drama', genre:'musica', genres:['musica-classica','juventude','romance-escolar'], audio:'subbed', year:2026, cast:'Zhang Xinyi, Xie Binbin', rating:'', featured:false,
+      desc:'Violoncelista forma um trio para desafiar a orquestra da escola e tocar na celebração do campus. YoYo Portuguese, legendado PT, 24 episódios completos (EP01-EP24 na playlist).',
+      thumb:'https://img.youtube.com/vi/2Chq85kKmOk/hqdefault.jpg',
+      playlist:'PLRMlZdjPMVPi7Bc_3xmRtJILBWOaDBzAR',
+      episodes:[
+        'E5m9s1RTFtk','pLaSvBQSpjQ','ty3y_qguyOo','swrjZ2c1h6A','84Ol_AeXnSM',
+        '2Chq85kKmOk','-bpnc0p8rI8','awzC5zJdUYU','SxQmKkgWszc','sguytLQjcrg',
+        '_wbk6x2Mm_4','55MUM6H4o28','aSJe8AU2Fo4','6xAV61OIeyk','yGCOwqg6JwU',
+        '87yYAdzzSCs','O4o5OcltYfE','bebZ-ZJiAjQ','5ISCFDTnD5U','oK2TY3IzzMk',
+        'uXa2Bi02Hrw','5nvvRu0xSck','8kydwKTcb90','_NMvzZSvg9U'
+      ],
+    },
+    {
+      key:'eu-te-ouco', idade:12,
+      title:'Eu Te Ouço', titleOriginal:'I Hear You',
+      region:'c-drama', genre:'musica', genres:['musica','romance','dublagem','luteria'], audio:'subbed', year:2019, cast:'Zhao Lusi, Riley Wang', rating:'', featured:false,
+      desc:'Aspirante a dubladora e luthier/compositor de violino fingem namoro num reality show. YOUKU Portuguese, legendado PT-BR, 24 episódios (EP21/EP22 trocados na ordem do canal).',
+      thumb:'https://img.youtube.com/vi/gBe1ft8jy-s/hqdefault.jpg',
+      playlist:'PLRmzmP0RjToEGQ_9NI4d8SZcZl8WtcbB2',
+      episodes:[
+        'gBe1ft8jy-s','jxnsleFrH3w','tA8Vhq6FlQI','xhQcppngUQU','z0g72d7XBdQ',
+        'PJ9jgwOYjb8','MHFSLj6eoqY','i_El3KjJSfc','aa11_Czap6Q','xGrdDetr0tU',
+        'RV-qS_S5Bjs','VUFzZwK_uyg','AlbM2Zx7pAw','9iZ7A1_xgyo','9Le7lWNU398',
+        'Z_m401rLJkQ','9PPkKER4VrE','ef3Wb41UjjQ','Q6GaHYi5y50','3x_k4mRt38I',
+        'n1j-KKmdH-8','QOyEDHrPd5I','PSO8-XOkBOA','Y-R9ZWtvrkA'
+      ],
+    },
+    {
+      key:'quase-famosos', idade:12,
+      title:'Quase Famosos', titleOriginal:'Almost Famous',
+      region:'c-drama', genre:'musica', genres:['musica','juventude','idol','academia-de-artes'], audio:'subbed', year:2022, cast:'Smile Wei, Jia Yi', rating:'', featured:false,
+      desc:'Estudante entra na academia de artes cênicas e cruza com um ídolo pop entre ensaios de musicais e escândalo na imprensa. Legendado PT, 24 episódios completos.',
+      thumb:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBTzqKflw56bgNkiG6quheIzye_gcI20pB2IWY_4o8F_-iJBLg0JN9Yaa7ZoMtRWG7IMt7KdYoY5Jku_mF8F-GMCFnKDyYCgtJ6k7ZqDHMyzZ_2nJ1fnCeHZ2O-aLYkdB0O-d8l51WRL_x0JI7O9LhNo7vmQA7JJIk5mYd3OvrZIPXHkYTYlTuLa0/w640-h358-rw/Almost%20Famous.jpg',
+      playlist:'PLRMlZdjPMVPgvJPoP_9NZaHc3g9g5UoEN',
+      episodes:[
+        'At1PnQ_laO8','t0zxK-eO8zk','rONCI1QTLbk','JeRkuri9_Xw','Yt6J-yoMStI',
+        'cf1y4Bisi80','Fr99YFGukkQ','HYLBRvvro54','oJO0INtAQ5o','MjJOFo_FOT8',
+        '4oOOs2kbQ10','3HEHMkCsngQ','xdXuf6SfUUk','o45ucF5U1_o','bkBzlkCJhq8',
+        'xUaKSRHJ88Y','PWtCNehuT4Y','mzersmyyePc','ro3CQwCDzzc','ZoRHOLnSztk',
+        'HgKO2KGkzAY','kmhJdahDySs','MtcTP6N7_w8','y53iTAJYfJc'
+      ],
+    },
+    {
+      key:'still-2gether', idade:12,
+      title:'Still 2gether — Ainda Juntos', titleOriginal:'Still 2gether',
+      region:'thai-drama', genre:'musica', genres:['musica','romance','bl','universidade'], audio:'subbed', year:2020, cast:'Bright Vachirawit, Win Metawin', rating:'', featured:false,
+      desc:'Sarawat vira presidente do clube de música e Tine do clube de líderes de torcida; continuação de 2gether. GMMTV oficial, legendas PT, 5 episódios em 4 partes cada.',
+      thumb:'https://img.youtube.com/vi/ATzhEdfss10/hqdefault.jpg',
+      episodes:[
+        'ATzhEdfss10','0tZYjHMX7b4','IeVUnzf7FRs','muQtZeogtjE','uHXMM9yxzmg',
+        'fbdcVlkhcGc','RTqhazboD5s','MSEeorHrRyE','3EaptRTi_ko','2kYlQHg5udM',
+        'axfiKSNPTM4','qEVP83nWNuI','R_8NCb-YYsg','CeT6JQJBndc','BnQSDcbEotE',
+        'jD2HmWSTpco','Vy-AkxDEoBI','ol_9FZJYzus','NGi2Y47L5SY','zHqg_3Jj3T0'
+      ],
+    },
+    {
+      key:'mini-superestrela-naomi', secao:'shorts', idade:14,
+      title:'[Mini] Traída pelo Namorado, Ela Virou uma Superestrela', titleOriginal:'Betrayed by Her Boyfriend, She Became a Superstar',
+      region:'mini-drama', genre:'musica', genres:['musica','cantora','superacao','vertical'], audio:'dubbed', year:2026, cast:'', rating:'', featured:false,
+      desc:'Cantora e compositora que fez o namorado virar estrela é traída, muda o visual e retoma os holofotes com a própria voz. Mini-drama vertical completo em 1 vídeo, dublado PT.',
+      thumb:'https://img.youtube.com/vi/JEjOXpSw2RA/hqdefault.jpg',
+      episodes:[
+        'JEjOXpSw2RA'
+      ],
+    },
   ],
 
   movies: [
@@ -1550,6 +1635,197 @@ window.CATALOG = {
       episodes:[
         'i0bZ6MNGZ1g','8Xe-ebCxRr4','brcM2Fwjx5U','QqooFoh_pQ0','P55uLPl8GO4',
         'U24d0W9siUE','axxX95fkOFM','Nf5KKFpSzOs','ItPsHq4I5mQ' ],
+    },
+    {
+      key:'daniel-tigre', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'Daniel Tigre', titleOriginal:'Daniel Tiger\'s Neighborhood',
+      region:'kids', genre:'kids', audio:'dubbed', year:2012, cast:'', rating:'Livre', featured:false,
+      desc:'CALMO/EDUCATIVO: emoções, rotina e amizade, fala pausada e canções curtas. Episódios completos dublados PT-BR no canal oficial Daniel Tigre em Português (Scholastic), seleção de 10 episódios duplos. Desenho animado infantil.',
+      thumb:'https://img.youtube.com/vi/CXg5L9j8WTs/hqdefault.jpg',
+      episodes:[
+        'CXg5L9j8WTs','INwSnfaTjTo','XE5nfoeYWF4','cBjHnBO_C4I','CdBrMfE_PHI',
+        '7uLshYORR0g','cYOigaxp36c','Li4QrL2In18','KCGVHkux1bQ','5S-Zpid_JBg'
+      ],
+    },
+    {
+      key:'pocoyo', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'Pocoyo', titleOriginal:'Pocoyo',
+      region:'kids', genre:'kids', audio:'dubbed', year:2005, cast:'', rating:'Livre', featured:false,
+      desc:'CALMO/EDUCATIVO: narrador pausado, fundo branco, pouca fala, cores simples. Compilações oficiais em PT-BR do canal Pocoyo Brasil; playlist oficial com todas as temporadas (200 vídeos, conferir idioma item a item). Desenho animado infantil.',
+      thumb:'https://img.youtube.com/vi/KSb-gbUuRzw/hqdefault.jpg',
+      playlist:'PLMjx0ykYrUykvO70DOSdT5y-2HNK91baZ',
+      episodes:[
+        'KSb-gbUuRzw','AfKhVLg0aCg','ej8LXLdEGhw','thvI-lYqrS0'
+      ],
+    },
+    {
+      key:'caillou', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'Caillou', titleOriginal:'Caillou',
+      region:'kids', genre:'kids', audio:'dubbed', year:1997, cast:'', rating:'Livre', featured:false,
+      desc:'CALMO/EDUCATIVO: cotidiano de criança de 4 anos, narração lenta e cores suaves. Episódios completos dublados PT-BR no canal oficial Caillou em Português (WildBrain), seleção de 10. Desenho animado infantil.',
+      thumb:'https://img.youtube.com/vi/8FVvMVtfE3M/hqdefault.jpg',
+      episodes:[
+        '8FVvMVtfE3M','amTR2v1yyaM','osBP1qA4VYg','2rddpTa-6Ec','CS7OQBAg_Ek',
+        'CqvHJsC34vw','QZZm60udbc4','d21noMK4c4Q','C8BDWgnflVU','cUb_rrGqeG0'
+      ],
+    },
+    {
+      key:'franklin', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'Franklin', titleOriginal:'Franklin',
+      region:'kids', genre:'kids', audio:'dubbed', year:1997, cast:'', rating:'Livre', featured:false,
+      desc:'CALMO/EDUCATIVO: aquarela suave, ritmo lento, lições de amizade e escola. Playlist oficial Treehouse Direct Brasil com 77 episódios duplos dublados PT-BR (quase a série toda). Desenho animado infantil.',
+      thumb:'https://img.youtube.com/vi/g66un_jWVe0/hqdefault.jpg',
+      playlist:'PLKSzXyEBiWpec8aCg58wVksbTtW1imupq',
+      episodes:[
+        'g66un_jWVe0','2aTlydXwTiE','VJN9-D6mIYY','Wdv2ZkXXML0','McOQgs5CrTE',
+        'Vs9M-uvI-pQ','OekxEQReu6g','egARLP9DjZY','mloHux1fEdU','BO9dYC_2i1M',
+        'jl3_4dsIwoM','2MrNHTKRFzs','nQS79Sj2yLY','gH9GxhmGaoY','txKxdfoBGIw',
+        '4RoWjLX900Q','1s3L2GqTQWw','hXqFdaZ9vUw','__4XtqwJsWM','dND7pEvtNg8',
+        'OShUnTViiao','DUO8gLqdZzs','YtUZ02emOVE','AQX-Te4w5xs','I9H9HrRQZZs',
+        'oUC5f3EFJdg','VGy6UMHTHY0','B9hFkYroxqc','XRqtFE3sID8','ZFKzqNDQwiQ',
+        '-ELg2u-nLDM','caLmDZxmiR8','lkPXt9BtK3Y','nvXnMy-k7T0','b2KkNxuf3lY',
+        'uftUl9xlzLc','OhExo14klcQ','vuQAAqVjWgA','hi4x158Txn8','Z7skfoU9Zog',
+        'q0Gqqs0zsxI','hnfBxuELlEA','w1WIfSOTfRo','QZEZygk457Q','uglVYKmRscM',
+        '7CYgqroXHAA','v7fdx4412Gw','2pp4zuo-P60','Yf_8UOOMF5g','TT7yrgLV--k',
+        'wrfC_Pl44Kw','T8RI5jRCADI','K1R2DUwMNMo','zsCHQv-4c7g','9UR3SIslJzE',
+        '2rVgO0FtrFQ','86JmekHXz9c','L0JSovn_rUE','mfzRg_00YHo','orn5cw30tmg',
+        'wAh1EQasbJA','rtnJ2UarcaA','nvACISDrEvU','egkuJr0Stxk','REVqbhYSHfY',
+        'SPVIKiVR3D8','nQlP5GgbFNs','nvskYryIS4E','nbUSGJaQvpQ','c4NYQpVXjIM',
+        'QdBiseUkNd0','ULFfzVdrhI4','6VWlLx_3lto','ufmxM41QB0M','zfINVUrJUvE',
+        '3opC9tETXJI','vo3GO_14YE8'
+      ],
+    },
+    {
+      key:'ben-e-holly', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'O Pequeno Reino de Ben e Holly', titleOriginal:'Ben & Holly\'s Little Kingdom',
+      region:'kids', genre:'kids', audio:'dubbed', year:2009, cast:'', rating:'Livre', featured:false,
+      desc:'CALMO: histórias curtas de fadas e elfos, cores pastéis, fala clara (magia cômica leve). Temporada 1 com 50 episódios dublados PT-BR em playlist; canal oficial em português existe (@benehollyportugues), conferir origem item a item. Desenho animado infantil.',
+      thumb:'https://img.youtube.com/vi/k11xA9LS2ME/hqdefault.jpg',
+      playlist:'PL8d0GI0TfjIRHXzfRhhoRvq_kB8fIVwAO',
+      episodes:[
+        'k11xA9LS2ME','nEGpX4L9kv4','OYzTILqJpYM','rgJBNeSSItY','osCVPkOVqec',
+        '--nuhlRgWRQ','LmXLRCYBrBY','mNK5I83qfSs','nwIuK0IlggI','BjsJSmNKeDI',
+        '2vh58KeN7RM','jNwS0yELgu8','a-Q9dfO9fjk','VxGUDVYUypU','2nLGRMTYHO0',
+        'J-S6BCJob4A','FvdMtNDRRwo','CBPGjalA-Yo','Hpg1sAe3V5Y','mh1DXCyUgRg',
+        'Z9Pq9ckmuxw','ZYpG3CTswZU','vceD9wsNm2s','mdSRB1Il90Y','cQruBQD6eYk',
+        'dQU7d-dwFW0','lOc4bIOoeoQ','sT6fXGCBSXc','vYY4oOrRYKw','DDLWufqzNpc',
+        'GI7YY3QEQSk','Qg2ST52RaYg','GUkysSbdXPU','xiM4OGLgGZI','OY0QJf5kqQo',
+        'bbzzrK30klQ','TR145n74uoU','4jvZQpdHgZ4','UQ4pMs0CZbo','p_BAy6ZQZRc',
+        'LfSg-wMi4Ro','7G4ISiQ-eQ8','DgkakcpECpU','MraXbq61wM8','dCewx-BKOnc',
+        '4dZGIX9-vHw','Kj16YQOBKSY','cr4ZdZYWUgI','Zs55d2DBMyI','IGbK4M3Q0Cg'
+      ],
+    },
+    {
+      key:'mundo-bita', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'Mundo Bita', titleOriginal:'Mundo Bita',
+      region:'kids', genre:'kids', audio:'dubbed', year:2011, cast:'', rating:'Livre', featured:false,
+      desc:'CALMO/EDUCATIVO musical brasileiro: playlist oficial "Acalmando com alegria" com 34 clipes suaves sobre sentimentos, natureza e rotina. Desenho animado infantil.',
+      thumb:'https://img.youtube.com/vi/hgFfC4cCnec/hqdefault.jpg',
+      playlist:'PLt7PgJ6tMUQRAMokK11m-O2WeYgsGzUzi',
+      episodes:[
+        'hgFfC4cCnec','_kjh0Pwc2Ms','OEUXZ2uz1a4','YHbEAvtmmbs','_9EtOUoELtk',
+        'AlH-BTDX22Q','QoB7gWNchtc','Tvq1tHHSi5I','9WFYuIu7BKA','72DQARLcNaY',
+        '7qgpRZG4LHI','KyS3VZs5ERc','iY91JoMWQoM','5CZoC-3NUZw','k3UrMjDRkIM',
+        'Dr4gittIyaU','xfiXUH2WiqQ','cM1Q0Riguew','8PQzqXKAhww','rFC4VG9Gj-0',
+        'MWdxVV8gXPE','Hq-XL6I0z0w','ZHKRxjwKnXM','Hgcjl7RQSK4','H1MsW80O00I',
+        'IYHtgMuaoP4','wvdFqSGLUMQ','GMgPvGzeZ2Q','9Tk0OjNfUsk','3wytl371xns',
+        'ka_x9-mMoKw','TqsHomfIXcs','J4eaiTrlFQY','MgrZFLvMLDw'
+      ],
+    },
+    {
+      key:'palavra-cantada', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'Palavra Cantada', titleOriginal:'Palavra Cantada',
+      region:'kids', genre:'kids', audio:'dubbed', year:1994, cast:'', rating:'Livre', featured:false,
+      desc:'CALMO/EDUCATIVO musical brasileiro de Sandra Peres e Paulo Tatit: coletâneas oficiais de 30-45 min e brincadeiras musicais, linguagem clara. Desenho animado infantil.',
+      thumb:'https://img.youtube.com/vi/1IVHsvPqEkA/hqdefault.jpg',
+      episodes:[
+        '1IVHsvPqEkA','855r8tVDiU4','BuH_shL_Kjw','So2xFRAYJ5M','uxEIe-2-60U',
+        'WXriMDGUHE4'
+      ],
+    },
+    {
+      key:'de-onde-vem', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'De Onde Vem?', titleOriginal:'De Onde Vem?',
+      region:'kids', genre:'kids', audio:'dubbed', year:2001, cast:'', rating:'Livre', featured:false,
+      desc:'CALMO/EDUCATIVO brasileiro da TV PinGuim: Kika pergunta a origem das coisas, episódios curtos de ~4 min, explicação pausada. Canal oficial com os 20 episódios; seleção inicial de 2 confirmados, completar extraindo o canal. Desenho animado infantil.',
+      thumb:'https://img.youtube.com/vi/iGAwTwdB5NA/hqdefault.jpg',
+      episodes:[
+        'iGAwTwdB5NA','wPfTwJVKRP4'
+      ],
+    },
+    {
+      key:'sarah-e-o-pato', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'Sarah e o Pato', titleOriginal:'Sarah & Duck',
+      region:'kids', genre:'kids', audio:'dubbed', year:2013, cast:'', rating:'Livre', featured:false,
+      desc:'MUITO CALMO: narração lenta, cores suaves, imaginação sem pressa. Compilações dubladas PT-BR do canal oficial Sarah e Pato em Português. Desenho animado infantil.',
+      thumb:'https://img.youtube.com/vi/qcR7RzXXajY/hqdefault.jpg',
+      episodes:[
+        'qcR7RzXXajY','tj3ewNHWR7g'
+      ],
+    },
+    {
+      key:'max-e-ruby', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'Max e Ruby', titleOriginal:'Max & Ruby',
+      region:'kids', genre:'kids', audio:'dubbed', year:2002, cast:'', rating:'Livre', featured:false,
+      desc:'CALMO: irmãos coelhos, histórias simples do cotidiano, fala clara. Episódios e compilações dublados PT-BR do Treehouse Direct Brasil, seleção. Desenho animado infantil.',
+      thumb:'https://img.youtube.com/vi/zQQ9W1cR-Y4/hqdefault.jpg',
+      episodes:[
+        'zQQ9W1cR-Y4','e6yXi-5aaZs','pScRPC56D0Q','Pqm8-hSAECo'
+      ],
+    },
+    {
+      key:'morgana-e-celeste', secao:'desenhos', tipo:'desenho', idade:6,
+      title:'Morgana e Celeste', titleOriginal:'Morgana e Celeste',
+      region:'kids', genre:'kids', audio:'dubbed', year:2023, cast:'', rating:'Livre', featured:false,
+      desc:'EDUCATIVO brasileiro da TV Cultura: história contada devagar em episódios de ~3 min pela Bruxa Morgana e a cobra Celeste. Playlist oficial com 82 vídeos (títulos em inglês na playlist, áudio PT-BR a confirmar no player). Para 6-10 anos.',
+      thumb:'https://img.youtube.com/vi/O-cB1t-dr1Y/hqdefault.jpg',
+      playlist:'PL0Qz-covvhxQBtE3e1UML_dv1lTTFRqqJ',
+      episodes:[
+        'O-cB1t-dr1Y','ZnTc-e6QJ4Y','2RwyDwNYsrk','ER5RXof2USM','yH9MTx4nbDk',
+        'RVLT60-sfbU','rHueKrsE5tA','GabBRsankwY','KXw7CHWfv8k','IW-KmNYI2QI',
+        'Kw6QO517zfQ','COvIAxj-7qg','vjSmbi251D4','4NI55YeSfD4','MJomrsJMqck',
+        'WbIAwwVMFj8','wUxxb7OsUXk','adgsyfxSaUc','rFt7impRfqc','imyju0Qnb58',
+        'lT3AyTyF6Fo','VCQUqK2GkeE','KNIQJZH2zfg','vP6PealJDTg','yIE1HLlRYu8',
+        'XjY5gxMk1FI','boFL6Z7r4Qc','D5iKMUvOLys','_4V-hFBA1X8','V2x-iVThjs0',
+        'nkPvXP7rB1s','dJDjkeFOKr8','6IGFO890J4g','RtYKP7rVZoI','UQ47lBErW8M',
+        'BCgsk1EpoFA','RF05omxs1oc','2nQYqu8j9Kk','81H3xw7xUUM','B2_rKbSD6k8',
+        'B9pnBQBUIAo','ChsrrX3fVCU','Cu76H0hDaE4','DktJZ-Z84tM','LUI8V-KDTNo',
+        'O0NGh-t3gsY','OH8lX2CGVLw','PDwWZljnfW0','Pe9p2c4_JdA','QS2868Ru9NI',
+        'ZyqiRVUyzRw','apvesdmtmIg','eAJsHJxttsQ','gSHBkRxFn-s','h2WxgS6gW0k',
+        'kTYoeaHwVqM','uETu5-Ai7PM','vV1Jg-_zV_I','vsSgEsrrb-c','x2d0tE0kGSc',
+        'xV43Gqc0140'
+      ],
+    },
+    {
+      key:'vila-sesamo', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'Vila Sésamo', titleOriginal:'Sesame Street',
+      region:'kids', genre:'kids', audio:'dubbed', year:2007, cast:'', rating:'Livre', featured:false,
+      desc:'EDUCATIVO: letras, números e emoções com Elmo e turma, ritmo de programa infantil clássico. Episódios completos em PT-BR no canal oficial Vila Sésamo, seleção inicial. Desenho/programa infantil.',
+      thumb:'https://img.youtube.com/vi/vsf5smPTZ2o/hqdefault.jpg',
+      episodes:[
+        'vsf5smPTZ2o'
+      ],
+    },
+    {
+      key:'charlie-e-lola', secao:'desenhos', tipo:'desenho', idade:0,
+      title:'Charlie e Lola', titleOriginal:'Charlie and Lola',
+      region:'kids', genre:'kids', audio:'dubbed', year:2005, cast:'', rating:'Livre', featured:false,
+      desc:'CALMO: colagem suave, conversa de irmãos, imaginação. Episódios dublados PT-BR encontrados no YouTube (upload não-oficial, com ressalva), seleção de 6. Desenho animado infantil.',
+      thumb:'https://img.youtube.com/vi/CsY3WykP2oY/hqdefault.jpg',
+      episodes:[
+        'CsY3WykP2oY','V1OJ4K5BrmI','Oc2Vyzue0dI','nKXUgJXTjes','lI-7-c8nkfA',
+        'tZs3i7PRnos'
+      ],
+    },
+    {
+      key:'quintal-da-cultura', secao:'desenhos', tipo:'desenho', idade:4,
+      title:'Quintal da Cultura', titleOriginal:'Quintal da Cultura',
+      region:'kids', genre:'kids', audio:'dubbed', year:2011, cast:'', rating:'Livre', featured:false,
+      desc:'EDUCATIVO brasileiro da TV Cultura: brincadeiras, histórias e missões com Ludovico, Doroteia e Osório, fala clara. Episódios oficiais no YouTube da TV Cultura, seleção inicial. Programa infantil.',
+      thumb:'https://img.youtube.com/vi/Wk4l0gVUrRw/hqdefault.jpg',
+      episodes:[
+        'Wk4l0gVUrRw','FxekoLUuNAo','YMa6gDFhV8U','UHbXlHFxpK4'
+      ],
     },
   ],
 

@@ -6,7 +6,7 @@
 ================================================================ */
 (function () {
   'use strict';
-  window.DLX_VERSION = '20261229-12'; // marcador anti-mistura de versões
+  window.DLX_VERSION = '20261229-13'; // marcador anti-mistura de versões
   var store = DLXStore.createStore(window.localStorage);
   store.load();
 
@@ -51,7 +51,8 @@
                  'br-anime': 'Desenho brasileiro', 'kids': 'Infantil',
                  'j-tokusatsu': 'Tokusatsu japonês' };
   var GENRE = { romance: 'Romance', fantasy: 'Fantasia', action: 'Ação', comedy: 'Comédia',
-                kids: 'Infantil', cultivo: 'Cultivo', sistema: 'Sistema', drama: 'Drama' };
+                kids: 'Infantil', cultivo: 'Cultivo', sistema: 'Sistema', drama: 'Drama',
+                musica: 'Música e dança' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -395,6 +396,8 @@
       row('Cultivo e fantasia', byKeywords(['cultivo', 'imortal', 'seita', 'xianxia'], pool)) +
       row('Ação e guerras', pool.filter(function (t) { return t.genre === 'action'; })) +
       row('Comédia', pool.filter(function (t) { return t.genre === 'comedy'; })) +
+      row('Música e dança', visibleTitles().filter(function (t) {
+        return t.genre === 'musica' && (t.secao === 'doramas' || t.secao === 'shorts'); })) +
       row('Recém-adicionados', pool.slice(-16).reverse()) +
       becauseRow() +
       row('Todos os doramas', pool);
@@ -620,7 +623,8 @@
     view = 'search';
     var list = visibleTitles().filter(function (t) {
       var hay = plain([t.title, t.titleOriginal, t.cast, t.desc,
-        REGION[t.region], GENRE[t.genre], t.audio === 'dubbed' ? 'dublado' : 'legendado',
+        REGION[t.region], GENRE[t.genre], (t.genres || []).join(' '),
+        t.genre === 'musica' ? 'musica danca' : '', t.audio === 'dubbed' ? 'dublado' : 'legendado',
         t.short ? 'short mini' : '',
         t.animeTipo ? 'anime ' + DLXStore.ANIME_TYPES[t.animeTipo] : ''].join(' '));
       return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
