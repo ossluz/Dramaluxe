@@ -6,7 +6,7 @@
 ================================================================ */
 (function () {
   'use strict';
-  window.DLX_VERSION = '20261229-15'; // marcador anti-mistura de versões
+  window.DLX_VERSION = '20261229-16'; // marcador anti-mistura de versões
   var store = DLXStore.createStore(window.localStorage);
   store.load();
 
@@ -49,10 +49,14 @@
                  'thai-drama': 'Tailandês', 'i-drama': 'Indiano',
                  'j-anime': 'Anime japonês', 'c-anime': 'Donghua chinês',
                  'br-anime': 'Desenho brasileiro', 'kids': 'Infantil',
-                 'j-tokusatsu': 'Tokusatsu japonês' };
+                 'j-tokusatsu': 'Tokusatsu japonês', 'turca': 'Novela turca',
+                 'brasileira': 'Brasileira', 'ocidental': 'Ocidental' };
   var GENRE = { romance: 'Romance', fantasy: 'Fantasia', action: 'Ação', comedy: 'Comédia',
                 kids: 'Infantil', cultivo: 'Cultivo', sistema: 'Sistema', drama: 'Drama',
-                musica: 'Música e dança', culinaria: 'Culinária' };
+                musica: 'Música e dança', culinaria: 'Culinária',
+                acao: 'Ação', comedia: 'Comédia', infantil: 'Infantil',
+                infantojuvenil: 'Infantojuvenil', ficcao: 'Ficção',
+                documentario: 'Documentário' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
