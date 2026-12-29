@@ -23,18 +23,20 @@
       uid: 'series_' + t.key, type: 'series',
       episodes: (t.episodes || []).map(normEp),
       short: sh, vertical: isVertical(t),
-      secao: sec, idade: DLXStore.titleAge(t),
+      secao: sec, idade: DLXStore.effectiveAge(Object.assign({}, t, { secao: sec })),
       animeTipo: sec === 'animes' ? DLXStore.animeType(t) : null
     }));
   }
   (CATALOG.series || []).forEach(function (t) { addSeries(t, 'doramas'); });
   (CATALOG.animes || []).forEach(function (t) { addSeries(t, 'animes'); });
+  (CATALOG.desenhos || []).forEach(function (t) { addSeries(t, 'desenhos'); });
+  (CATALOG.tokusatsu || []).forEach(function (t) { addSeries(t, 'tokusatsu'); });
   (CATALOG.movies || []).forEach(function (t) {
     TITLES.push(Object.assign({}, t, {
       key: 'movie-' + t.id, uid: 'movie_' + t.id, type: 'movie',
       episodes: [{ platform: t.platform || 'youtube', id: t.id }],
       short: false, vertical: false,
-      secao: t.secao || 'filmes', idade: DLXStore.titleAge(t),
+      secao: t.secao || 'filmes', idade: DLXStore.effectiveAge(t),
       animeTipo: t.secao === 'animes'
         ? DLXStore.animeType(Object.assign({}, t, { type: 'movie' })) : null
     }));
@@ -43,8 +45,12 @@
   TITLES.forEach(function (t) { BY_UID[t.uid] = t; });
 
   var REGION = { 'c-drama': 'Chinês', 'k-drama': 'Coreano', 'j-drama': 'Japonês',
-                 'thai-drama': 'Tailandês', 'i-drama': 'Indiano' };
-  var GENRE = { romance: 'Romance', fantasy: 'Fantasia', action: 'Ação', comedy: 'Comédia' };
+                 'thai-drama': 'Tailandês', 'i-drama': 'Indiano',
+                 'j-anime': 'Anime japonês', 'c-anime': 'Donghua chinês',
+                 'br-anime': 'Desenho brasileiro', 'kids': 'Infantil',
+                 'j-tokusatsu': 'Tokusatsu japonês' };
+  var GENRE = { romance: 'Romance', fantasy: 'Fantasia', action: 'Ação', comedy: 'Comédia',
+                kids: 'Infantil', cultivo: 'Cultivo', sistema: 'Sistema', drama: 'Drama' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -88,6 +94,8 @@
   var SECTIONS = [
     { id: 'doramas', label: 'Doramas', icon: '🎭' },
     { id: 'animes', label: 'Animes', icon: '🌸' },
+    { id: 'tokusatsu', label: 'Tokusatsu', icon: '🦸' },
+    { id: 'desenhos', label: 'Desenhos', icon: '🧸' },
     { id: 'filmes', label: 'Filmes', icon: '🎬' },
     { id: 'series', label: 'Séries', icon: '📺' },
     { id: 'shorts', label: 'Shorts', icon: '📱' },
@@ -95,7 +103,7 @@
   ];
   function allowedSections() {
     if (isKids()) return SECTIONS.filter(function (x) {
-      return ['animes', 'filmes', 'mylist'].indexOf(x.id) !== -1;
+      return ['desenhos', 'animes', 'filmes', 'mylist'].indexOf(x.id) !== -1;
     });
     return SECTIONS;
   }
@@ -160,9 +168,13 @@
       ? '<div class="hero-dots" aria-hidden="true">' + feat.map(function (f) {
           return '<i class="' + (f.uid === t.uid ? 'on' : '') + '"></i>';
         }).join('') + '</div>' : '';
+    var heroImg = art || t.thumb || '';
+    var heroFallback = art && t.thumb
+      ? ' onerror="this.onerror=null;this.src=\'' + esc(t.thumb) + '\';this.parentNode.classList.remove(\'hero-art\')"'
+      : ' onerror="this.remove()"';
     return '<section class="hero' + (art ? ' hero-art' : '') + '">' +
-      '<img class="bg" src="' + esc(art || t.thumb) + '" alt="' +
-        (art ? esc(cleanTitle(t)) : '') + '">' +
+      (heroImg ? '<img class="bg" src="' + esc(heroImg) + '" alt="' +
+        (art ? esc(cleanTitle(t)) : '') + '"' + heroFallback + '>' : '') +
       '<div class="hero-body"><span class="badge">Destaque</span>' +
       (art ? '' : '<h1>' + esc(cleanTitle(t)) + '</h1>') +
       '<p class="meta">' + esc(meta(t)) +
@@ -228,6 +240,7 @@
       '<h1>Olá, ' + esc(profile().name) + '! 🌈</h1>' +
       '<p>Escolha o que você quer assistir</p></section>' +
       continueRow() +
+      row('🧸 Desenhos animados', sectionTitles('desenhos')) +
       row('⭐ Liberados para você', pool) +
       row('🌸 Séries de anime', sectionTitles('animes').filter(function (t) {
         return t.animeTipo === 'serie-anime'; })) +
@@ -298,6 +311,15 @@
         DLXStore.ANIME_TYPES[animeFilter] + ' ainda.<br>' +
         'Quando entrar no catálogo, aparece só nesta sub-aba, sem misturar.</div>');
     }
+    else if (view === 'tokusatsu') gridPage('Tokusatsu',
+      'Live-action japonês: heróis, monstros e robôs gigantes' +
+      (isMinor() ? ' · liberados para a sua idade (a partir de 11 anos)' : ''),
+      sectionTitles('tokusatsu'), '',
+      '<div class="empty"><div class="big">🦸</div>Nenhum tokusatsu liberado aqui ainda.</div>');
+    else if (view === 'desenhos') gridPage('Desenhos animados',
+      'Desenho infantil, separado de anime — para até 10 anos',
+      sectionTitles('desenhos'), '',
+      '<div class="empty"><div class="big">🧸</div>Nenhum desenho liberado aqui ainda.</div>');
     else if (view === 'series') gridPage('Séries',
       'Séries que não são dorama nem anime, separadas aqui',
       sectionTitles('series'), '',
@@ -464,7 +486,7 @@
   }
   /* PIN do responsável para sair de perfil de criança (<13) */
   function guardExitKids(next) {
-    if (profile().ageBand !== 'crianca8' && profile().ageBand !== 'crianca12') { next(); return; }
+    if (['crianca8', 'crianca10'].indexOf(profile().ageBand) === -1) { next(); return; }
     if (!store.hasGuardianPin()) { next(); return; }
     sheet('<h2>🔒 Área do responsável</h2>' +
       '<p style="color:var(--muted);margin-bottom:10px">Digite o PIN para sair do perfil de ' +

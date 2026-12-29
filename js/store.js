@@ -19,12 +19,22 @@
 
   /* Faixas etárias dos perfis. O perfil criança vive dentro da
      conta do adulto, sem e-mail próprio. */
+  /* Regra do dono (29/12/2026): desenho animado infantil é para
+     até 10 anos; anime e tokusatsu só a partir de 11 anos por
+     padrão (cenas mais fortes), mesmo com classificação menor —
+     liberação manual do responsável vence. */
   var AGE_BANDS = {
     crianca8: { label: 'Criança até 8 anos', maxAge: 8 },
-    crianca12: { label: '9 a 12 anos', maxAge: 12 },
+    crianca10: { label: '9 a 10 anos', maxAge: 10 },
+    jovem11: { label: '11 a 12 anos', maxAge: 12 },
     adolescente: { label: '13 a 17 anos', maxAge: 17 },
     adulto: { label: 'Adulto', maxAge: 99 }
   };
+  var AGE_BAND_ALIAS = { crianca12: 'jovem11' }; // faixa antiga 9-12
+  function ageBandOf(profile) {
+    var k = profile && profile.ageBand;
+    return AGE_BANDS[k] || AGE_BANDS[AGE_BAND_ALIAS[k]] || AGE_BANDS.adulto;
+  }
   function normalizeProfile(p) {
     p = p || {};
     return {
@@ -32,7 +42,7 @@
       name: p.name || 'Perfil',
       avatar: p.avatar || '👑',
       photo: p.photo || p.photoURL || '',
-      ageBand: AGE_BANDS[p.ageBand] ? p.ageBand : 'adulto',
+      ageBand: AGE_BANDS[p.ageBand] ? p.ageBand : (AGE_BAND_ALIAS[p.ageBand] || 'adulto'),
       allowedUids: Array.isArray(p.allowedUids) ? p.allowedUids.slice() : [],
       blockedUids: Array.isArray(p.blockedUids) ? p.blockedUids.slice() : [],
       createdAt: p.createdAt || now()
@@ -50,14 +60,20 @@
   /* Regra da faixa: adulto vê tudo; menor vê o que a classificação
      permite, mais o que o responsável liberou (allowedUids), menos
      o que ele bloqueou (blockedUids vence tudo). */
+  /* Idade efetiva: anime/tokusatsu têm piso de 11 anos. */
+  function effectiveAge(t) {
+    var a = titleAge(t);
+    if (t && (t.secao === 'animes' || t.secao === 'tokusatsu')) a = Math.max(a, 11);
+    return a;
+  }
   function canWatch(profile, t) {
     if (!profile || !t) return false;
-    var band = AGE_BANDS[profile.ageBand] || AGE_BANDS.adulto;
+    var band = ageBandOf(profile);
     if (band.maxAge >= 99) return true;
     var u = t.uid;
     if ((profile.blockedUids || []).indexOf(u) !== -1) return false;
     if ((profile.allowedUids || []).indexOf(u) !== -1) return true;
-    return titleAge(t) <= band.maxAge;
+    return effectiveAge(t) <= band.maxAge;
   }
   /* Subtipos dentro de Animes, sem misturar: campo tipo no
      catálogo ('serie-anime' | 'filme-anime' | 'ova'). Sem campo,
@@ -399,7 +415,7 @@
 
   var api = { V3_KEY: V3_KEY, AGE_BANDS: AGE_BANDS, emptyState: emptyState,
               emptyProfileData: emptyProfileData, normalizeProfile: normalizeProfile,
-              titleAge: titleAge, canWatch: canWatch,
+              titleAge: titleAge, effectiveAge: effectiveAge, canWatch: canWatch,
               ANIME_TYPES: ANIME_TYPES, animeType: animeType,
               migrateLegacy: migrateLegacy, mergeStates: mergeStates, createStore: createStore };
 
