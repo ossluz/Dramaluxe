@@ -6,6 +6,7 @@
 ================================================================ */
 (function () {
   'use strict';
+  window.DLX_VERSION = '20261229-9'; // marcador anti-mistura de versões
   var store = DLXStore.createStore(window.localStorage);
   store.load();
 
@@ -172,7 +173,7 @@
     var t = feat[heroIdx] || sectionTitles('doramas')[0];
     if (!t) return '';
     var p = store.progressOf(t.uid);
-    var art = t.hero || null; // capa exclusiva já traz o título grande na arte
+    var art = t.hero ? t.hero + '?v=' + window.DLX_VERSION : null; // capa exclusiva, versionada
     var dots = feat.length > 1
       ? '<div class="hero-dots" role="tablist" aria-label="Destaques">' + feat.map(function (f, i) {
           return '<button type="button" role="tab" data-hero-dot="' + i + '"' +
@@ -188,11 +189,12 @@
           'aria-label="Próximo destaque">›</button>' : '';
     var heroImg = art || t.thumb || '';
     var heroFallback = art && t.thumb
-      ? ' onerror="this.onerror=null;this.src=\'' + esc(t.thumb) + '\';this.parentNode.classList.remove(\'hero-art\')"'
+      ? ' onerror="if(this.dataset.fb){this.remove()}else{this.dataset.fb=1;this.src=\'' + esc(t.thumb) + '\';this.parentNode.classList.remove(\'hero-art\')}"'
       : ' onerror="this.remove()"';
     var anim = heroAnim; heroAnim = '';
     return '<section class="hero' + (art ? ' hero-art' : '') +
       (anim ? ' hero-anim-' + anim : '') + '" data-hero ' +
+      'style="background:radial-gradient(120% 90% at 85% 10%,rgba(236,72,153,.45),transparent 55%),radial-gradient(100% 80% at 10% 0%,rgba(168,85,247,.5),transparent 60%),linear-gradient(160deg,#2a1245,#12081f 70%)" ' +
       'aria-roledescription="carrossel" aria-label="Destaques">' +
       (heroImg ? '<img class="bg" draggable="false" src="' + esc(heroImg) + '" alt="' +
         (art ? esc(cleanTitle(t)) : '') + '"' + heroFallback + '>' : '') +
@@ -433,7 +435,7 @@
       }).join('');
     document.getElementById('bottomnav').innerHTML =
       '<button data-nav="' + defaultView() + '"><span>🏠</span>Início</button>' +
-      secs.filter(function (x) { return x.id !== 'mylist'; }).slice(0, 2).map(function (x) {
+      secs.filter(function (x) { return x.id !== 'mylist'; }).map(function (x) {
         return '<button data-nav="' + x.id + '"><span>' + x.icon + '</span>' + x.label + '</button>';
       }).join('') +
       '<button data-nav="search"><span>🔍</span>Buscar</button>' +

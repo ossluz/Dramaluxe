@@ -1,7 +1,7 @@
 /* ================================================================
    DramaLuxe — catalog.js (catálogo pessoal, publicação aprovada
    pelo dono em 29/12/2026; uso pessoal, sem divulgação)
-   120 títulos: 68 doramas/filmes/shorts + 37 animes + 5 desenhos
+   133 títulos: 68 doramas/filmes/shorts + 50 animes + 5 desenhos
    infantis + 10 tokusatsu (v2, segunda publicação aprovada pelo dono em
    29/12/2026): 33 do catálogo anterior (14 verificados, incl.
    Cashero, que exige a plataforma 'tokyvideo' no player.js — ver
@@ -1376,6 +1376,126 @@ window.CATALOG = {
         'xiU3EbdNixw','sge2UMcBN3s','zy3U4LMES0M','X_6qYsIE7No','avLMpLeciII',
         'GvGCkXyIrHo','647tg4ykqXQ','ANx3iuqkb6w','lK5wzRDhS2Y','GywXT7XBiTM',
         'k1GLge-wnB0','4O1IZE6bIpM','ecE1rnVBJ6A','BxhogEMTbGk','q61txIJN1tk' ],
+    },
+    {
+      key:'soul-hunter-1999', secao:'animes', tipo:'serie-anime', idade:14,
+      title:"Soul Hunter", titleOriginal:"Senkaiden Houshin Engi",
+      region:'j-anime', genre:'fantasy', audio:'dubbed', year:1999, cast:'', rating:'',
+      desc:"Na China antiga dos deuses, Tai Kung recebe a missão de caçar almas e enfrentar a imperatriz Dashi. 26/26 episódios dublados PT-BR, um por vídeo. Upload NÃO-OFICIAL no YouTube; confirmar embed e qualidade (mínimo 480p) no player.",
+      thumb:'https://img.youtube.com/vi/CDmp4W680Y4/hqdefault.jpg',
+      playlist:'PLdG6hyAFdqECsuXHQksipNCMXMltD5Lju',
+      episodes:[
+        'CDmp4W680Y4', '42ess5ton80', 'tR5TrFX3MiQ', 'n1lh2QbIn3E', 'NOFZFmpFVEI',
+        'c3QCd1xR_5o', 'jhss1_cbbYk', 'Y_V62G7RMgY', 'fIohGJ2WUS4', 'CAEy42uWxso',
+        'Ql7RVYuP-FA', 'QHnzsRl0DZA', 'WdXcpFvCjTU', 'nF-sPEMprI0', '7IlNuRijkEE',
+        '5ELmLFc3OYU', 'jJYmqNcfYG0', 'Mg93vB8mgHY', 'Jl4arYXu-n0', '4QKQ5eGSrY8',
+        'vl6x2Djuu6U', 't2wIUOD-AQw', 'bQ5sNflxrrU', '_REPlfhb3yE', 'k1KLP7fso6k',
+        'LLjx-pOqE40' ],
+    },
+    {
+      key:'ragnarok-the-animation', secao:'animes', tipo:'serie-anime', idade:14,
+      title:"Ragnarok the Animation", titleOriginal:"Ragnarok the Animation",
+      region:'j-anime', genre:'fantasy', audio:'dubbed', year:2004, cast:'', rating:'',
+      desc:"O espadachim Roan e a noviça Yuufa viajam por Rune-Midgard contra as forças das trevas, no mundo de Ragnarok Online. PARCIAL: 23/26 episódios dublados PT-BR [HD] — faltam os eps. 24, 25 e 26, o desfecho. Upload NÃO-OFICIAL no YouTube; confirmar embed e qualidade no player.",
+      thumb:'https://img.youtube.com/vi/-vr38cX6m_s/hqdefault.jpg',
+      playlist:'PL-t1336xq7ym4FY6A4mRczkSaZY6Kh4JX',
+      episodes:[
+        '-vr38cX6m_s', 'AfC1M37v2sw', 'C71jK_k6UCg', 'rlmb-jMw6G8', '_xOnrvT4WrE',
+        'uh35YeQwbQI', 'kETd2BVnOK0', 'd08MoTWnUPw', 'QIBnyKOy58Q', 'EwyILPri3kA',
+        'PC0E7E2mzvo', 'MtOKJdJc0m0', 'bDte6rmD73g', 'PNJsGWq1rH0', 'EFbIGZBFpfw',
+        '2PPe_h7XvF0', 'eYYwLg4eQng', 'Ayhx6RYKrWE', 'BlZKMnqHELU', 'j04KKJUFLqc',
+        '6zmMd2jZvUE', 'v2oyRSjHo38', '8ENOWaRS-GI' ],
+    },
+    {
+      key:'goblin-slayer-2-temporada', secao:'animes', tipo:'serie-anime', idade:18,
+      title:"Goblin Slayer — 2ª Temporada", titleOriginal:"Goblin Slayer II",
+      region:'j-anime', genre:'fantasy', audio:'subbed', year:2023, cast:'', rating:'',
+      desc:"O Matador de Goblins e seu grupo seguem caçando goblins, agora com um jovem mago novato na cola. PARCIAL: 2ª temporada completa 12/12 legendada em português; a 1ª temporada não está no app — o filme Goblin's Crown recapitula o começo. Upload NÃO-OFICIAL no YouTube. Conteúdo adulto: violência gráfica. Confirmar embed e qualidade no player.",
+      thumb:'https://img.youtube.com/vi/emT-FscAZdk/hqdefault.jpg',
+      episodes:[
+        'emT-FscAZdk', 'Cuf-Lc8B5A8', '5NQsj-ow2us', 'ryOQV-nD68M', 'lzDz2AQiiUw',
+        'Sh0HPwwj8R0', 'n7sVQOsErrM', 'jmdl2kVDsT8', 'foH5qg8WwEc', 'fcFIpwUCVDc',
+        'prW2m99JnOs', 'b15DrR_T5rE' ],
+    },
+    {
+      key:'goblin-slayer-goblins-crown', secao:'animes', tipo:'filme-anime', idade:18,
+      title:"Goblin Slayer: Goblin's Crown (Filme)", titleOriginal:"Goblin Slayer: Goblin's Crown",
+      region:'j-anime', genre:'fantasy', audio:'subbed', year:2020, cast:'', rating:'',
+      desc:"Filme entre a 1ª e a 2ª temporada: resgate de uma nobre aventureira nas montanhas nevadas; os primeiros ~25 min recapitulam a 1ª temporada. Completo legendado em português (1:25:35). Upload NÃO-OFICIAL no YouTube. Conteúdo adulto: violência gráfica.",
+      thumb:'https://img.youtube.com/vi/ArbnkRh-D2E/hqdefault.jpg',
+      episodes:['ArbnkRh-D2E'],
+    },
+    {
+      key:'tumulo-dos-vagalumes', secao:'animes', tipo:'filme-anime', idade:14,
+      title:"Túmulo dos Vagalumes", titleOriginal:"Hotaru no Haka",
+      region:'j-anime', genre:'drama', audio:'dubbed', year:1988, cast:'', rating:'',
+      desc:"Dois irmãos tentam sobreviver no Japão do fim da Segunda Guerra. Filme completo dublado em português (1:29:34, dublagem de fã antiga). Upload NÃO-OFICIAL no YouTube; confirmar embed e qualidade no player.",
+      thumb:'https://img.youtube.com/vi/2X0iO9-Xasc/hqdefault.jpg',
+      episodes:['2X0iO9-Xasc'],
+    },
+    {
+      key:'o-reino-dos-gatos', secao:'animes', tipo:'filme-anime', idade:0,
+      title:"O Reino dos Gatos", titleOriginal:"Neko no Ongaeshi",
+      region:'j-anime', genre:'fantasy', audio:'dubbed', year:2002, cast:'', rating:'',
+      desc:"Haru salva um gato e é levada ao Reino dos Gatos. Filme completo dublado PT-BR (1:15:03) no TokyVideo. Upload NÃO-OFICIAL; confirmar embed e qualidade no player.",
+      thumb:'https://img81.tokyvideo.com/videos/746/746941/previews/previews_0006.jpg',
+      episodes:[{platform:'tokyvideo',id:'746941'}],
+    },
+    {
+      key:'o-castelo-animado', secao:'animes', tipo:'filme-anime', idade:0,
+      title:"O Castelo Animado", titleOriginal:"Howl no Ugoku Shiro",
+      region:'j-anime', genre:'fantasy', audio:'dubbed', year:2004, cast:'', rating:'',
+      desc:"Sophie, amaldiçoada com corpo de idosa, refugia-se no castelo ambulante de Howl. Filme completo dublado PT-BR (1:59:53) no TokyVideo. Upload NÃO-OFICIAL; confirmar embed e qualidade no player.",
+      thumb:'https://img81.tokyvideo.com/videos/746/746950/previews/previews_0005.jpg',
+      episodes:[{platform:'tokyvideo',id:'746950'}],
+    },
+    {
+      key:'o-mundo-dos-pequeninos', secao:'animes', tipo:'filme-anime', idade:0,
+      title:"O Mundo dos Pequeninos", titleOriginal:"Karigurashi no Arrietty",
+      region:'j-anime', genre:'fantasy', audio:'dubbed', year:2010, cast:'', rating:'',
+      desc:"Arrietty, uma pequenina que vive sob o assoalho, faz amizade com um menino humano. Filme dublado PT-BR no TokyVideo. Upload NÃO-OFICIAL; confirmar duração, embed e qualidade no player.",
+      thumb:'https://img81.tokyvideo.com/videos/747/747414/previews/previews_0004.jpg',
+      episodes:[{platform:'tokyvideo',id:'747414'}],
+    },
+    {
+      key:'da-colina-kokuriko', secao:'animes', tipo:'filme-anime', idade:0,
+      title:"Da Colina Kokuriko", titleOriginal:"Kokuriko-zaka kara",
+      region:'j-anime', genre:'romance', audio:'dubbed', year:2011, cast:'', rating:'',
+      desc:"Umi e Shun lutam para salvar o clube da escola da demolição nos anos 60. Filme dublado PT-BR no TokyVideo. Upload NÃO-OFICIAL; confirmar duração, embed e qualidade no player.",
+      thumb:'https://img81.tokyvideo.com/videos/747/747466/previews/previews_0006.jpg',
+      episodes:[{platform:'tokyvideo',id:'747466'}],
+    },
+    {
+      key:'vidas-ao-vento', secao:'animes', tipo:'filme-anime', idade:12,
+      title:"Vidas ao Vento", titleOriginal:"Kaze Tachinu",
+      region:'j-anime', genre:'drama', audio:'dubbed', year:2013, cast:'', rating:'',
+      desc:"A vida de Jiro Horikoshi, projetista de aviões, e seu amor por Nahoko. Filme completo dublado PT-BR (2:06:31) no TokyVideo. Upload NÃO-OFICIAL; confirmar embed e qualidade no player.",
+      thumb:'https://img81.tokyvideo.com/videos/747/747474/previews/previews_0001.jpg',
+      episodes:[{platform:'tokyvideo',id:'747474'}],
+    },
+    {
+      key:'o-conto-da-princesa-kaguya', secao:'animes', tipo:'filme-anime', idade:0,
+      title:"O Conto da Princesa Kaguya", titleOriginal:"Kaguya-hime no Monogatari",
+      region:'j-anime', genre:'fantasy', audio:'dubbed', year:2013, cast:'', rating:'',
+      desc:"Uma menina encontrada num broto de bambu cresce e vira princesa. Filme dublado PT-BR no TokyVideo. Upload NÃO-OFICIAL; confirmar duração, embed e qualidade no player.",
+      thumb:'https://img81.tokyvideo.com/videos/747/747495/previews/previews_0002.jpg',
+      episodes:[{platform:'tokyvideo',id:'747495'}],
+    },
+    {
+      key:'as-memorias-de-marnie', secao:'animes', tipo:'filme-anime', idade:0,
+      title:"As Memórias de Marnie", titleOriginal:"Omoide no Marnie",
+      region:'j-anime', genre:'drama', audio:'dubbed', year:2014, cast:'', rating:'',
+      desc:"Anna conhece a misteriosa Marnie numa casa à beira do pântano. Filme dublado PT-BR no TokyVideo. Upload NÃO-OFICIAL; confirmar duração, embed e qualidade no player.",
+      thumb:'https://img81.tokyvideo.com/videos/747/747511/previews/previews_0001.jpg',
+      episodes:[{platform:'tokyvideo',id:'747511'}],
+    },
+    {
+      key:'aya-e-a-bruxa', secao:'animes', tipo:'filme-anime', idade:0,
+      title:"Aya e a Bruxa", titleOriginal:"Aya to Majo",
+      region:'j-anime', genre:'fantasy', audio:'subbed', year:2020, cast:'', rating:'',
+      desc:"A órfã Aya é adotada por uma bruxa e aprende magia. Filme legendado completo (1h22) no TokyVideo. Upload NÃO-OFICIAL; confirmar legenda em português, embed e qualidade no player.",
+      thumb:'https://img30.tokyvideo.com/videos/833/833392/previews/previews_0012_custom_1785826377.0151.jpg',
+      episodes:[{platform:'tokyvideo',id:'833392'}],
     },
   ],
 
