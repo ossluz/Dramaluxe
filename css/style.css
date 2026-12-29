@@ -88,8 +88,14 @@ a{color:inherit;text-decoration:none}
 .card{flex:0 0 168px;scroll-snap-align:start;text-align:left;border-radius:var(--radius)}
 .card .thumb{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;background:var(--card)}
 .card .thumb img{width:100%;height:100%;object-fit:cover}
-.card.vertical{flex-basis:124px}
-.card.vertical .thumb{aspect-ratio:9/16}
+/* shorts 9:16: card em pe (retrato), arte inteira sobre fundo desfocado */
+.card.vertical{flex-basis:128px}
+.card.vertical .thumb{aspect-ratio:9/16;background:#14101f}
+.card.vertical .thumb-blur{position:absolute;inset:-12%;background-size:cover;background-position:center;
+  filter:blur(18px) brightness(.55) saturate(1.2)}
+.card.vertical .thumb img{position:relative;object-fit:contain}
+.card.vertical .tag,.card.vertical .play{z-index:1}
+.grid .card.vertical{max-width:160px;margin:0 auto}
 .card .tag{position:absolute;top:7px;left:7px;padding:2px 8px;border-radius:6px;font-size:10px;
   font-weight:800;background:rgba(10,10,16,.75);color:#fbcfe8}
 .card .play{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fff;
