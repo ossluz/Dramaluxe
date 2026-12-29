@@ -6,7 +6,7 @@
 ================================================================ */
 (function () {
   'use strict';
-  window.DLX_VERSION = '20261229-9'; // marcador anti-mistura de versões
+  window.DLX_VERSION = '20261229-11'; // marcador anti-mistura de versões
   var store = DLXStore.createStore(window.localStorage);
   store.load();
 
@@ -189,16 +189,24 @@
           'aria-label="Próximo destaque">›</button>' : '';
     var heroImg = art || t.thumb || '';
     var heroFallback = art && t.thumb
-      ? ' onerror="if(this.dataset.fb){this.remove()}else{this.dataset.fb=1;this.src=\'' + esc(t.thumb) + '\';this.parentNode.classList.remove(\'hero-art\')}"'
+      ? ' onerror="if(this.dataset.fb){this.remove()}else{this.dataset.fb=1;this.src=\'' + esc(t.thumb) + '\';var b=this.parentNode.querySelector(\'.bg-blur\');if(b)b.src=this.src;this.closest(\'.hero\').classList.remove(\'hero-art\')}"'
       : ' onerror="this.remove()"';
     var anim = heroAnim; heroAnim = '';
+    /* Arte inteira, sem corte: .hero-media tem a proporção 16:9 da capa
+       (no celular ela ocupa a largura toda e o texto vai abaixo; no
+       computador, arte e texto ficam lado a lado). A cópia desfocada
+       (.bg-blur) só preenche as sobras quando a caixa é mais larga ou
+       mais alta que 16:9 — a capa em si vai com object-fit:contain. */
     return '<section class="hero' + (art ? ' hero-art' : '') +
       (anim ? ' hero-anim-' + anim : '') + '" data-hero ' +
       'style="background:radial-gradient(120% 90% at 85% 10%,rgba(236,72,153,.45),transparent 55%),radial-gradient(100% 80% at 10% 0%,rgba(168,85,247,.5),transparent 60%),linear-gradient(160deg,#2a1245,#12081f 70%)" ' +
       'aria-roledescription="carrossel" aria-label="Destaques">' +
-      (heroImg ? '<img class="bg" draggable="false" src="' + esc(heroImg) + '" alt="' +
+      '<div class="hero-media">' +
+      (heroImg ? '<img class="bg-blur" draggable="false" aria-hidden="true" alt="" src="' +
+        esc(heroImg) + '" onerror="this.remove()">' +
+        '<img class="bg" draggable="false" src="' + esc(heroImg) + '" alt="' +
         (art ? esc(cleanTitle(t)) : '') + '"' + heroFallback + '>' : '') +
-      nav +
+      nav + '</div>' +
       '<div class="hero-body"><span class="badge">Destaque</span>' +
       (art ? '' : '<h1>' + esc(cleanTitle(t)) + '</h1>') +
       '<p class="meta">' + esc(meta(t)) +
