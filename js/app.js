@@ -6,13 +6,21 @@
 ================================================================ */
 (function () {
   'use strict';
-  window.DLX_VERSION = '20261229-16'; // marcador anti-mistura de versões
+  window.DLX_VERSION = '20261229-17'; // marcador anti-mistura de versões
   var store = DLXStore.createStore(window.localStorage);
   store.load();
 
   /* ── catálogo normalizado ─────────────────────────────────────── */
   function normEp(ep) {
     return typeof ep === 'string' ? { platform: 'youtube', id: ep } : ep;
+  }
+  function epNumber(t, i) {
+    var ep = (t.episodes || [])[i] || {};
+    return ep.number || (i + 1);
+  }
+  function epName(t, i) {
+    var ep = (t.episodes || [])[i] || {};
+    return ep.label || ('Episódio ' + epNumber(t, i));
   }
   function isShort(t) { return /^mini-/.test(t.key || '') || /\[Mini/.test(t.title); }
   function isVertical(t) { return isShort(t) && !/16:9/.test(t.desc); }
@@ -371,7 +379,7 @@
       var t = BY_UID[c.uid]; if (!t || !visible(t)) return null;
       var e = (c.prog.episodes || {})[c.prog.epIdx] || {};
       var left = e.dur && e.t ? Math.max(1, Math.round((e.dur - e.t) / 60)) : 0;
-      var sub = (t.type === 'movie' ? 'Filme' : 'EP ' + (c.prog.epIdx + 1) + ' de ' + t.episodes.length) +
+      var sub = (t.type === 'movie' ? 'Filme' : 'EP ' + epNumber(t, c.prog.epIdx) + ' de ' + t.episodes.length) +
         (left ? ' · faltam ' + left + ' min' : '');
       return { t: t, sub: sub };
     }).filter(Boolean);
@@ -576,8 +584,8 @@
       return '<button class="ep" data-play-ep="' + i + '">' +
         '<img src="' + esc(thumb) + '" alt="" width="86" height="48" loading="lazy" ' +
           'style="border-radius:8px;object-fit:cover">' +
-        '<span class="n">EP ' + (i + 1) + '</span><span class="info">' +
-          (t.short ? 'Completo' : 'Episódio ' + (i + 1)) +
+        '<span class="n">' + (ep.label ? '★' : 'EP ' + epNumber(t, i)) + '</span><span class="info">' +
+          (t.short ? 'Completo' : epName(t, i)) +
           '<small>' + (e && e.done ? 'Assistido' : e && e.t > 5
             ? 'Parou em ' + DLXPlayer.fmt(e.t) : 'Não assistido') + '</small>' +
           (pct && pct < 100 ? '<span class="progressbar"><i style="width:' + pct + '%"></i></span>' : '') +
@@ -599,7 +607,7 @@
       '<p class="desc">' + esc(t.desc) + '</p>' +
       '<div class="detail-actions">' +
         '<button class="btn btn-primary" data-play="' + uid + '">▶ ' +
-          (p && !p.finished ? 'Continuar EP ' + (p.epIdx + 1) + ' de onde parou' : 'Assistir') + '</button>' +
+          (p && !p.finished ? 'Continuar EP ' + epNumber(t, p.epIdx) + ' de onde parou' : 'Assistir') + '</button>' +
         '<button class="btn btn-ghost" data-fav="' + uid + '">' +
           (store.isFavorite(uid) ? '✓ Na Minha Lista' : '+ Minha Lista') + '</button>' +
       '</div>' +
@@ -621,7 +629,7 @@
     store.addHistory(uid, epIdx);
     DLXPlayer.open({
       title: cleanTitle(t),
-      epLabel: t.type === 'movie' ? 'Filme' : 'Episódio ' + (epIdx + 1) + ' de ' + t.episodes.length,
+      epLabel: t.type === 'movie' ? 'Filme' : epName(t, epIdx) + ' de ' + t.episodes.length,
       platform: ep.platform, id: ep.id,
       startAt: store.resumeTime(uid, epIdx),
       vertical: t.vertical,

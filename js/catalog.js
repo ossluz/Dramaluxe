@@ -1,6 +1,6 @@
 /* ================================================================
    DramaLuxe — catalog.js (catálogo pessoal, uso pessoal, sem divulgação)
-   203 títulos · 3643 vídeos (29/12/2026)
+   203 títulos · 3777 vídeos (29/12/2026)
    Critério: só player integrado público, PT-BR dublado/legendado,
    mínimo de 480p, foto e classificação correta. Embed/qualidade
    de cada título ainda devem ser testados no player.
@@ -4077,10 +4077,474 @@ window.CATALOG = {
       "cast": "Fernanda Souza, Carla Diaz",
       "rating": "",
       "featured": false,
-      "desc": "Crianças do orfanato Raio de Luz entre amizade, música e a vilã Carmen. PARCIAL: capítulo 001 completo do SBT Novelas oficial (playlist de capítulos não extraível por ora), Livre.",
+      "desc": "Crianças do orfanato Raio de Luz entre amizade, música e a vilã Carmen. PARCIAL EXPANDIDO: 93 capítulos confirmados no YouTube (001–006 seguidos; depois capítulos esparsos até 771), fontes SBT Novelas e canal principal do SBT; a grade mostra o número real do capítulo. Faltam muitos capítulos; embed/480p testar no player. Livre.",
       "thumb": "https://img.youtube.com/vi/U469TnGyWfk/hqdefault.jpg",
       "episodes": [
-        "U469TnGyWfk"
+        {
+          "platform": "youtube",
+          "id": "U469TnGyWfk",
+          "number": 1
+        },
+        {
+          "platform": "youtube",
+          "id": "ujvKXFxfdrE",
+          "number": 2
+        },
+        {
+          "platform": "youtube",
+          "id": "vIY9vegBHss",
+          "number": 3
+        },
+        {
+          "platform": "youtube",
+          "id": "z-YT3Hhy27A",
+          "number": 4
+        },
+        {
+          "platform": "youtube",
+          "id": "2PbZXY4U6Wc",
+          "number": 5
+        },
+        {
+          "platform": "youtube",
+          "id": "ghZ79JgVUs0",
+          "number": 6
+        },
+        {
+          "platform": "youtube",
+          "id": "R55kh8Gv7gM",
+          "number": 8
+        },
+        {
+          "platform": "youtube",
+          "id": "neHnY-OQ0Xs",
+          "number": 9
+        },
+        {
+          "platform": "youtube",
+          "id": "YIjMreKqiek",
+          "number": 11
+        },
+        {
+          "platform": "youtube",
+          "id": "dH1vSET3ZeY",
+          "number": 15
+        },
+        {
+          "platform": "youtube",
+          "id": "f3XBxcBm3Dw",
+          "number": 17
+        },
+        {
+          "platform": "youtube",
+          "id": "PVKls50Lu08",
+          "number": 20
+        },
+        {
+          "platform": "youtube",
+          "id": "pi5bHTp1O2s",
+          "number": 27
+        },
+        {
+          "platform": "youtube",
+          "id": "hGeCQVL5CxQ",
+          "number": 31
+        },
+        {
+          "platform": "youtube",
+          "id": "CTgX5X1SPRg",
+          "number": 35
+        },
+        {
+          "platform": "youtube",
+          "id": "r4sUHlk_2T4",
+          "number": 42
+        },
+        {
+          "platform": "youtube",
+          "id": "Vsn0GlsnzAY",
+          "number": 48
+        },
+        {
+          "platform": "youtube",
+          "id": "TOiF-rG2M64",
+          "number": 50
+        },
+        {
+          "platform": "youtube",
+          "id": "yOwfqJjBGUo",
+          "number": 56
+        },
+        {
+          "platform": "youtube",
+          "id": "hXIqL1O4AmU",
+          "number": 69
+        },
+        {
+          "platform": "youtube",
+          "id": "burzOyTHFDc",
+          "number": 70
+        },
+        {
+          "platform": "youtube",
+          "id": "eYnAxZ_lUD8",
+          "number": 87
+        },
+        {
+          "platform": "youtube",
+          "id": "yRzOI5Glzog",
+          "number": 89
+        },
+        {
+          "platform": "youtube",
+          "id": "0XjX0AywgEc",
+          "number": 95
+        },
+        {
+          "platform": "youtube",
+          "id": "PT2bbuLUpWs",
+          "number": 110
+        },
+        {
+          "platform": "youtube",
+          "id": "G2iQdPj_OJk",
+          "number": 116
+        },
+        {
+          "platform": "youtube",
+          "id": "4qmPoKPChCE",
+          "number": 118
+        },
+        {
+          "platform": "youtube",
+          "id": "g-jsPrwykpA",
+          "number": 119
+        },
+        {
+          "platform": "youtube",
+          "id": "b6BQOjL2mmY",
+          "number": 153
+        },
+        {
+          "platform": "youtube",
+          "id": "mRkYmqLPu90",
+          "number": 154
+        },
+        {
+          "platform": "youtube",
+          "id": "lZ4oNt3ZASk",
+          "number": 155
+        },
+        {
+          "platform": "youtube",
+          "id": "ryL_5nmRj1Q",
+          "number": 156
+        },
+        {
+          "platform": "youtube",
+          "id": "5JbJBIeLuIM",
+          "number": 157
+        },
+        {
+          "platform": "youtube",
+          "id": "_d5MJmJP_MQ",
+          "number": 158
+        },
+        {
+          "platform": "youtube",
+          "id": "lNhoFARHxxE",
+          "number": 244
+        },
+        {
+          "platform": "youtube",
+          "id": "c6gQH9ofqy0",
+          "number": 315
+        },
+        {
+          "platform": "youtube",
+          "id": "jRAaT_9PU0s",
+          "number": 331
+        },
+        {
+          "platform": "youtube",
+          "id": "lM3w-_946T0",
+          "number": 381
+        },
+        {
+          "platform": "youtube",
+          "id": "icCH3QkCDVA",
+          "number": 391
+        },
+        {
+          "platform": "youtube",
+          "id": "qkS65Qa_ckA",
+          "number": 432
+        },
+        {
+          "platform": "youtube",
+          "id": "E-yMRWwnGtM",
+          "number": 442
+        },
+        {
+          "platform": "youtube",
+          "id": "4iI8EQLeTWs",
+          "number": 449
+        },
+        {
+          "platform": "youtube",
+          "id": "A88PNi-dETU",
+          "number": 451
+        },
+        {
+          "platform": "youtube",
+          "id": "9D_YoMaTOBY",
+          "number": 453
+        },
+        {
+          "platform": "youtube",
+          "id": "K_WujT0Bhrc",
+          "number": 471
+        },
+        {
+          "platform": "youtube",
+          "id": "zAVTPRGwI94",
+          "number": 475
+        },
+        {
+          "platform": "youtube",
+          "id": "s-BpCQt0oDE",
+          "number": 478
+        },
+        {
+          "platform": "youtube",
+          "id": "r-bUnm7xFKU",
+          "number": 482
+        },
+        {
+          "platform": "youtube",
+          "id": "CByn0C5f_5c",
+          "number": 484
+        },
+        {
+          "platform": "youtube",
+          "id": "rE56QFmXMDI",
+          "number": 491
+        },
+        {
+          "platform": "youtube",
+          "id": "SdjvObfSO2I",
+          "number": 502
+        },
+        {
+          "platform": "youtube",
+          "id": "CRlMkp-sZGA",
+          "number": 508
+        },
+        {
+          "platform": "youtube",
+          "id": "OOtMAPQiCcs",
+          "number": 513
+        },
+        {
+          "platform": "youtube",
+          "id": "QwvvVGhIvaU",
+          "number": 518
+        },
+        {
+          "platform": "youtube",
+          "id": "aIZhm8l2D9w",
+          "number": 527
+        },
+        {
+          "platform": "youtube",
+          "id": "DbiUE34I1fA",
+          "number": 528
+        },
+        {
+          "platform": "youtube",
+          "id": "GMiiHZf5TAw",
+          "number": 531
+        },
+        {
+          "platform": "youtube",
+          "id": "OM9ccu4D-Cw",
+          "number": 532
+        },
+        {
+          "platform": "youtube",
+          "id": "nMS_N4gYdbw",
+          "number": 534
+        },
+        {
+          "platform": "youtube",
+          "id": "K1VzZGov3pk",
+          "number": 537
+        },
+        {
+          "platform": "youtube",
+          "id": "iuW0mxtNis8",
+          "number": 538
+        },
+        {
+          "platform": "youtube",
+          "id": "m82b_oROGhw",
+          "number": 540
+        },
+        {
+          "platform": "youtube",
+          "id": "81CJgRdf0OM",
+          "number": 561
+        },
+        {
+          "platform": "youtube",
+          "id": "LClEmMyM5fo",
+          "number": 564
+        },
+        {
+          "platform": "youtube",
+          "id": "Q_FWNQxz0k4",
+          "number": 570
+        },
+        {
+          "platform": "youtube",
+          "id": "OqhJzkGU1hM",
+          "number": 571
+        },
+        {
+          "platform": "youtube",
+          "id": "98EEpfWGfxc",
+          "number": 575
+        },
+        {
+          "platform": "youtube",
+          "id": "nvuG08Hgflg",
+          "number": 577
+        },
+        {
+          "platform": "youtube",
+          "id": "4GoxxlWBUuA",
+          "number": 581
+        },
+        {
+          "platform": "youtube",
+          "id": "pLvwNgi8TpE",
+          "number": 587
+        },
+        {
+          "platform": "youtube",
+          "id": "IdTggou9WDY",
+          "number": 592
+        },
+        {
+          "platform": "youtube",
+          "id": "LIXwHTd7kAs",
+          "number": 596
+        },
+        {
+          "platform": "youtube",
+          "id": "mrnTm3O1iX4",
+          "number": 600
+        },
+        {
+          "platform": "youtube",
+          "id": "rXVUnJNtmz8",
+          "number": 604
+        },
+        {
+          "platform": "youtube",
+          "id": "nWkthT5PExY",
+          "number": 605
+        },
+        {
+          "platform": "youtube",
+          "id": "j-bZExcMPds",
+          "number": 607
+        },
+        {
+          "platform": "youtube",
+          "id": "qNAWZnNFNe4",
+          "number": 608
+        },
+        {
+          "platform": "youtube",
+          "id": "eFZd_AB53oE",
+          "number": 610
+        },
+        {
+          "platform": "youtube",
+          "id": "wWmatuwrROw",
+          "number": 616
+        },
+        {
+          "platform": "youtube",
+          "id": "bEZd0MeD9BQ",
+          "number": 618
+        },
+        {
+          "platform": "youtube",
+          "id": "O7RdXyg3Ck8",
+          "number": 620
+        },
+        {
+          "platform": "youtube",
+          "id": "Gb5sx12qDYc",
+          "number": 621
+        },
+        {
+          "platform": "youtube",
+          "id": "GHuMmq5_K94",
+          "number": 625
+        },
+        {
+          "platform": "youtube",
+          "id": "AT7wpG5m76k",
+          "number": 633
+        },
+        {
+          "platform": "youtube",
+          "id": "gpRh6H4r9n4",
+          "number": 639
+        },
+        {
+          "platform": "youtube",
+          "id": "Re-er2XoPns",
+          "number": 649
+        },
+        {
+          "platform": "youtube",
+          "id": "lXHFuXec-_A",
+          "number": 650
+        },
+        {
+          "platform": "youtube",
+          "id": "0yzOIBXGFn8",
+          "number": 663
+        },
+        {
+          "platform": "youtube",
+          "id": "R5jArcfJD-0",
+          "number": 693
+        },
+        {
+          "platform": "youtube",
+          "id": "hVRB10MOGpI",
+          "number": 712
+        },
+        {
+          "platform": "youtube",
+          "id": "Hayp8IhiZJw",
+          "number": 733
+        },
+        {
+          "platform": "youtube",
+          "id": "iw5BMKgr8po",
+          "number": 735
+        },
+        {
+          "platform": "youtube",
+          "id": "d05arEfUzb8",
+          "number": 771
+        }
       ]
     },
     {
@@ -4104,13 +4568,219 @@ window.CATALOG = {
       "cast": "Bárbara Paz, Carlos Casagrande",
       "rating": "",
       "featured": false,
-      "desc": "Florista pobre descobre ser herdeira e enfrenta a família que a rejeitou. PARCIAL: capítulos 1, 2, 4 e 5 completos confirmados.",
-      "thumb": "https://img.youtube.com/vi/NycLFoXcawc/hqdefault.jpg",
+      "desc": "Florista pobre descobre ser herdeira e enfrenta a família que a rejeitou. PARCIAL EXPANDIDO: 42 capítulos na grade (41 oficiais do SBT Novelas + cap. 4 alternativo a confirmar), faixa 1–58 com lacunas; a grade mostra o número real do capítulo. Caps. 59–181 ainda sem fonte oficial no YouTube; embed/480p testar no player.",
+      "thumb": "https://img.youtube.com/vi/OCeSE97s66k/hqdefault.jpg",
       "episodes": [
-        "NycLFoXcawc",
-        "dkOebPNIMRA",
-        "iu7baBUhdbw",
-        "c98wm3XUBJo"
+        {
+          "platform": "youtube",
+          "id": "OCeSE97s66k",
+          "number": 1
+        },
+        {
+          "platform": "youtube",
+          "id": "L6F3lb0Ai0c",
+          "number": 2
+        },
+        {
+          "platform": "youtube",
+          "id": "LTdCIQCDM5I",
+          "number": 3
+        },
+        {
+          "platform": "youtube",
+          "id": "iu7baBUhdbw",
+          "number": 4
+        },
+        {
+          "platform": "youtube",
+          "id": "oOuOz7qKoWA",
+          "number": 5
+        },
+        {
+          "platform": "youtube",
+          "id": "72x2OXazioQ",
+          "number": 8
+        },
+        {
+          "platform": "youtube",
+          "id": "RMl8YUwKu9w",
+          "number": 9
+        },
+        {
+          "platform": "youtube",
+          "id": "RiTH9rtHzWo",
+          "number": 10
+        },
+        {
+          "platform": "youtube",
+          "id": "t26ITyn0WtI",
+          "number": 12
+        },
+        {
+          "platform": "youtube",
+          "id": "SFPi-AT5zyA",
+          "number": 13
+        },
+        {
+          "platform": "youtube",
+          "id": "TqD8p6EuXrY",
+          "number": 14
+        },
+        {
+          "platform": "youtube",
+          "id": "FTYZsXwSQLY",
+          "number": 15
+        },
+        {
+          "platform": "youtube",
+          "id": "_0RCNK_Z0Ck",
+          "number": 16
+        },
+        {
+          "platform": "youtube",
+          "id": "5m95AK39kHI",
+          "number": 17
+        },
+        {
+          "platform": "youtube",
+          "id": "lzAa2XGk4JE",
+          "number": 18
+        },
+        {
+          "platform": "youtube",
+          "id": "24ZDC3hqGHQ",
+          "number": 19
+        },
+        {
+          "platform": "youtube",
+          "id": "DNuYILqgtU0",
+          "number": 20
+        },
+        {
+          "platform": "youtube",
+          "id": "xOl2gJQrtic",
+          "number": 21
+        },
+        {
+          "platform": "youtube",
+          "id": "5lyjHFNsp74",
+          "number": 22
+        },
+        {
+          "platform": "youtube",
+          "id": "q-hOyDcDlao",
+          "number": 23
+        },
+        {
+          "platform": "youtube",
+          "id": "Q3Iq5ZgUpME",
+          "number": 24
+        },
+        {
+          "platform": "youtube",
+          "id": "eFhgWIn4oho",
+          "number": 25
+        },
+        {
+          "platform": "youtube",
+          "id": "tdKcWSvXBC8",
+          "number": 26
+        },
+        {
+          "platform": "youtube",
+          "id": "k29074e3fu0",
+          "number": 28
+        },
+        {
+          "platform": "youtube",
+          "id": "kFD3Yh2xdrQ",
+          "number": 29
+        },
+        {
+          "platform": "youtube",
+          "id": "7Ckobnw6svw",
+          "number": 30
+        },
+        {
+          "platform": "youtube",
+          "id": "xGqrkWP3miw",
+          "number": 31
+        },
+        {
+          "platform": "youtube",
+          "id": "rCoxmKGrOOg",
+          "number": 34
+        },
+        {
+          "platform": "youtube",
+          "id": "TIgvRfqz-I0",
+          "number": 36
+        },
+        {
+          "platform": "youtube",
+          "id": "S9YKPH2XFJM",
+          "number": 39
+        },
+        {
+          "platform": "youtube",
+          "id": "DGNKQ0M15oA",
+          "number": 40
+        },
+        {
+          "platform": "youtube",
+          "id": "fG50ZbahJeU",
+          "number": 42
+        },
+        {
+          "platform": "youtube",
+          "id": "1AkxYPk-xNw",
+          "number": 45
+        },
+        {
+          "platform": "youtube",
+          "id": "4VJguPUiXXU",
+          "number": 47
+        },
+        {
+          "platform": "youtube",
+          "id": "Sz8QVHGBooI",
+          "number": 49
+        },
+        {
+          "platform": "youtube",
+          "id": "2sn_ANewRgY",
+          "number": 50
+        },
+        {
+          "platform": "youtube",
+          "id": "_vGPlz-UACU",
+          "number": 51
+        },
+        {
+          "platform": "youtube",
+          "id": "TpJug_OzLq4",
+          "number": 54
+        },
+        {
+          "platform": "youtube",
+          "id": "19PW34mykl4",
+          "number": 55
+        },
+        {
+          "platform": "youtube",
+          "id": "2S0cWfX0D8Y",
+          "number": 56
+        },
+        {
+          "platform": "youtube",
+          "id": "FlMw57OhK-8",
+          "number": 57
+        },
+        {
+          "platform": "youtube",
+          "id": "8rNbrKTLTBM",
+          "number": 58
+        }
       ]
     },
     {
@@ -4134,10 +4804,35 @@ window.CATALOG = {
       "cast": "Cássio Scapin, Sérgio Mamberti",
       "rating": "",
       "featured": false,
-      "desc": "Nino, aprendiz de feiticeiro de 300 anos, recebe amigos no castelo do tio Victor. PARCIAL: episódio 1 oficial do Canal Cultura POP, Livre; playlist de 90 eps não confirmada na extração.",
-      "thumb": "https://img.youtube.com/vi/zf6izgiB8Xk/hqdefault.jpg",
+      "desc": "Nino, aprendiz de feiticeiro de 300 anos, recebe amigos no castelo do tio Victor. PARCIAL EXPANDIDO: eps. 1, 2, 33 e 63 + especial Hora de Dormir confirmados por título; a grade mostra o número real. Faltam 3–32, 34–62 e 64–90; canal/embed/480p testar no player. Livre.",
+      "thumb": "https://img.youtube.com/vi/EdW7GiP4PeI/hqdefault.jpg",
       "episodes": [
-        "zf6izgiB8Xk"
+        {
+          "platform": "youtube",
+          "id": "EdW7GiP4PeI",
+          "number": 1
+        },
+        {
+          "platform": "youtube",
+          "id": "XOA5z6BKHM0",
+          "number": 2
+        },
+        {
+          "platform": "youtube",
+          "id": "sxZ0U-50kgY",
+          "number": 33
+        },
+        {
+          "platform": "youtube",
+          "id": "SeIX3lADF9s",
+          "number": 63
+        },
+        {
+          "platform": "youtube",
+          "id": "lJEAhhRsRIM",
+          "number": 91,
+          "label": "Especial Hora de Dormir"
+        }
       ]
     },
     {
