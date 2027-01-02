@@ -6,7 +6,7 @@
 ================================================================ */
 (function () {
   'use strict';
-  window.DLX_VERSION = '20270102-19'; // marcador anti-mistura de versões
+  window.DLX_VERSION = '20270102-20'; // marcador anti-mistura de versões
   var store = DLXStore.createStore(window.localStorage);
   store.load();
 
@@ -938,7 +938,11 @@
     };
   }
   function doSignIn() {
-    DLXAuth.signIn().catch(function (err) { toast(err.message); });
+    DLXAuth.signIn().catch(function (err) {
+      toast(err.message);
+      /* Erro visível também na tela de login, não só no toast que some. */
+      if (!entered && gateRoot.innerHTML) showLogin();
+    });
   }
 
   /* ── eventos globais ──────────────────────────────────────────── */
@@ -1023,6 +1027,8 @@
       'continuar de onde parou e usar os perfis da família.</p>' +
       '<button class="btn btn-google gate-btn" id="gate-google"><span class="g">G</span> Entrar com Google</button>' +
       '<button class="btn btn-ghost gate-btn" id="gate-guest">Entrar como convidado neste aparelho</button>' +
+      (DLXAuth.lastError && DLXAuth.lastError()
+        ? '<small style="color:#fda4af">' + esc(DLXAuth.lastError().message) + '</small>' : '') +
       '<small>Convidado: favoritos, histórico e progresso ficam só neste aparelho.</small></div>';
     document.getElementById('gate-google').onclick = doSignIn;
     document.getElementById('gate-guest').onclick = function () {
