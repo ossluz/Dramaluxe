@@ -6,13 +6,16 @@
 ================================================================ */
 (function () {
   'use strict';
-  window.DLX_VERSION = '20270102-20'; // marcador anti-mistura de versões
+  window.DLX_VERSION = '20270102-21'; // marcador anti-mistura de versões
   var store = DLXStore.createStore(window.localStorage);
   store.load();
 
   /* ── catálogo normalizado ─────────────────────────────────────── */
   function normEp(ep) {
-    return typeof ep === 'string' ? { platform: 'youtube', id: ep } : ep;
+    if (typeof ep === 'string') return { platform: 'youtube', id: ep };
+    /* Objeto sem platform é YouTube: sem isto ele caía no embed
+       reserva do TokyVideo com ID do YouTube e abria tela branca. */
+    return ep && ep.platform ? ep : Object.assign({}, ep, { platform: 'youtube' });
   }
   function epNumber(t, i) {
     var ep = (t.episodes || [])[i] || {};
@@ -178,17 +181,102 @@
   var heroIdx = null, heroTimer = null, heroAnim = '';
   var heroSuppressClickUntil = 0, heroMouseDrag = null;
   var HERO_AUTO_MS = 7000, HERO_RESUME_MS = 10000, HERO_SWIPE_PX = 48;
-  function featuredList() {
-    return (CATALOG.featured || []).map(function (k) { return BY_UID['series_' + k]; })
-      .filter(function (t) { return t && t.secao === 'doramas' && visible(t); });
-  }
-  function hero() {
-    var feat = featuredList();
-    if (heroIdx == null || heroIdx >= feat.length) {
-      heroIdx = feat.length ? new Date().getDate() % feat.length : 0;
+  /* Trailer/prévia no destaque de cada seção (pedido do dono):
+     sem trailer oficial no catálogo, a prévia é um trecho do
+     episódio 1 (ou do filme), rotulada honestamente. A prévia
+     entra muda e sozinha depois de um respiro, menos no perfil
+     de criança/desenhos (botão), com movimento reduzido ou
+     economia de dados — nesses casos só pelo botão. */
+  var heroSection = 'doramas', heroIdxBySection = {}, heroPoolBySection = {};
+  var heroPreviewUid = null, heroPreviewTimer = null, detailPreview = false;
+  var HERO_PREVIEW_DELAY_MS = 3000;
+  function previewSource(t) {
+    if (!t) return null;
+    if (t.trailer) {
+      var tr = normEp(t.trailer);
+      return { platform: tr.platform, id: tr.id, trailer: true,
+               label: 'Trailer', button: '▶ Ver trailer' };
     }
-    var t = feat[heroIdx] || sectionTitles('doramas')[0];
+    var ep = (t.episodes || [])[0];
+    if (!ep || !ep.id) return null;
+    return { platform: ep.platform, id: ep.id, trailer: false,
+             label: t.type === 'movie' ? 'Prévia do filme · sem trailer oficial'
+                                        : 'Prévia do episódio 1 · sem trailer oficial',
+             button: t.type === 'movie' ? '▶ Ver prévia' : '▶ Prévia do EP 1' };
+  }
+  function previewEmbedUrl(src) {
+    if (!src) return '';
+    var id = encodeURIComponent(src.id);
+    if (src.platform === 'youtube') {
+      return 'https://www.youtube-nocookie.com/embed/' + id +
+        '?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&controls=1' +
+        (src.trailer ? '' : '&start=15');
+    }
+    if (src.platform === 'vimeo') {
+      return 'https://player.vimeo.com/video/' + id + '?autoplay=1&muted=1&playsinline=1';
+    }
+    if (src.platform === 'dailymotion') {
+      return 'https://www.dailymotion.com/embed/video/' + id + '?autoplay=1&mute=1';
+    }
+    if (src.platform === 'tokyvideo') return 'https://www.tokyvideo.com/br/embed/' + id;
+    if (src.platform === 'ok') return 'https://ok.ru/videoembed/' + id;
+    if (src.platform === 'bilibili') {
+      return 'https://player.bilibili.com/player.html?bvid=' + id + '&autoplay=1&muted=1';
+    }
+    return '';
+  }
+  function previewCanAutoplay(t) {
+    var src = previewSource(t);
+    return !!src && ['youtube', 'vimeo', 'dailymotion'].indexOf(src.platform) !== -1;
+  }
+  function previewFrame(t, cls) {
+    var src = previewSource(t);
+    if (!src) return '';
+    return '<iframe class="' + cls + '" src="' + esc(previewEmbedUrl(src)) + '" ' +
+      'title="' + esc(src.label + ' — ' + cleanTitle(t)) + '" ' +
+      'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" ' +
+      'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+      '<span class="preview-label">' + esc(src.label) + '</span>';
+  }
+  function featuredList(sec, pool) {
+    sec = sec || heroSection || 'doramas';
+    if (sec === 'doramas' && !pool) {
+      return (CATALOG.featured || []).map(function (k) { return BY_UID['series_' + k]; })
+        .filter(function (t) { return t && t.secao === 'doramas' && visible(t); });
+    }
+    var list = (pool || heroPoolBySection[sec] || sectionTitles(sec))
+      .filter(function (t) { return t && visible(t) && previewSource(t); });
+    if (sec === 'shorts') {
+      list = list.slice().sort(function (a, b) {
+        return (a.vertical ? 1 : 0) - (b.vertical ? 1 : 0);
+      });
+    }
+    return list.slice().sort(function (a, b) {
+      var ra = parseFloat(a.rating) || 0, rb = parseFloat(b.rating) || 0;
+      if (sec === 'shorts' && !!a.vertical !== !!b.vertical) return a.vertical ? 1 : -1;
+      return rb - ra || (b.episodes || []).length - (a.episodes || []).length;
+    }).slice(0, 9);
+  }
+  function heroTitle(sec, pool) {
+    var feat = featuredList(sec, pool);
+    if (!feat.length) return null;
+    var idx = heroIdxBySection[sec];
+    if (idx == null || idx >= feat.length) {
+      idx = new Date().getDate() % feat.length;
+      heroIdxBySection[sec] = idx;
+    }
+    return feat[idx];
+  }
+  function hero(sec, pool) {
+    sec = sec || 'doramas';
+    heroSection = sec;
+    if (pool) heroPoolBySection[sec] = pool;
+    var feat = featuredList(sec, pool);
+    var t = heroTitle(sec, pool);
     if (!t) return '';
+    heroIdx = heroIdxBySection[sec];
+    var previewing = heroPreviewUid === t.uid;
+    var src = previewSource(t);
     var p = store.progressOf(t.uid);
     var art = t.hero ? t.hero + '?v=' + window.DLX_VERSION : null; // capa exclusiva, versionada
     var dots = feat.length > 1
@@ -215,22 +303,29 @@
        (.bg-blur) só preenche as sobras quando a caixa é mais larga ou
        mais alta que 16:9 — a capa em si vai com object-fit:contain. */
     return '<section class="hero' + (art ? ' hero-art' : '') +
-      (anim ? ' hero-anim-' + anim : '') + '" data-hero ' +
+      (anim ? ' hero-anim-' + anim : '') + '" data-hero data-hero-section="' + sec + '" ' +
       'style="background:radial-gradient(120% 90% at 85% 10%,rgba(236,72,153,.45),transparent 55%),radial-gradient(100% 80% at 10% 0%,rgba(168,85,247,.5),transparent 60%),linear-gradient(160deg,#2a1245,#12081f 70%)" ' +
       'aria-roledescription="carrossel" aria-label="Destaques">' +
       '<div class="hero-media">' +
-      (heroImg ? '<img class="bg-blur" draggable="false" aria-hidden="true" alt="" src="' +
+      (previewing ? previewFrame(t, 'hero-preview') +
+        '<button type="button" class="preview-close" data-hero-preview-close ' +
+        'aria-label="Fechar prévia">✕</button>'
+        : (heroImg ? '<img class="bg-blur" draggable="false" aria-hidden="true" alt="" src="' +
         esc(heroImg) + '" onerror="this.remove()">' +
         '<img class="bg" draggable="false" src="' + esc(heroImg) + '" alt="' +
-        (art ? esc(cleanTitle(t)) : '') + '"' + heroFallback + '>' : '') +
+        (art ? esc(cleanTitle(t)) : '') + '"' + heroFallback + '>' : '')) +
       nav + '</div>' +
-      '<div class="hero-body"><span class="badge">Destaque</span>' +
+      '<div class="hero-body"><span class="badge">Destaque' +
+        (sec !== 'doramas' ? ' · ' + esc((SECTIONS.filter(function (x) {
+          return x.id === sec; })[0] || {}).label || sec) : '') + '</span>' +
       (art ? '' : '<h1>' + esc(cleanTitle(t)) + '</h1>') +
       '<p class="meta">' + esc(meta(t)) +
       (t.rating ? ' · ★ ' + esc(t.rating) : '') + '</p><p>' + esc(t.desc) + '</p>' +
       '<div class="hero-actions">' +
       '<button class="btn btn-primary" data-play="' + t.uid + '">▶ ' +
         (p ? 'Continuar EP ' + (p.epIdx + 1) : 'Assistir') + '</button>' +
+      (src ? '<button class="btn btn-ghost" data-hero-trailer="' + t.uid + '">' +
+        (previewing ? '■ Fechar prévia' : esc(src.button)) + '</button>' : '') +
       '<button class="btn btn-ghost" data-fav="' + t.uid + '">' +
         (store.isFavorite(t.uid) ? '✓ Na Minha Lista' : '+ Minha Lista') + '</button>' +
       '<button class="btn btn-ghost" data-open="' + t.uid + '">Detalhes</button>' +
@@ -239,9 +334,44 @@
   function stopHeroAuto() {
     if (heroTimer) { clearTimeout(heroTimer); heroTimer = null; }
   }
+  function stopHeroPreviewTimer() {
+    if (heroPreviewTimer) { clearTimeout(heroPreviewTimer); heroPreviewTimer = null; }
+  }
+  function heroAutoPreviewAllowed() {
+    if (isKids() || heroSection === 'desenhos') return false;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    var conn = navigator.connection || {};
+    if (conn.saveData) return false;
+    return true;
+  }
+  function scheduleHeroPreview() {
+    stopHeroPreviewTimer();
+    if (heroPreviewUid || !heroAutoPreviewAllowed()) return;
+    var t = heroTitle(heroSection);
+    if (!t || !previewCanAutoplay(t)) return;
+    heroPreviewTimer = setTimeout(function () {
+      heroPreviewTimer = null;
+      var el = app.querySelector('[data-hero]');
+      var rect = el ? el.getBoundingClientRect() : null;
+      if (!el || document.hidden || (rect.height > 0 && rect.bottom <= 0)) return;
+      var cur = heroTitle(heroSection);
+      if (!cur || cur.uid !== t.uid) return;
+      heroPreviewUid = cur.uid;
+      stopHeroAuto(); // prévia tocando: destaque não troca sozinho
+      refreshHero();
+    }, HERO_PREVIEW_DELAY_MS);
+  }
+  function setHeroPreview(uid) {
+    heroPreviewUid = uid || null;
+    stopHeroPreviewTimer();
+    if (heroPreviewUid) stopHeroAuto();
+    refreshHero();
+    if (!heroPreviewUid) { scheduleHeroAuto(HERO_RESUME_MS); scheduleHeroPreview(); }
+  }
   function scheduleHeroAuto(delay) {
     stopHeroAuto();
-    if (view !== 'doramas' || featuredList().length < 2) return;
+    if (heroPreviewUid) return; // prévia tocando pausa a rotação
+    if (!app.querySelector('[data-hero]') || featuredList(heroSection).length < 2) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     heroTimer = setTimeout(function () {
       heroTimer = null;
@@ -258,15 +388,19 @@
   function refreshHero() {
     var el = app.querySelector('[data-hero]');
     if (!el) { scheduleHeroAuto(); return; }
-    el.outerHTML = hero();
+    el.outerHTML = hero(heroSection);
     bindHero();
   }
   function goHero(idx, dir, manual) {
-    var n = featuredList().length;
+    var n = featuredList(heroSection).length;
     if (n < 2) return;
+    heroPreviewUid = null; // trocou o destaque, a prévia troca junto
+    stopHeroPreviewTimer();
     heroIdx = ((idx % n) + n) % n;
+    heroIdxBySection[heroSection] = heroIdx;
     heroAnim = dir || 'next';
     refreshHero();
+    scheduleHeroPreview();
     // Interagiu: a rotação pausa e só retoma depois de um respiro maior.
     scheduleHeroAuto(manual ? HERO_RESUME_MS : HERO_AUTO_MS);
   }
@@ -278,7 +412,7 @@
 
     function begin(x, y, mouse) {
       startX = x; startY = y; tracking = true; horizontal = false; fromMouse = !!mouse;
-      stopHeroAuto(); // pausa ao interagir
+      stopHeroAuto(); stopHeroPreviewTimer(); // pausa ao interagir
     }
     function move(x, y, e) {
       if (!tracking) return;
@@ -351,6 +485,15 @@
       }
     }, true);
 
+    el.querySelectorAll('[data-hero-trailer]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var uid = b.getAttribute('data-hero-trailer');
+        setHeroPreview(heroPreviewUid === uid ? null : uid);
+      });
+    });
+    el.querySelectorAll('[data-hero-preview-close]').forEach(function (b) {
+      b.addEventListener('click', function () { setHeroPreview(null); });
+    });
     el.querySelectorAll('[data-hero-dot]').forEach(function (b) {
       b.addEventListener('click', function () {
         var i = parseInt(b.getAttribute('data-hero-dot'), 10);
@@ -425,6 +568,7 @@
       row('Todos os doramas', pool);
     bindHero();
     scheduleHeroAuto();
+    scheduleHeroPreview();
   }
 
   function kidsHome() {
@@ -435,6 +579,7 @@
       '<section class="kids-hero"><div class="kids-ava">' + avatarHtml(profile()) + '</div>' +
       '<h1>Olá, ' + esc(profile().name) + '! 🌈</h1>' +
       '<p>Escolha o que você quer assistir</p></section>' +
+      hero('desenhos') +
       continueRow() +
       row('🧸 Desenhos animados', sectionTitles('desenhos')) +
       row('⭐ Liberados para você', pool) +
@@ -449,14 +594,18 @@
       (pool.length ? '' :
         '<div class="empty kids-empty"><div class="big">🧸</div>' +
         'Ainda não tem nada liberado aqui.<br>Peça para um adulto liberar no painel do responsável.</div>');
+    bindHero();
+    scheduleHeroAuto();
   }
 
-  function gridPage(title, sub, list, extra, emptyHtml) {
-    app.innerHTML = '<h1 class="page-title">' + esc(title) + '</h1>' +
+  function gridPage(title, sub, list, extra, emptyHtml, heroSec) {
+    app.innerHTML = (heroSec ? hero(heroSec, list) : '') +
+      '<h1 class="page-title">' + esc(title) + '</h1>' +
       '<p class="page-sub">' + esc(sub) + '</p>' + (extra || '') +
       (list.length
         ? '<div class="grid">' + list.map(function (t) { return card(t); }).join('') + '</div>'
         : (emptyHtml || '<div class="empty"><div class="big">🎬</div>Nada por aqui ainda.</div>'));
+    if (heroSec) { bindHero(); scheduleHeroAuto(); scheduleHeroPreview(); }
   }
 
   function buildNav() {
@@ -477,9 +626,15 @@
     document.body.classList.toggle('kids', isKids());
   }
 
+  var lastRenderedView = null;
   function render() {
     if (!entered) return;
-    if (view !== 'doramas') stopHeroAuto();
+    if (view !== lastRenderedView) {
+      heroPreviewUid = null; detailPreview = false;
+      stopHeroPreviewTimer();
+      lastRenderedView = view;
+    }
+    stopHeroAuto();
     buildNav();
     document.querySelectorAll('[data-nav]').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-nav') === view);
@@ -506,24 +661,27 @@
         chipsA,
         '<div class="empty"><div class="big">🌸</div>Nenhum título em ' +
         DLXStore.ANIME_TYPES[animeFilter] + ' ainda.<br>' +
-        'Quando entrar no catálogo, aparece só nesta sub-aba, sem misturar.</div>');
+        'Quando entrar no catálogo, aparece só nesta sub-aba, sem misturar.</div>',
+        'animes');
     }
     else if (view === 'tokusatsu') gridPage('Tokusatsu',
       'Live-action japonês: heróis, monstros e robôs gigantes' +
       (isMinor() ? ' · liberados para a sua idade (a partir de 11 anos)' : ''),
       sectionTitles('tokusatsu'), '',
-      '<div class="empty"><div class="big">🦸</div>Nenhum tokusatsu liberado aqui ainda.</div>');
+      '<div class="empty"><div class="big">🦸</div>Nenhum tokusatsu liberado aqui ainda.</div>',
+      'tokusatsu');
     else if (view === 'desenhos') gridPage('Desenhos animados',
       'Desenho infantil, separado de anime — para até 10 anos',
       sectionTitles('desenhos'), '',
-      '<div class="empty"><div class="big">🧸</div>Nenhum desenho liberado aqui ainda.</div>');
+      '<div class="empty"><div class="big">🧸</div>Nenhum desenho liberado aqui ainda.</div>',
+      'desenhos');
     else if (view === 'series') gridPage('Séries',
       'Séries que não são dorama nem anime, separadas aqui',
       sectionTitles('series'), '',
       '<div class="empty"><div class="big">📺</div>Nenhuma série nesta seção ainda.<br>' +
-      'Os doramas ficam na aba Doramas.</div>');
+      'Os doramas ficam na aba Doramas.</div>', 'series');
     else if (view === 'filmes') gridPage('Filmes', 'Filmes completos dublados',
-      sectionTitles('filmes'));
+      sectionTitles('filmes'), '', '', 'filmes');
     else if (view === 'shorts') {
       var CATS = [['all','Todas'],['riqueza','💰 Riqueza/CEO'],['romance','❤️ Romance'],
         ['drama','🎭 Drama'],['vinganca','⚔️ Vingança'],['sistema','🖥️ Sistema'],
@@ -550,14 +708,32 @@
       var list = fmt.filter(function (t) {
         return shortsCat === 'all' || (t.genres || []).indexOf(shortsCat) !== -1;
       });
-      gridPage('Shorts', 'Mini-doramas completos num vídeo só. Verticais 9:16: dublagem IA. Horizontais 16:9: pessoas reais, legendado oficial.', list, chips);
+      /* Verticais e horizontais nunca misturados na mesma grade:
+         cada formato tem sua fileira uniforme (9:16 ou 16:9). */
+      var verts = list.filter(function (t) { return t.vertical; });
+      var hors = list.filter(function (t) { return !t.vertical; });
+      app.innerHTML = hero('shorts', list) +
+        '<h1 class="page-title">Shorts</h1>' +
+        '<p class="page-sub">Mini-doramas completos num vídeo só. Verticais 9:16: dublagem IA. Horizontais 16:9: pessoas reais, legendado oficial.</p>' +
+        chips +
+        (verts.length
+          ? '<section class="row"><h2>📱 Verticais 9:16 <small>' + verts.length + ' títulos</small></h2>' +
+            '<div class="grid grid-vertical">' + verts.map(function (t) { return card(t); }).join('') + '</div></section>'
+          : '') +
+        (hors.length
+          ? '<section class="row"><h2>🖥️ Horizontais 16:9 <small>' + hors.length + ' títulos</small></h2>' +
+            '<div class="grid grid-horizontal">' + hors.map(function (t) { return card(t); }).join('') + '</div></section>'
+          : '') +
+        (!list.length ? '<div class="empty"><div class="big">📱</div>Nenhum short nesta categoria ainda.</div>' : '');
+      bindHero(); scheduleHeroAuto(); scheduleHeroPreview();
     }
     else if (view === 'mylist') {
       var favs = store.favorites().map(function (u) { return BY_UID[u]; })
         .filter(function (t) { return t && visible(t); });
       var hist = store.history().map(function (h) { return BY_UID[h.uid]; })
         .filter(function (t) { return t && visible(t); });
-      app.innerHTML = '<h1 class="page-title">Minha Lista</h1>' +
+      app.innerHTML = (favs.length ? hero('mylist', favs) : '') +
+        '<h1 class="page-title">Minha Lista</h1>' +
         '<p class="page-sub">Favoritos e histórico de ' + esc(profile().name) + '</p>' +
         (favs.length ? '<div class="grid">' + favs.map(function (t) { return card(t); }).join('') + '</div>'
           : '<div class="empty"><div class="big">🔖</div>Toque em “+ Minha Lista” num título para guardar aqui.</div>') +
@@ -565,6 +741,7 @@
         (hist.length ? '<p style="padding:8px 18px"><button class="btn btn-ghost" id="clear-history">Limpar histórico</button></p>' : '');
       var ch = document.getElementById('clear-history');
       if (ch) ch.onclick = function () { store.clearHistory(); render(); };
+      if (favs.length) { bindHero(); scheduleHeroAuto(); scheduleHeroPreview(); }
     }
     else if (view === 'detail') detail(detailUid);
     else if (view === 'search') { /* busca desenha direto */ }
@@ -595,8 +772,15 @@
       return x.uid !== uid && x.secao === t.secao &&
         (!t.animeTipo || x.animeTipo === t.animeTipo) && x.genre === t.genre;
     }).slice(0, 12);
+    var dsrc = previewSource(t);
     app.innerHTML =
-      '<section class="detail-hero"><img class="bg" src="' + esc(t.thumb) + '" alt=""></section>' +
+      '<section class="detail-hero' + (detailPreview && dsrc ? ' previewing' : '') + '">' +
+        (detailPreview && dsrc
+          ? previewFrame(t, 'detail-preview') +
+            '<button type="button" class="preview-close" data-detail-trailer ' +
+            'aria-label="Fechar prévia">✕</button>'
+          : '<img class="bg" src="' + esc(t.thumb) + '" alt="">') +
+      '</section>' +
       '<div class="detail-body"><span class="badge">' +
         (t.animeTipo ? DLXStore.ANIME_TYPES[t.animeTipo]
           : t.short ? 'Short' : t.type === 'movie' ? 'Filme' : 'Série') + '</span>' +
@@ -608,6 +792,8 @@
       '<div class="detail-actions">' +
         '<button class="btn btn-primary" data-play="' + uid + '">▶ ' +
           (p && !p.finished ? 'Continuar EP ' + epNumber(t, p.epIdx) + ' de onde parou' : 'Assistir') + '</button>' +
+        (dsrc ? '<button class="btn btn-ghost" data-detail-trailer>' +
+          (detailPreview ? '■ Fechar prévia' : esc(dsrc.button)) + '</button>' : '') +
         '<button class="btn btn-ghost" data-fav="' + uid + '">' +
           (store.isFavorite(uid) ? '✓ Na Minha Lista' : '+ Minha Lista') + '</button>' +
       '</div>' +
@@ -622,6 +808,9 @@
   /* ── reprodução ───────────────────────────────────────────────── */
   function play(uid, epIdx) {
     var t = BY_UID[uid]; if (!t || !visible(t)) return;
+    heroPreviewUid = null; detailPreview = false; stopHeroPreviewTimer();
+    var pv = app.querySelector('.hero-preview, .detail-preview');
+    if (pv) pv.remove();
     var p = store.progressOf(uid);
     if (epIdx == null) epIdx = p && !p.finished ? p.epIdx : 0;
     epIdx = Math.max(0, Math.min(epIdx, t.episodes.length - 1));
@@ -959,8 +1148,14 @@
       } else view = v;
       toggleSearch(false); render(); return;
     }
+    var dtrailer = e.target.closest('[data-detail-trailer]');
+    if (dtrailer) { detailPreview = !detailPreview; render(); return; }
     var open = e.target.closest('[data-open]');
-    if (open) { detailUid = open.getAttribute('data-open'); view = 'detail'; render(); return; }
+    if (open) {
+      detailUid = open.getAttribute('data-open'); detailPreview = false;
+      heroPreviewUid = null; stopHeroPreviewTimer();
+      view = 'detail'; render(); return;
+    }
     var playBtn = e.target.closest('[data-play]');
     if (playBtn) { play(playBtn.getAttribute('data-play')); return; }
     var epBtn = e.target.closest('[data-play-ep]');
