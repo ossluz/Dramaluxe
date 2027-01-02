@@ -33,7 +33,9 @@
   }
 
   var EMBEDS = {
-    tokyvideo: function (id) { return 'https://www.tokyvideo.com/embed/' + id; },
+    /* /br/ é o embed que a própria TokyVideo serve; sem o locale
+       o iframe cai em redirecionamento e abre tela branca (Cashero). */
+    tokyvideo: function (id) { return 'https://www.tokyvideo.com/br/embed/' + id; },
     ok: function (id) { return 'https://ok.ru/videoembed/' + id; },
     dailymotion: function (id) { return 'https://www.dailymotion.com/embed/video/' + id + '?autoplay=1'; },
     bilibili: function (id) { return 'https://player.bilibili.com/player.html?bvid=' + id + '&autoplay=1'; },
@@ -42,6 +44,14 @@
     }
   };
 
+  var SOURCE_URLS = {
+    youtube: function (id) { return 'https://www.youtube.com/watch?v=' + id; },
+    tokyvideo: function (id) { return 'https://www.tokyvideo.com/br/embed/' + id; },
+    vimeo: function (id) { return 'https://vimeo.com/' + id; },
+    ok: function (id) { return 'https://ok.ru/video/' + id; },
+    dailymotion: function (id) { return 'https://www.dailymotion.com/video/' + id; },
+    bilibili: function (id) { return 'https://www.bilibili.com/video/' + id; }
+  };
   function fmt(s) {
     s = Math.max(0, Math.floor(s || 0));
     var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
@@ -62,6 +72,12 @@
           '<option value="default">Automática</option></select>' +
       '</div>' +
       '<div class="player-stage"><div id="dlx-player-slot"></div>' +
+        '<div class="player-error" hidden>' +
+          '<p class="player-error-msg"></p>' +
+          '<div><button data-act="retry" class="btn btn-primary">Tentar de novo</button>' +
+          '<a class="btn btn-ghost player-source" target="_blank" rel="noopener">Abrir na fonte</a>' +
+          '<button data-act="next" class="btn btn-ghost">Próximo ⏭</button></div>' +
+        '</div>' +
         '<div class="next-countdown" hidden>' +
           '<p>Próximo episódio em <b>8</b>s</p>' +
           '<div><button data-act="next-now" class="btn btn-primary">Assistir agora</button>' +
@@ -88,7 +104,21 @@
     document.body.classList.add('no-scroll');
 
     cur = { opts: opts, overlay: overlay, yt: null, vimeo: null, timer: null,
-            lastT: opts.startAt || 0, dur: 0, ended: false, countdown: null };
+            lastT: opts.startAt || 0, dur: 0, ended: false, countdown: null,
+            helpTimer: null, playing: false };
+    var srcLink = overlay.querySelector('.player-source');
+    srcLink.href = (SOURCE_URLS[opts.platform] || SOURCE_URLS.youtube)(opts.id);
+    /* Fonte sem API de estado (TokyVideo/OK/Dailymotion): se em 10s
+       nada confirmar reprodução, mostra ajuda em vez de tela branca
+       muda — sem bloquear o vídeo se ele estiver tocando atrás. */
+    if (opts.platform !== 'youtube' && opts.platform !== 'vimeo') {
+      cur.helpTimer = setTimeout(function () {
+        if (cur && !cur.playing) showError(
+          'Se a tela ficou branca ou o vídeo não começou, a fonte pode estar ' +
+          'lenta, bloqueada por bloqueador de anúncios ou fora do ar. ' +
+          'Tente de novo ou abra direto na fonte.', true);
+      }, 10000);
+    }
 
     overlay.addEventListener('click', function (e) {
       var act = e.target.closest('[data-act]'); if (!act) return;
@@ -96,6 +126,7 @@
       if (a === 'close') close();
       if (a === 'prev' && opts.onNavigate) { saveNow(); opts.onNavigate(-1); }
       if (a === 'next' && opts.onNavigate) { saveNow(); opts.onNavigate(1); }
+      if (a === 'retry') { var o = opts; close(true); open(o); return; }
       if (a === 'next-now') goNext();
       if (a === 'next-cancel') cancelCountdown();
     });
@@ -114,11 +145,29 @@
     else {
       var f = document.createElement('iframe');
       f.src = (EMBEDS[opts.platform] || EMBEDS.tokyvideo)(opts.id, opts.startAt);
-      f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+      f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
       f.setAttribute('frameborder', '0');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      f.title = opts.title || 'Vídeo';
       slot.appendChild(f);
       if (opts.onProgress) opts.onProgress(opts.startAt || 0, 0, false);
     }
+  }
+
+  function showError(msg, soft) {
+    if (!cur) return;
+    var box = cur.overlay.querySelector('.player-error');
+    if (!box) return;
+    box.querySelector('.player-error-msg').textContent = msg;
+    box.classList.toggle('soft', !!soft);
+    box.hidden = false;
+  }
+  function hideError() {
+    if (!cur) return;
+    var box = cur.overlay.querySelector('.player-error');
+    if (box) box.hidden = true;
+    clearTimeout(cur.helpTimer);
   }
 
   function startYouTube(slot, opts) {
@@ -138,11 +187,22 @@
             });
           },
           onStateChange: function (e) {
+            if (e.data === YT.PlayerState.PLAYING) { cur.playing = true; hideError(); }
             if (e.data === YT.PlayerState.PAUSED) saveNow();
             if (e.data === YT.PlayerState.ENDED) onEnded();
+          },
+          onError: function (e) {
+            var code = e && e.data;
+            showError(code === 101 || code === 150
+              ? 'O dono deste vídeo bloqueou a reprodução incorporada. Abra direto na fonte ou pule para o próximo.'
+              : code === 100
+                ? 'Este vídeo saiu do ar ou ficou privado na fonte. Abra na fonte para conferir ou pule para o próximo.'
+                : 'O player do YouTube não conseguiu tocar este vídeo agora. Tente de novo ou abra direto na fonte.');
           }
         }
       });
+    }).catch(function () {
+      showError('Não foi possível carregar o player do YouTube (rede ou bloqueador). Tente de novo ou abra direto na fonte.');
     });
   }
 
@@ -159,6 +219,10 @@
       cur.vimeo.on('timeupdate', function (data) {
         cur.lastT = data.seconds; cur.dur = data.duration || cur.dur;
         if (cur.opts.onProgress) cur.opts.onProgress(cur.lastT, cur.dur, false);
+      });
+      cur.vimeo.on('play', function () { cur.playing = true; hideError(); });
+      cur.vimeo.on('error', function () {
+        showError('O player do Vimeo não conseguiu tocar este vídeo. Tente de novo ou abra direto na fonte.');
       });
       cur.vimeo.on('pause', saveNow);
       cur.vimeo.on('ended', onEnded);
@@ -218,6 +282,7 @@
     if (!cur) return;
     if (!silent) saveNow();
     clearInterval(cur.timer); clearInterval(cur.countdown);
+    clearTimeout(cur.helpTimer);
     document.removeEventListener('visibilitychange', onHide);
     window.removeEventListener('pagehide', onHide);
     if (cur.yt && cur.yt.destroy) { try { cur.yt.destroy(); } catch (e) {} }
@@ -227,5 +292,5 @@
     if (!silent && cb) cb();
   }
 
-  global.DLXPlayer = { open: open, close: close, fmt: fmt };
+  global.DLXPlayer = { open: open, close: close, fmt: fmt, embeds: EMBEDS, sourceUrls: SOURCE_URLS };
 })(window);

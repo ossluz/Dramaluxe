@@ -1495,9 +1495,12 @@ window.CATALOG = {
       "desc": "[Mini 16:9] ESPANHOL — EXCEÇÃO aprovada pelo dono (sem PT-BR incorporável). Lin Feng perde tudo, assume o ferro-velho do pai e desperta a habilidade de limpar tudo: objetos velhos ficam como novos ao toque. Recicla, renova e vende, reconstruindo o negócio. Temporadas 1 a 3 completas em espanhol, um vídeo por temporada.",
       "thumb": "https://img.youtube.com/vi/eLMq6oR1iQo/maxresdefault.jpg",
       "episodes": [
-        {"id": "eLMq6oR1iQo", "label": "Temporada 1 (espanhol)"},
-        {"id": "1fhBXzMYEa0", "label": "Temporada 2 (espanhol)"},
-        {"id": "9onDpLLvhx0", "label": "Temporada 3 (espanhol)"}
+        {"platform": "youtube",
+          "id": "eLMq6oR1iQo", "label": "Temporada 1 (espanhol)"},
+        {"platform": "youtube",
+          "id": "1fhBXzMYEa0", "label": "Temporada 2 (espanhol)"},
+        {"platform": "youtube",
+          "id": "9onDpLLvhx0", "label": "Temporada 3 (espanhol)"}
       ],
       "genres": ["sistema", "riqueza", "drama"]
     },
