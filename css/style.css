@@ -93,9 +93,8 @@ a{color:inherit;text-decoration:none}
 .card.vertical .thumb{aspect-ratio:9/16;background:#14101f}
 .card.vertical .thumb-blur{position:absolute;inset:-12%;background-size:cover;background-position:center;
   filter:blur(18px) brightness(.55) saturate(1.2)}
-.card.vertical .thumb img{position:relative;object-fit:contain}
+.card.vertical .thumb img{position:relative;object-fit:cover}
 .card.vertical .tag,.card.vertical .play{z-index:1}
-.grid .card.vertical{max-width:160px;margin:0 auto}
 .card .tag{position:absolute;top:7px;left:7px;padding:2px 8px;border-radius:6px;font-size:10px;
   font-weight:800;background:rgba(10,10,16,.75);color:#fbcfe8}
 .card .play{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fff;
@@ -320,4 +319,52 @@ body.kids .row h2{font-size:23px}
 @media (prefers-reduced-motion:reduce){
   .hero-anim-next .hero-body,.hero-anim-next img.bg,
   .hero-anim-prev .hero-body,.hero-anim-prev img.bg{animation:none}
+}
+
+/* trailer/prévia dentro do destaque e da página do título */
+.hero iframe.hero-preview{position:absolute;inset:0;width:100%;height:100%;
+  border:0;z-index:1;background:#000}
+.preview-label{position:absolute;left:12px;bottom:12px;z-index:3;
+  background:rgba(10,10,16,.78);color:#fff;font-size:12px;font-weight:700;
+  padding:5px 10px;border-radius:99px;pointer-events:none}
+.preview-close{position:absolute;top:12px;right:12px;z-index:4;width:38px;height:38px;
+  border:0;border-radius:50%;background:rgba(10,10,16,.78);color:#fff;
+  font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.detail-hero.previewing{aspect-ratio:16/9;background:#000}
+.detail-hero iframe.detail-preview{position:absolute;inset:0;width:100%;height:100%;
+  border:0;z-index:1;background:#000}
+.detail-hero.previewing::after{display:none}
+
+/* erro/ajuda do player: nunca tela branca muda */
+.player-error{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+  width:min(560px,calc(100% - 32px));background:rgba(18,18,28,.96);
+  border:1px solid rgba(236,72,153,.55);border-radius:16px;padding:16px;z-index:3;
+  text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.player-error p{margin-bottom:12px;font-weight:600;line-height:1.45}
+.player-error div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.player-error .btn{text-decoration:none}
+
+/* cards uniformes (Shorts e grades): mesmo tamanho por formato,
+   capa preenchendo sem distorcer, texto preso no próprio card */
+.card{min-width:0;overflow:hidden}
+.card h3{min-height:2.5em;overflow-wrap:break-word}
+.card .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.2em}
+.rail{align-items:flex-start}
+.grid{align-items:start}
+.grid .card{display:flex;flex-direction:column;width:100%;min-width:0}
+.grid .card .thumb{flex:0 0 auto;width:100%}
+.grid-vertical{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.grid-vertical .card.vertical{width:100%}
+.grid-vertical .card .thumb{aspect-ratio:9/16}
+.grid-horizontal{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.grid-horizontal .card .thumb{aspect-ratio:16/9}
+/* grade mista (busca/Minha Lista): capa sempre 16:9 pra alinhar */
+.grid:not(.grid-vertical):not(.grid-horizontal) .card.vertical .thumb{aspect-ratio:16/9}
+@media (min-width:1024px){
+  .grid-vertical{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .grid-horizontal{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+}
+@media (max-width:480px){
+  .grid-vertical{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  .grid-horizontal{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 }
