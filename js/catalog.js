@@ -1,10 +1,10 @@
 /* ================================================================
    DramaLuxe — catalog.js (catálogo pessoal, uso pessoal, sem divulgação)
-   228 títulos · 3802 vídeos (29/12/2026)
+   229 títulos · 3805 vídeos (02/01/2027)
    Critério: só player integrado público, PT-BR dublado/legendado,
    mínimo de 480p, foto e classificação correta. Embed/qualidade
    de cada título ainda devem ser testados no player.
-   audio: 'dubbed'=dublado PT-BR | 'subbed'=legendado PT-BR
+   audio: 'dubbed'=dublado PT-BR | 'subbed'=legendado PT-BR | 'spanish'=espanhol, exceção aprovada
    Seções sem misturar: campo secao; sem campo, série=dorama,
    filme=filme, mini=short. idade: sem campo = adulto (18).
 ================================================================ */
@@ -1480,6 +1480,26 @@ window.CATALOG = {
         "acao",
         "vinganca"
       ]
+    },
+    {
+      "key": "mini-transformando-lixo-em-tesouro",
+      "title": "[Mini] Transformando Lixo em Tesouro: Meu Poder Limpa Tudo",
+      "titleOriginal": "变废为宝，我的能力是清洗万物",
+      "region": "c-drama",
+      "genre": "sistema",
+      "audio": "spanish",
+      "year": 2026,
+      "cast": "",
+      "rating": "",
+      "featured": false,
+      "desc": "[Mini 16:9] ESPANHOL — EXCEÇÃO aprovada pelo dono (sem PT-BR incorporável). Lin Feng perde tudo, assume o ferro-velho do pai e desperta a habilidade de limpar tudo: objetos velhos ficam como novos ao toque. Recicla, renova e vende, reconstruindo o negócio. Temporadas 1 a 3 completas em espanhol, um vídeo por temporada.",
+      "thumb": "https://img.youtube.com/vi/eLMq6oR1iQo/maxresdefault.jpg",
+      "episodes": [
+        {"id": "eLMq6oR1iQo", "label": "Temporada 1 (espanhol)"},
+        {"id": "1fhBXzMYEa0", "label": "Temporada 2 (espanhol)"},
+        {"id": "9onDpLLvhx0", "label": "Temporada 3 (espanhol)"}
+      ],
+      "genres": ["sistema", "riqueza", "drama"]
     },
     {
       "key": "mini-tesouros-entre-lixo",

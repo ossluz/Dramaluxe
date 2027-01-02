@@ -6,7 +6,7 @@
 ================================================================ */
 (function () {
   'use strict';
-  window.DLX_VERSION = '20261229-18'; // marcador anti-mistura de versões
+  window.DLX_VERSION = '20270102-19'; // marcador anti-mistura de versões
   var store = DLXStore.createStore(window.localStorage);
   store.load();
 
@@ -79,7 +79,7 @@
     var parts = [];
     if (t.year) parts.push(t.year);
     parts.push(REGION[t.region] || t.region);
-    parts.push(t.audio === 'dubbed' ? 'Dublado' : 'Legendado');
+    parts.push(t.audio === 'dubbed' ? 'Dublado' : (t.audio === 'spanish' ? 'Espanhol — exceção' : 'Legendado'));
     if (t.type === 'series' && !t.short) parts.push(t.episodes.length + ' eps');
     if (t.short) parts.push(t.vertical ? 'Short 9:16' : 'Short 16:9');
     if (t.short && t.vertical && t.audio === 'dubbed') parts.push('dublagem IA');
@@ -142,7 +142,7 @@
         '<span class="thumb">' +
           (t.vertical ? '<span class="thumb-blur" style="background-image:url(\'' + esc(t.thumb) + '\')"></span>' : '') +
           '<img loading="lazy" src="' + esc(t.thumb) + '" alt="">' +
-          '<span class="tag">' + (t.audio === 'dubbed' ? 'Dublado' : 'Legendado') + '</span>' +
+          '<span class="tag">' + (t.audio === 'dubbed' ? 'Dublado' : (t.audio === 'spanish' ? 'Espanhol' : 'Legendado')) + '</span>' +
           '<span class="play">▶</span></span>' +
         '<h3>' + esc(cleanTitle(t)) + '</h3><p class="sub">' + esc(sub) + '</p>' +
         progressBar(t) +
@@ -662,7 +662,7 @@
     var list = visibleTitles().filter(function (t) {
       var hay = plain([t.title, t.titleOriginal, t.cast, t.desc,
         REGION[t.region], GENRE[t.genre], (t.genres || []).join(' '),
-        t.genre === 'musica' ? 'musica danca' : '', t.genre === 'culinaria' ? 'culinaria comida chef' : '', t.audio === 'dubbed' ? 'dublado' : 'legendado',
+        t.genre === 'musica' ? 'musica danca' : '', t.genre === 'culinaria' ? 'culinaria comida chef' : '', t.audio === 'dubbed' ? 'dublado' : (t.audio === 'spanish' ? 'espanhol excecao' : 'legendado'),
         t.short ? 'short mini' : '',
         t.animeTipo ? 'anime ' + DLXStore.ANIME_TYPES[t.animeTipo] : ''].join(' '));
       return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
